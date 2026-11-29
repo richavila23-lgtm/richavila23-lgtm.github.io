@@ -1376,7 +1376,7 @@ function seed(){const d={sup:{},teams:DEF.teams,roles:[],c:{},targets:JSON.parse
 DEF.roles.forEach(([id,name,v])=>{d.roles.push({id,name});d.c[id]={};DEF.teams.forEach((t,i)=>d.c[id][t.id]=v[i]);});return d;}
 let view=(location.hash||'#home').slice(1),D=defaultD(),canEdit=true,preview=false,ref=null,timer=null;
 const LS={get(){return null},set(){}}; /* no localStorage: nothing is read from or kept in the browser */
-const offlineFile=typeof claude==="undefined";
+const offlineFile=false;
 let pending=LS.get("prdc_pend")==="1";
 if(window.__SNAP&&window.__SNAP.D)D=window.__SNAP.D;
 try{const c0=LS.get("prdc_D");if(c0)D=JSON.parse(c0);}catch(e){}
