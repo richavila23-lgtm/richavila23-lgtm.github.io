@@ -47,6 +47,7 @@ nav button.on{background:var(--acc);color:var(--bg);border-color:var(--acc);font
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rw,:root:not([data-theme="light"]) .rwh{filter:brightness(1.9) saturate(1.1)}}
 :root[data-theme="dark"] .rw,:root[data-theme="dark"] .rwh{filter:brightness(1.9) saturate(1.1)}
 #cover{position:fixed;inset:0;background:var(--bg);z-index:50;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}.cvin{display:flex;flex-direction:column;align-items:center;gap:12px}
+.cvtl{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));left:16px;max-width:75%;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left}.cvtl .rw{height:54px}
 .brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 h2{font:600 18px/1.2 Georgia,serif;margin:22px 0 10px}
 .gb{display:grid;grid-template-columns:130px 1fr 40px;gap:10px;align-items:center;margin:6px 0}
@@ -78,7 +79,7 @@ h3{font:600 15px/1.2 Georgia,serif;margin:16px 0 8px}
   <div class="brand"><div class="logo" id="lg1"></div><img class="rwh" id="rw1" alt="Philippine Reachwell Distribution Corporation"><h1 style="font-size:16px;margin:0"><span class="badge" id="role">User</span></h1></div>
   <div class="row"><span class="note" id="net" style="margin:0;font-weight:600"></span><span class="note" id="who" style="margin:0"></span><span class="row" id="actions"></span></div>
 </header><nav><button data-v="home">Home</button><button data-v="manpower">Manpower dashboard</button><button data-v="teams">Teams &amp; roster</button><button data-v="targets">Salesman targets</button><button data-v="setting">Target setting</button><button data-v="principal">Per Principal vs. YAGO TGT</button><button data-v="sales">Sales targets</button></nav></div>
-<div id="cover"><div class="cvin"><div class="logo big" id="lg2"></div><p class="note" style="margin:0">Philippine Reachwell Distribution Corporation</p><p class="note" style="margin:0">Block V, Martha Drive, Sta. Catalina, Zamboanga City</p><img class="rw" id="rw2" alt="Philippine Reachwell Distribution Corporation"><button class="p" id="enter" style="margin-top:10px;padding:5px 18px;font-size:13px">Welcome</button></div></div>
+<div id="cover" style="text-align:center;display:flex;flex-direction:column;align-items:center;min-height:100vh;box-sizing:border-box;padding-bottom:24px"><div class="cvtl" style="text-align:center;margin:0 auto;display:flex;flex-direction:column;align-items:center;align-self:flex-start;padding-left:28px;padding-top:18px"><img class="rw" id="rw2" alt="Philippine Reachwell Distribution Corporation"></div><div class="cvin" style="margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:100px"><div class="logo big" id="lg2"></div><button class="p" id="enter" style="margin-top:10px;padding:5px 18px;font-size:13px">Welcome</button></div><p class="note" style="text-align:center;margin-top:auto;padding top:40px;font-size:13px;width:100%;display:block">Philippine Reachwell Distribution Corporation<br>Block V, Martha Drive, Sta. Catalina<br>Zamboanga City, Philippines 7000</p></div>
 <div id="gate" class="card" style="display:none;margin-bottom:12px">Please sign in with your email account to make changes. Without signing in you can only view.</div>
 
 <section id="v-home"><div class="cards" id="cards"></div><div id="home"></div></section>
@@ -93,13 +94,1274 @@ h3{font:600 15px/1.2 Georgia,serif;margin:16px 0 8px}
 <section id="v-setting"><div id="setting"></div></section>
 <section id="v-principal"><div id="principal"></div></section>
 <section id="v-sales"><div id="sales"></div></section>
-<p class="note" style="text-align:center;margin-top:28px">Philippine Reachwell Distribution Corporation · Block V, Martha Drive, Sta. Catalina, Zamboanga City</p>
+<p class="note" style="text-align:center;margin-top:28px">Philippine Reachwell Distribution Corporation · Block V, Martha Drive, Sta. Catalina, Zamboanga City, Philippines 7000</p>
 </div>
 <dialog id="cdlg"><p id="cmsg" style="margin:0 0 12px"></p><div class="row"><button type="button" class="p" id="cyes">Yes</button><button type="button" id="cno">Cancel</button></div></dialog>
 <div id="toast"></div>
 <dialog id="tdlg" style="max-width:480px;width:92%"></dialog>
 <dialog id="dlg"><form method="dialog" id="dform"><b id="dt"></b><input id="d1" placeholder=""><input id="d2" placeholder=""><select id="d3" style="display:none;width:100%;margin:8px 0;padding:7px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit"><option>Booking</option><option>Distribution</option><option>BTDT</option></select><div id="d4" style="display:none;max-height:35vh;overflow:auto;margin:8px 0"></div><div id="derr" class="note" style="color:var(--warn);margin:0"></div><div class="row"><button type="button" class="p" id="dadd">Add</button><button type="button" id="dcancel">Cancel</button></div></form></dialog>
 <script>
+/* ===== HARDCODED DEFAULTS (copied from the old artifact Storage). The page no longer needs Storage or localStorage to show them. ===== */
+const DEFAULT_ACCESS={
+ "admins": [
+  {
+   "id": "u_F75Q6lSnjBXmubL_F3R5cA",
+   "em": "richavila23@gmail.com"
+  }
+ ],
+ "om": {
+  "id": "",
+  "em": "clarklorenzo93@gmail.com",
+  "name": "CLARK LORENZO DELA CRUZ"
+ },
+ "teams": {
+  "t1": {
+   "em": "jesheilmarquez@yahoo.com",
+   "uid": ""
+  },
+  "t2": {
+   "em": "jbruna_reachwell@yahoo.com",
+   "uid": ""
+  },
+  "t3": {
+   "em": "rockyatilano82@gmail.com",
+   "uid": ""
+  },
+  "t4": {
+   "em": "nalvi0729@gmail.com",
+   "uid": ""
+  },
+  "t5": {
+   "em": "elmertanyap2019@gmail.com",
+   "uid": ""
+  },
+  "t6": {
+   "em": "ferrerandroe05@gmail.com",
+   "uid": ""
+  },
+  "t7": {
+   "em": "rbmbcgella@gmail.com",
+   "uid": ""
+  }
+ }
+};
+const DEFAULT_DATA={"D":{
+ "sup": {
+  "t1": {
+   "name": "JESON MARQUEZ",
+   "members": [
+    {
+     "name": "JONALYN SUMOLA",
+     "type": "Booking",
+     "s": [
+      "s14"
+     ],
+     "role": "Booking Salesman",
+     "t": {
+      "s14": "3000000"
+     },
+     "prev": "2600000",
+     "months": "12",
+     "ytd": "42149644.81",
+     "area": ""
+    },
+    {
+     "name": "MICHAEL BAZAN",
+     "type": "Booking",
+     "s": [
+      "s14"
+     ],
+     "role": "Booking Salesman",
+     "months": "12",
+     "prev": "3610000"
+    },
+    {
+     "name": "AGUSTIN FERMIZA",
+     "type": "Booking",
+     "s": [
+      "s16",
+      "s18"
+     ],
+     "role": "Booking Salesman",
+     "prev": "2600000",
+     "months": "12"
+    },
+    {
+     "name": "CHARLIE ANTIPUESTO",
+     "type": "Booking",
+     "s": [
+      "s0",
+      "s5",
+      "s7",
+      "s8",
+      "s10",
+      "s11",
+      "s14",
+      "s17",
+      "s18",
+      "s30",
+      "s33",
+      "s34",
+      "s35"
+     ],
+     "role": "Booking Salesman",
+     "prev": "4510450",
+     "months": "12"
+    },
+    {
+     "name": "CHARLIE CADAY",
+     "type": "Booking",
+     "s": [
+      "s0",
+      "s5",
+      "s7",
+      "s8",
+      "s10",
+      "s11",
+      "s14",
+      "s17",
+      "s18",
+      "s30",
+      "s33",
+      "s34",
+      "s35"
+     ],
+     "role": "Booking Salesman",
+     "prev": "15646800",
+     "months": "12"
+    },
+    {
+     "name": "ERWIN CABAYACRUZ",
+     "type": "Booking",
+     "s": [
+      "s0",
+      "s5",
+      "s7",
+      "s8",
+      "s11",
+      "s14",
+      "s17",
+      "s30",
+      "s33",
+      "s34",
+      "s35"
+     ],
+     "role": "Booking Salesman",
+     "prev": "3718191.31",
+     "months": "12"
+    },
+    {
+     "name": "JAY ALFRED ALFARO",
+     "type": "Booking",
+     "s": [
+      "s35"
+     ],
+     "role": "Booking Salesman",
+     "prev": "3924000",
+     "months": "11"
+    },
+    {
+     "name": "JEROME WEE",
+     "type": "Booking",
+     "s": [
+      "s0",
+      "s5",
+      "s7",
+      "s8",
+      "s10",
+      "s11",
+      "s14",
+      "s16",
+      "s17",
+      "s18",
+      "s30",
+      "s33",
+      "s34",
+      "s35"
+     ],
+     "role": "Booking Salesman",
+     "prev": "7952000",
+     "months": "12"
+    },
+    {
+     "name": "RONATO PRAICO",
+     "type": "Booking",
+     "s": [
+      "s0",
+      "s5",
+      "s7",
+      "s8",
+      "s10",
+      "s11",
+      "s14",
+      "s17",
+      "s30",
+      "s33",
+      "s34",
+      "s35"
+     ],
+     "role": "Booking Salesman",
+     "prev": "2658000",
+     "months": "6"
+    }
+   ],
+   "sub": false,
+   "ro": true
+  },
+  "t2": {
+   "name": "JONIE BRUNA",
+   "members": [
+    {
+     "name": "ROGIE LAI",
+     "type": "Booking",
+     "s": [
+      "s2",
+      "s9",
+      "s13",
+      "s15"
+     ],
+     "role": "Booking Salesman",
+     "t": {
+      "s2": "",
+      "s9": "",
+      "s13": "",
+      "s15": ""
+     }
+    },
+    {
+     "name": "JAYSON SIRINGAN",
+     "type": "Booking",
+     "s": [
+      "s0",
+      "s2",
+      "s5",
+      "s6",
+      "s7",
+      "s8",
+      "s9",
+      "s10",
+      "s11",
+      "s13",
+      "s14",
+      "s15",
+      "s17",
+      "s19",
+      "s20",
+      "s22",
+      "s23",
+      "s24",
+      "s25",
+      "s27",
+      "s28",
+      "s30",
+      "s32",
+      "s33",
+      "s34",
+      "s35"
+     ],
+     "role": "Booking Salesman"
+    },
+    {
+     "name": "JOHN REY YAP",
+     "type": "Booking",
+     "s": [
+      "s0",
+      "s2",
+      "s5",
+      "s7",
+      "s8",
+      "s9",
+      "s11",
+      "s13",
+      "s14",
+      "s15",
+      "s17",
+      "s19",
+      "s20",
+      "s22",
+      "s24",
+      "s25",
+      "s27",
+      "s28",
+      "s30",
+      "s32",
+      "s33",
+      "s34",
+      "s35"
+     ],
+     "role": "Booking Salesman"
+    }
+   ],
+   "sub": false,
+   "ro": true,
+   "scat": {
+    "s0": ""
+   }
+  },
+  "t3": {
+   "name": "ROCKY ATILANO",
+   "members": []
+  },
+  "t4": {
+   "name": "JOEL VILAN",
+   "members": [
+    {
+     "name": "CHRIS ANTHONY BASILIO",
+     "type": "Booking",
+     "s": [
+      "s6",
+      "s21",
+      "s23",
+      "s26",
+      "s28"
+     ],
+     "role": "Booking Salesman"
+    },
+    {
+     "name": "DARWIN ONG",
+     "type": "Booking",
+     "s": [
+      "s6",
+      "s21",
+      "s23",
+      "s26",
+      "s28"
+     ],
+     "role": "Booking Salesman"
+    },
+    {
+     "name": "ERIZALDE ALI",
+     "type": "Booking",
+     "s": [
+      "s21",
+      "s23",
+      "s26"
+     ],
+     "role": "Booking Salesman"
+    }
+   ],
+   "ro": true
+  },
+  "t5": {
+   "name": "ELMER TANYAP",
+   "members": []
+  },
+  "t6": {
+   "name": "ANDROE FERRER",
+   "members": [
+    {
+     "name": "ANDREW TINO",
+     "type": "Booking",
+     "s": [
+      "s35"
+     ],
+     "role": "Booking Salesman",
+     "t": {
+      "s35": "3000000"
+     }
+    }
+   ],
+   "ro": true
+  },
+  "t7": {
+   "name": "ROMEL BRINGUELA",
+   "members": []
+  },
+  "tnqbbm": {
+   "name": "WILBERT HEYROSA",
+   "members": [
+    {
+     "name": "RINO INCISO",
+     "role": "Liaison Officer",
+     "wh": "External",
+     "s": []
+    }
+   ],
+   "ext": "NICKO MACAHIS",
+   "ro": true
+  },
+  "tje3cm": {
+   "name": "REYMOND BANDICO",
+   "members": []
+  },
+  "t72ze0": {
+   "name": "MARK TUBALLA",
+   "members": [],
+   "ext": "GAMVIE ADARO"
+  },
+  "twrtys": {
+   "name": "",
+   "members": [
+    {
+     "name": "CLARK LORENZO DELA CRUZ",
+     "role": "Operations Manager (OM)",
+     "s": []
+    }
+   ],
+   "ro": true
+  }
+ },
+ "teams": [
+  {
+   "id": "twrtys",
+   "name": "Head Office",
+   "sub": "Operations Manager",
+   "g": "Management"
+  },
+  {
+   "id": "t1",
+   "name": "FIELD SALES SUPERVISOR 1",
+   "sub": "FMCG",
+   "g": "ZAMBOANGA CITY"
+  },
+  {
+   "id": "t2",
+   "name": "FIELD SALES SUPERVISOR 2",
+   "sub": "FMCG",
+   "g": "IPIL"
+  },
+  {
+   "id": "t3",
+   "name": "FIELD SALES SUPERVISOR 3",
+   "sub": "FMCG",
+   "g": "DIPOLOG"
+  },
+  {
+   "id": "t4",
+   "name": "FIELD SALES SUPERVISOR 4",
+   "sub": "LOCO & HARDWARE",
+   "g": "ZAMBOANGA CITY"
+  },
+  {
+   "id": "t5",
+   "name": "FIELD SALES SUPERVISOR 5",
+   "sub": "DISTRIBUTION",
+   "g": "PAGADIAN"
+  },
+  {
+   "id": "t6",
+   "name": "FIELD SALES SUPERVISOR 6",
+   "sub": "DISTRIBUTION",
+   "g": "ZAMBOANGA CITY"
+  },
+  {
+   "id": "t7",
+   "name": "FIELD SALES SUPERVISOR 7",
+   "sub": "DISTRIBUTION",
+   "g": "IPIL"
+  },
+  {
+   "id": "tnqbbm",
+   "name": "MARTHA WAREHOUSE",
+   "sub": "SUPERVISOR",
+   "g": "Warehouse"
+  },
+  {
+   "id": "tje3cm",
+   "name": "IPIL WAREHOUSE",
+   "sub": "SUPERVISOR",
+   "g": "Warehouse"
+  },
+  {
+   "id": "t72ze0",
+   "name": "DIPOLOG",
+   "sub": "SUPERVISOR",
+   "g": "Warehouse"
+  }
+ ],
+ "roles": [
+  {
+   "id": "rk9ho1",
+   "name": "Operations Manager (OM)"
+  },
+  {
+   "id": "r1",
+   "name": "Sales Supervisor"
+  },
+  {
+   "id": "r2",
+   "name": "Booking Salesman"
+  },
+  {
+   "id": "r3",
+   "name": "Distribution Salesman"
+  },
+  {
+   "id": "r4",
+   "name": "Junior Salesman"
+  },
+  {
+   "id": "r5",
+   "name": "3rd Man Support"
+  },
+  {
+   "id": "r6",
+   "name": "One Man (Player)"
+  },
+  {
+   "id": "r7",
+   "name": "Warehouse Supervisor"
+  },
+  {
+   "id": "r9",
+   "name": "Liaison Officer"
+  },
+  {
+   "id": "r10",
+   "name": "Inbound Checker"
+  },
+  {
+   "id": "r11",
+   "name": "Outbound Checker"
+  },
+  {
+   "id": "r12",
+   "name": "B.O Incharge"
+  },
+  {
+   "id": "r13",
+   "name": "Delivery Driver"
+  },
+  {
+   "id": "r14",
+   "name": "Delivery Helper"
+  },
+  {
+   "id": "r15",
+   "name": "WH Picker"
+  },
+  {
+   "id": "rsmfd7",
+   "name": "Admin"
+  },
+  {
+   "id": "r4qvr9",
+   "name": "Invoicer"
+  }
+ ],
+ "c": {
+  "r1": {
+   "t1": 1,
+   "t2": 1,
+   "t3": 1,
+   "t4": 1,
+   "t5": 1,
+   "t6": 1,
+   "t7": 1,
+   "t8": 0,
+   "t9": 0,
+   "t10": 0
+  },
+  "r2": {
+   "t1": 9,
+   "t2": 5,
+   "t3": 5,
+   "t4": 3,
+   "t5": 0,
+   "t6": 2,
+   "t7": 1,
+   "t8": 0,
+   "t9": 0,
+   "t10": 0
+  },
+  "r3": {
+   "t1": 0,
+   "t2": 0,
+   "t3": 0,
+   "t4": 0,
+   "t5": 5,
+   "t6": 2,
+   "t7": 6,
+   "t8": 0,
+   "t9": 0,
+   "t10": 0
+  },
+  "r4": {
+   "t1": 0,
+   "t2": 0,
+   "t3": 0,
+   "t4": 0,
+   "t5": 4,
+   "t6": 0,
+   "t7": 0,
+   "t8": 0,
+   "t9": 0,
+   "t10": 0
+  },
+  "r5": {
+   "t1": 0,
+   "t2": 0,
+   "t3": 0,
+   "t4": 0,
+   "t5": 0,
+   "t6": 0,
+   "t7": 0,
+   "t8": 0,
+   "t9": 0,
+   "t10": 0
+  },
+  "r6": {
+   "t1": 0,
+   "t2": "0",
+   "t3": 0,
+   "t4": 0,
+   "t5": "0",
+   "t6": 0,
+   "t7": 0,
+   "t8": 0,
+   "t9": 0,
+   "t10": 0
+  },
+  "r7": {
+   "t1": 0,
+   "t2": 0,
+   "t3": 0,
+   "t4": 0,
+   "t5": 0,
+   "t6": 0,
+   "t7": 0,
+   "t8": 1,
+   "t9": 1,
+   "t10": 1
+  },
+  "r8": {
+   "t1": 0,
+   "t2": 0,
+   "t3": 0,
+   "t4": 0,
+   "t5": 0,
+   "t6": 0,
+   "t7": 0,
+   "t8": 3,
+   "t9": 1,
+   "t10": 0
+  },
+  "r9": {
+   "t1": 0,
+   "t2": 0,
+   "t3": 0,
+   "t4": 0,
+   "t5": 0,
+   "t6": 0,
+   "t7": 0,
+   "t8": 1,
+   "t9": 0,
+   "t10": 0
+  },
+  "r10": {
+   "t1": 0,
+   "t2": 0,
+   "t3": 0,
+   "t4": 0,
+   "t5": 0,
+   "t6": 0,
+   "t7": 0,
+   "t8": 1,
+   "t9": 1,
+   "t10": 1
+  },
+  "r11": {
+   "t1": 0,
+   "t2": 0,
+   "t3": 0,
+   "t4": 0,
+   "t5": 0,
+   "t6": 0,
+   "t7": 0,
+   "t8": 2,
+   "t9": "Shared",
+   "t10": "Shared"
+  },
+  "r12": {
+   "t1": 0,
+   "t2": 0,
+   "t3": 0,
+   "t4": 0,
+   "t5": 0,
+   "t6": 0,
+   "t7": 0,
+   "t8": 1,
+   "t9": 1,
+   "t10": 1
+  },
+  "r13": {
+   "t1": 0,
+   "t2": 0,
+   "t3": 0,
+   "t4": 0,
+   "t5": "0",
+   "t6": 0,
+   "t7": 0,
+   "t8": 9,
+   "t9": 6,
+   "t10": 6
+  },
+  "r14": {
+   "t1": 0,
+   "t2": 0,
+   "t3": 0,
+   "t4": 0,
+   "t5": 0,
+   "t6": 0,
+   "t7": 0,
+   "t8": 9,
+   "t9": 6,
+   "t10": 6
+  },
+  "r15": {
+   "t1": 0,
+   "t2": 0,
+   "t3": 0,
+   "t4": 0,
+   "t5": 0,
+   "t6": 0,
+   "t7": 0,
+   "t8": 5,
+   "t9": 3,
+   "t10": 4
+  },
+  "retoxt": {},
+  "rgau07": {
+   "t1": "1"
+  },
+  "rtvxvm": {
+   "t1": "1"
+  },
+  "rk9ho1": {},
+  "rsmfd7": {
+   "twrtys": "1"
+  },
+  "r4qvr9": {
+   "twrtys": "1"
+  }
+ },
+ "targets": {
+  "booking": {
+   "t1": 46855841,
+   "t2": 0
+  },
+  "dist": {
+   "t2": 0
+  }
+ },
+ "suppliers": [
+  {
+   "id": "s0",
+   "code": "3M",
+   "name": "3M Philippines, Inc.",
+   "active": true,
+   "skus": 150,
+   "wsk": [
+    150,
+    150,
+    150
+   ]
+  },
+  {
+   "id": "s1",
+   "code": "AGP",
+   "name": "AGP Corporation",
+   "active": false,
+   "skus": 25,
+   "wsk": [
+    25,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "s2",
+   "code": "CI",
+   "name": "Candyman, Inc.",
+   "active": true,
+   "skus": 16,
+   "wsk": [
+    0,
+    16,
+    16
+   ]
+  },
+  {
+   "id": "s3",
+   "code": "CACC",
+   "name": "Crown Asia Chemicals Corporation",
+   "active": false,
+   "skus": 191,
+   "wsk": [
+    191,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "s4",
+   "code": "DOLE",
+   "name": "Dole Philippines, Inc.",
+   "active": true,
+   "skus": 38,
+   "wsk": [
+    0,
+    38,
+    38
+   ]
+  },
+  {
+   "id": "s5",
+   "code": "NM",
+   "name": "Earth Homecare Products (Philippines), Inc",
+   "active": true,
+   "skus": 74,
+   "wsk": [
+    74,
+    74,
+    74
+   ]
+  },
+  {
+   "id": "s6",
+   "code": "EPHI",
+   "name": "Energizer Philippines, Inc.",
+   "active": true,
+   "skus": 137,
+   "wsk": [
+    50,
+    137,
+    137
+   ]
+  },
+  {
+   "id": "s7",
+   "code": "FBI",
+   "name": "Fiberline Industries, Inc.",
+   "active": true,
+   "skus": 145,
+   "wsk": [
+    145,
+    145,
+    145
+   ]
+  },
+  {
+   "id": "s8",
+   "code": "GAI",
+   "name": "Golden ABC Inc (Poroco)",
+   "active": true,
+   "skus": 170,
+   "wsk": [
+    184,
+    184,
+    184
+   ]
+  },
+  {
+   "id": "s9",
+   "code": "GGG",
+   "name": "Green Gold Gourmet Foods, Inc.",
+   "active": true,
+   "skus": 4,
+   "wsk": [
+    0,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "s10",
+   "code": "TIPC",
+   "name": "Treasure Island",
+   "active": true,
+   "skus": 41,
+   "wsk": [
+    41,
+    41,
+    41
+   ]
+  },
+  {
+   "id": "s11",
+   "code": "KI",
+   "name": "Kalam Industry",
+   "active": true,
+   "skus": 6,
+   "wsk": [
+    6,
+    6,
+    6
+   ]
+  },
+  {
+   "id": "s12",
+   "code": "KBF",
+   "name": "Knotsberry Farms Mfg. Co., Inc.",
+   "active": false,
+   "skus": 23,
+   "wsk": [
+    0,
+    23,
+    23
+   ]
+  },
+  {
+   "id": "s13",
+   "code": "KSK",
+   "name": "KSK Food Products",
+   "active": true,
+   "skus": 33,
+   "wsk": [
+    0,
+    33,
+    33
+   ]
+  },
+  {
+   "id": "s14",
+   "code": "LAC-NF",
+   "name": "Lamoiyan Corporation",
+   "active": true,
+   "skus": 122,
+   "wsk": [
+    122,
+    122,
+    0
+   ]
+  },
+  {
+   "id": "s15",
+   "code": "LFVC",
+   "name": "Linkage Foods",
+   "active": true,
+   "skus": 57,
+   "wsk": [
+    0,
+    57,
+    57
+   ]
+  },
+  {
+   "id": "s16",
+   "code": "MDC",
+   "name": "Madre de Cacao",
+   "active": true,
+   "skus": 20,
+   "wsk": [
+    20,
+    20,
+    20
+   ]
+  },
+  {
+   "id": "s17",
+   "code": "MW-NF",
+   "name": "Manila Wax",
+   "active": true,
+   "skus": 30,
+   "wsk": [
+    30,
+    30,
+    30
+   ]
+  },
+  {
+   "id": "s18",
+   "code": "MP",
+   "name": "Mars Pet",
+   "active": true,
+   "skus": 111,
+   "wsk": [
+    111,
+    111,
+    111
+   ]
+  },
+  {
+   "id": "s19",
+   "code": "MDI-RBL",
+   "name": "Maryland Distributors Inc.",
+   "active": true,
+   "skus": 8,
+   "wsk": [
+    0,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "s20",
+   "code": "NI",
+   "name": "Nicecom",
+   "active": true,
+   "skus": 6,
+   "wsk": [
+    0,
+    6,
+    6
+   ]
+  },
+  {
+   "id": "s21",
+   "code": "NP",
+   "name": "Nippon Paint",
+   "active": true,
+   "skus": 249,
+   "wsk": [
+    249,
+    249,
+    0
+   ]
+  },
+  {
+   "id": "s22",
+   "code": "NKFD",
+   "name": "Noodle King Food Products",
+   "active": true,
+   "skus": 11,
+   "wsk": [
+    0,
+    11,
+    11
+   ]
+  },
+  {
+   "id": "s23",
+   "code": "BPP",
+   "name": "North Trend Marketing Corporation",
+   "active": true,
+   "skus": 57,
+   "wsk": [
+    59,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "s24",
+   "code": "RFC",
+   "name": "Regent Foods Corporation",
+   "active": true,
+   "skus": 46,
+   "wsk": [
+    0,
+    46,
+    46
+   ]
+  },
+  {
+   "id": "s25",
+   "code": "RFM",
+   "name": "RFM Corporation",
+   "active": true,
+   "skus": 106,
+   "wsk": [
+    0,
+    106,
+    106
+   ]
+  },
+  {
+   "id": "s26",
+   "code": "RBI",
+   "name": "Robert Bosch, Inc.",
+   "active": true,
+   "skus": 196,
+   "wsk": [
+    196,
+    196,
+    0
+   ]
+  },
+  {
+   "id": "s27",
+   "code": "SNF",
+   "name": "San Nicolas",
+   "active": true,
+   "skus": 62,
+   "wsk": [
+    0,
+    62,
+    62
+   ]
+  },
+  {
+   "id": "s28",
+   "code": "SPHI",
+   "name": "Signify Philippines Inc.",
+   "active": true,
+   "skus": 83,
+   "wsk": [
+    83,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "s29",
+   "code": "STTS",
+   "name": "Solid Trend Trade Sales Inc. (CST)",
+   "active": false,
+   "skus": 60,
+   "wsk": [
+    60,
+    60,
+    0
+   ]
+  },
+  {
+   "id": "s30",
+   "code": "SMC-NF",
+   "name": "Sunshine Mushroom Center",
+   "active": true,
+   "skus": 2,
+   "wsk": [
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "id": "s31",
+   "code": "SCWI",
+   "name": "Sycwin Coatings & Wires, Inc.",
+   "active": false,
+   "skus": 65,
+   "wsk": [
+    65,
+    65,
+    0
+   ]
+  },
+  {
+   "id": "s32",
+   "code": "SGM",
+   "name": "Symply G",
+   "active": true,
+   "skus": 76,
+   "wsk": [
+    0,
+    76,
+    76
+   ]
+  },
+  {
+   "id": "s33",
+   "code": "UHPI",
+   "name": "Uni-Care Hygienic Products, Inc.",
+   "active": true,
+   "skus": 33,
+   "wsk": [
+    33,
+    33,
+    33
+   ]
+  },
+  {
+   "id": "s34",
+   "code": "VMC",
+   "name": "Vibelle Manufacturing Corporation",
+   "active": true,
+   "skus": 164,
+   "wsk": [
+    164,
+    164,
+    164
+   ]
+  },
+  {
+   "id": "s35",
+   "code": "WMC-NF",
+   "name": "Wellmade Manufacturing Corporation",
+   "active": true,
+   "skus": 146,
+   "wsk": [
+    146,
+    146,
+    146
+   ]
+  }
+ ],
+ "tsups": {
+  "t1": [],
+  "t2": [],
+  "t6": [],
+  "t3": [],
+  "t4": [],
+  "t5": [],
+  "t7": []
+ },
+ "colmap": [
+  "t1",
+  "t1",
+  "t1",
+  "t1",
+  "t1",
+  "t1",
+  "t1"
+ ],
+ "lbSales": "Sales Dec 25–Nov 26",
+ "appr": {
+  "t2": {
+   "ok": false
+  }
+ },
+ "gp": {
+  "year": 2027,
+  "days": [
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "spread": false,
+  "hist": [
+   {
+    "y": 2023,
+    "t": 0
+   },
+   {
+    "y": 2024,
+    "t": 0
+   },
+   {
+    "y": 2025,
+    "t": 0
+   },
+   {
+    "y": 2026,
+    "t": 0
+   }
+  ],
+  "areas": [
+   "Mainland",
+   "Island",
+   "Sibugay",
+   "POD",
+   "Pagadian"
+  ],
+  "mgmt": "",
+  "ao": {},
+  "ah": {},
+  "notes": [],
+  "dn": 1
+ },
+ "growth": "15",
+ "om": "CLARK LORENZO DELA CRUZ",
+ "scheme": {
+  "on": true,
+  "floor": 7500000,
+  "lift": 20,
+  "size": 5
+ }
+},"FS":{}};
+function applyAccess(d){const a=DEFAULT_ACCESS;d.admins=(a.admins||[]).map(x=>({...x}));d.omUid=(a.om&&a.om.id)||"";d.omEm=(a.om&&a.om.em)||"";if(a.om&&a.om.name&&!d.om)d.om=a.om.name;(d.teams||[]).forEach(t=>{const x=(a.teams||{})[t.id];if(x){t.em=x.em||"";t.uid=x.uid||null;}});return d;}
+function defaultD(){return applyAccess(JSON.parse(JSON.stringify(DEFAULT_DATA.D)));}
+
 const DEF={
 teams:[
 {id:"t1",name:"FSS Marquez",sub:"FMCG",g:"FMCG"},{id:"t2",name:"FSS Bruna",sub:"FMCG",g:"FMCG"},{id:"t3",name:"FSS Atilano",sub:"FMCG",g:"FMCG"},
@@ -112,8 +1374,8 @@ targets:{booking:{t1:46855841,t2:15145000},dist:{}}
 // normalise seed into {teams, roles:[{id,name}], c:{roleId:{teamId:val}}, targets}
 function seed(){const d={sup:{},teams:DEF.teams,roles:[],c:{},targets:JSON.parse(JSON.stringify(DEF.targets))};
 DEF.roles.forEach(([id,name,v])=>{d.roles.push({id,name});d.c[id]={};DEF.teams.forEach((t,i)=>d.c[id][t.id]=v[i]);});return d;}
-let view=(location.hash||'#home').slice(1),D=seed(),canEdit=false,preview=false,ref=null,timer=null;
-const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let view=(location.hash||'#home').slice(1),D=defaultD(),canEdit=false,preview=false,ref=null,timer=null;
+const LS={get(){return null},set(){}}; /* no localStorage: nothing is read from or kept in the browser */
 const offlineFile=typeof claude==="undefined";
 let pending=LS.get("prdc_pend")==="1";
 if(window.__SNAP&&window.__SNAP.D)D=window.__SNAP.D;
@@ -129,7 +1391,7 @@ function cacheLocal(){LS.set("prdc_D",JSON.stringify(D));LS.set("prdc_FS",JSON.s
 function netChip(){const e=$("net");if(!e)return;e.textContent=offlineFile?"Offline copy":(navigator.onLine===false?"Offline":(pending?"Syncing…":""));}
 function save(){cacheLocal();pending=true;LS.set("prdc_pend","1");clearTimeout(timer);$("status").textContent="Saving…";netChip();
 timer=setTimeout(async()=>{try{
- if(offlineFile){$("status").textContent="Saved on this device";return;}
+ if(offlineFile){$("status").textContent="Offline view — changes are not saved";return;}
  if(canEdit&&ref)await ref.set({json:JSON.stringify(D)});
  if(fssLoaded&&DB)for(const u of Object.keys(FS)){if(!(canEdit||u===me))continue;const j=JSON.stringify(FS[u]);if(j!==last[u]){await DB.doc("fss/"+u).set({json:j});last[u]=j;}}
  pending=false;LS.set("prdc_pend","0");$("status").textContent="Saved";netChip();
@@ -172,7 +1434,7 @@ function actions(){const a=$("actions");let h="";
  on("pv",()=>{adminOn=false;render()});on("am",openAdd);on("mp",openPos);
  on("ar",()=>ask("Add position","Position name","",v=>{if(!v[0])return;const id=uid("r");D.roles.push({id,name:v[0]});D.c[id]={};save();render()}));
  on("at",()=>ask("Add FSS / team","Team name","Sub-label (e.g. FMCG, or Martha Warehouse)",v=>{if(!v[0])return;const wh=/^warehouse/i.test(v[2]);D.teams.push({id:uid("t"),name:v[0],sub:v[1]||"",g:wh?"Warehouse":(v[1]||"Other")});save();render()},1,0,["FSS / Sales team","Warehouse / Logistics"]));
- on("rs",()=>cfm("Reset everything to the original figures?",()=>{D=seed();save();render()}));
+ on("rs",()=>cfm("Reset everything to the original figures?",()=>{D=defaultD();save();render()}));
  on("csv",csv);}
 function openAdd(){const d=$("tdlg");const sl_="padding:7px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;width:100%;margin:6px 0";
  d.innerHTML=`<div><b>Add manpower</b><p class="note">Counts that come from the roster (salesmen, supervisors) are added in Teams &amp; roster. Other positions are added here.</p><select id="am1" style="${sl_}">${D.teams.map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join("")}</select><select id="am2" style="${sl_}">${D.roles.map(r=>`<option value="${r.id}">${esc(r.name)}</option>`).join("")}</select><input id="am3" type="number" min="1" value="1" style="${sl_}"><div class="row"><button type="button" class="p" id="amok">Add</button><button type="button" data-close="1">Cancel</button></div></div>`;
@@ -201,7 +1463,7 @@ document.addEventListener("click",e=>{const t=e.target;
  if(t.dataset.dr){const id=t.dataset.dr;cfm("Remove this position?",()=>{D.roles=D.roles.filter(r=>r.id!==id);save();render();});}
  if(t.dataset.dt){const id=t.dataset.dt;cfm("Delete this FSS / team and its roster?",()=>{D.teams=D.teams.filter(x=>x.id!==id);if(D.sup)delete D.sup[id];save();render();});}});
 $("q").oninput=render;$("grp").onchange=render;$("wh").onchange=render;
-let UM=null,me=null,DB=null,FS={},last={},NAMES={},fssLoaded=false;
+let UM=null,me=null,DB=null,FS=JSON.parse(JSON.stringify(DEFAULT_DATA.FS)),last={},NAMES={},fssLoaded=false;
 if(window.__SNAP&&window.__SNAP.FS)FS=window.__SNAP.FS;
 try{const f0=LS.get("prdc_FS");if(f0)FS=JSON.parse(f0);}catch(e){}
 const S=t=>{const tm=D.teams.find(x=>x.id===t);if(tm&&tm.uid){const f=FS[tm.uid]=FS[tm.uid]||{};return f.sup=f.sup||{name:"",members:[]};}D.sup=D.sup||{};return D.sup[t]=D.sup[t]||{name:"",members:[]}};
@@ -237,7 +1499,7 @@ function renderHome(){
   h+=`</table></div>`;}
  $("home").innerHTML=h+`<p class="note">Open “Teams &amp; roster” to see each supervisor and the people under them.</p>`;}
 function renderTeams(){const A=admin();
- $("teams").innerHTML=(A&&UM?accessPanel():"")+D.teams.filter(t=>t.g!=="Management").map(t=>{const s=S(t.id),E=canTeam(t.id);
+ $("teams").innerHTML=(A?accessPanel():"")+D.teams.filter(t=>t.g!=="Management").map(t=>{const s=S(t.id),E=canTeam(t.id);
   const who=t.uid?`<div class="mut" style="font-size:13px">FSS user: ${esc(NAMES[t.uid]||"assigned")}${t.uid===me?" (you)":""}</div>`:"";
   return `<div class="card tc">${A?`<div class="mr"><input data-tn="${t.id}" value="${esc(t.name)}" placeholder="Team / FSS name" style="font-weight:700"><button class="x" data-dt="${t.id}" title="Delete team">🗑 Delete</button></div><div class="mr"><input data-ts="${t.id}" value="${esc(t.sub||"")}" placeholder="Sub-label (e.g. FMCG)"><input data-tg="${t.id}" value="${esc(t.g||"")}" placeholder="Group"></div>`:`<b>${esc(t.name)}</b><div class="th"><small>${esc(t.sub||"")}</small></div>`}${who}${A&&UM?`<div style="margin:6px 0"><button data-asg="${t.id}">${t.uid?"Change FSS user":"Assign FSS user"}</button></div>`:""}
   ${(t.g==="Warehouse"?[["name","Internal supervisor"],["ext","External supervisor"]]:[["name","Supervisor"]]).map(([f,l])=>`<label>${l}</label>${E?`<input style="width:100%" data-sup="${t.id}|${f}" value="${esc(s[f]||"")}" placeholder="${l} name">`:`<div>${s[f]?esc(s[f]):'<span class="mut">Not assigned</span>'}</div>`}`).join("")}
@@ -251,14 +1513,15 @@ function assign(tid,uid,name){const tm=D.teams.find(x=>x.id===tid);const cur=JSO
  else{D.sup=D.sup||{};D.sup[tid]=cur;D.tsups=D.tsups||{};D.tsups[tid]=sc;}
  save();render();}
 function accessPanel(){const L=D.teams.filter(t=>t.g!=="Management"),adm=D.admins||[];
- const who=id=>id?esc(NAMES[id]||"registered")+(id===me?" (you)":""):'<span class="mut">not assigned</span>';
+ const mut=s=>`<span class="mut">${s}</span>`;
+ const who=(id,em)=>id?esc(NAMES[id]||em||"registered")+(id===me?" (you)":""):(em?mut("email saved · not linked to an account yet"):mut("not assigned"));
  const inp=(attr,v)=>`<input ${attr} value="${esc(v||"")}" placeholder="name@company.com" style="width:220px;text-align:left">`;
  const row=(r,e,w,b)=>`<tr><td style="text-align:left">${r}</td><td>${e}</td><td>${w}</td><td>${b}</td></tr>`;
- let rows=adm.map((a,i)=>row("Admin",inp(`data-aem="${i}"`,a.em),who(a.id),`<button data-adel="${i}">Remove</button>`)).join("");
- rows+=row("Admin","",'<span class="mut">add another admin</span>','<button data-acc="Admin">+ Add admin</button>');
- rows+=row("Operations Manager (OM)",inp('data-omem="1"',D.omEm),(D.omUid?who(D.omUid):'<span class="mut">not assigned</span>')+(D.om?" · "+esc(D.om):""),`<button data-acc="OM">${D.omUid?"Change":"Find &amp; assign"}</button>${D.omUid?' <button data-omx="1">Remove</button>':""}`);
- rows+=L.map(t=>row(esc(t.name),inp(`data-em="${t.id}"`,t.em),t.uid?esc(NAMES[t.uid]||"assigned")+(t.uid===me?" (you)":""):'<span class="mut">not assigned</span>',`<button data-asg="${t.id}">${t.uid?"Change":"Find &amp; assign"}</button>`)).join("");
- return `<div class="card" style="grid-column:1/-1"><b>Access — register everyone who will use the link</b><p class="note" style="margin:4px 0 8px"><b>Admin</b> changes everything (share as <b>Editor</b>). <b>OM</b> sees everything and approves or reopens each FSS (share as <b>Contributor</b>). <b>FSS</b> edits only their own FSS (share as <b>Contributor</b>). Registered people land in their role automatically when they open the link.</p><div class="bar"><button class="p" data-acc="">+ Add access</button></div><div class="scroll"><table style="min-width:0"><tr><th style="text-align:left">Role / FSS</th><th>Email (your record)</th><th>Registered person</th><th></th></tr>${rows}</table></div></div>`;}
+ let rows=adm.map((a,i)=>row("Admin",inp(`data-aem="${i}"`,a.em),who(a.id,a.em),`<button data-adel="${i}">Remove</button>`)).join("");
+ if(UM)rows+=row("Admin","",mut("add another admin"),'<button data-acc="Admin">+ Add admin</button>');
+ rows+=row("Operations Manager (OM)",inp('data-omem="1"',D.omEm),who(D.omUid,D.omEm)+(D.om?" · "+esc(D.om):""),UM?`<button data-acc="OM">${D.omUid?"Change":"Find &amp; assign"}</button>${D.omUid?' <button data-omx="1">Remove</button>':""}`:"");
+ rows+=L.map(t=>row(esc(t.name)+(t.sub?` <small class="mut">${esc(t.sub)}</small>`:""),inp(`data-em="${t.id}"`,t.em),who(t.uid,t.em),UM?`<button data-asg="${t.id}">${t.uid?"Change":"Find &amp; assign"}</button>`:"")).join("");
+ return `<div class="card" style="grid-column:1/-1"><b>Access — register everyone who will use the link</b><p class="note" style="margin:4px 0 8px"><b>Admin</b> changes everything (share as <b>Editor</b>). <b>OM</b> sees everything and approves or reopens each FSS (share as <b>Contributor</b>). <b>FSS</b> edits only their own FSS (share as <b>Contributor</b>). These emails are saved inside the page itself.</p>${UM?'<div class="bar"><button class="p" data-acc="">+ Add access</button></div>':""}<div class="scroll"><table style="min-width:0"><tr><th style="text-align:left">Role / FSS</th><th>Email (saved)</th><th>Registered person</th><th></th></tr>${rows}</table></div></div>`;}
 function openAccess(role){const d=$("tdlg"),st="padding:7px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;width:100%;margin:6px 0";
  d.innerHTML=`<div><b>Add access</b><p class="note">Search by email or name (people in your organization). Then share the page with them: Editor for Admin, Contributor for OM and FSS.</p><select id="ar1" style="${st}"><option value="Admin">Admin</option><option value="OM">Operations Manager (OM)</option><option value="FSS">FSS user</option></select><select id="ar2" style="${st};display:none">${D.teams.filter(t=>t.g!=="Management").map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join("")}</select><input id="ar3" placeholder="Search by email or name" style="${st}"><div id="ar4" style="margin:6px 0;max-height:38vh;overflow:auto"></div><div class="row"><button type="button" data-close="1">Close</button></div></div>`;
  const r1=$("ar1"),r2=$("ar2"),inp=$("ar3"),box=$("ar4");r1.value=role||"Admin";const sync=()=>{r2.style.display=r1.value==="FSS"?"":"none"};r1.onchange=sync;sync();
@@ -631,7 +1894,7 @@ render();
 (async()=>{try{
  UM=await claude.use("user");const user=UM;canEdit=user?(await user.canEdit()):false;me=user?await user.id():null;LS.set("prdc_ce",canEdit?"1":"0");LS.set("prdc_me",me||"");try{if(UM&&me){const p=await UM.profiles([me]);whoName=(p[me]&&p[me].name)||"";}}catch(e){}gate=!me;
  const db=await claude.use("db");
- if(db){ref=db.doc("manpower/main");DB=db;db.collection("fss").onSnapshot(sn=>{const n={};sn.docs.forEach(x=>{try{n[x.id]=JSON.parse(x.data().json)}catch(e){}});if(!pending){FS=n;cacheLocal();}last={};for(const k in n)last[k]=JSON.stringify(n[k]);fssLoaded=true;render();},()=>{});
+ if(db){ref=db.doc("manpower/main");DB=db;db.collection("fss").onSnapshot(sn=>{const n={};sn.docs.forEach(x=>{try{n[x.id]=JSON.parse(x.data().json)}catch(e){}});if(!pending){FS=Object.assign({},JSON.parse(JSON.stringify(DEFAULT_DATA.FS)),n);}last={};for(const k in n)last[k]=JSON.stringify(n[k]);fssLoaded=true;render();},()=>{});
   ref.onSnapshot(s=>{if(s.exists&&!pending){try{D=JSON.parse(s.data().json);cacheLocal();}catch(e){}}render();},()=>{});if(pending)setTimeout(save,1500);}
  render();
 }catch(e){if(offlineFile){canEdit=true;adminOn=true;whoName="Offline copy";}else if(LS.get("prdc_ce")==="1"){canEdit=true;me=LS.get("prdc_me")||null;}render();}})();
