@@ -1986,5 +1986,34 @@ if(typeof render==="function")render();}}}catch(e){}},2000);
   });
 })();
 </script>
+  <script>
+// SECRET 3x CLICK - Admins: Rich Avila + OM Clark
+(function(){
+  // Ayusin yung pangalan para kilalanin kayo pareho
+  try{
+    var n = (localStorage.getItem("prdc_name") || "").trim();
+    var low = n.toLowerCase();
+    // Ikaw
+    if(low === "rich" || low === "rich avila"){
+      localStorage.setItem("prdc_name", "Rich Avila");
+    }
+    // Si OM - kahit "Clark" lang i-type niya, gawin nating buo
+    if(low === "clark" || low === "clark dela cruz" || low === "clark lorenzo" || low === "clark lorenzo dela cruz"){
+      localStorage.setItem("prdc_name", "CLARK LORENZO DELA CRUZ");
+    }
+  }catch(e){}
+
+  // Gawing mas madali yung 3x click: 2 sec window
+  var clicks = 0, timer = null;
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if(t && (t.tagName==="IMG" || (t.className && t.className.toString().indexOf("logo")!==-1))){
+      clicks++;
+      if(timer) clearTimeout(timer);
+      timer = setTimeout(function(){ clicks = 0; }, 2000);
+    }
+  });
+})();
+</script>
 </body>
 </html>
