@@ -1970,7 +1970,7 @@ setTimeout(async function(){try{var r=await fetch("https://prdc-game-plan-defaul
     if(t && t.textContent && t.textContent.trim()==="Welcome"){
       setTimeout(function(){
         if(!getName()){
-          var n = prompt("Anong pangalan mo? (Lalabas to sa taas bilang Signed in:)");
+          var n = prompt("Please type your email address: ");
           if(n && n.trim()){
             try{ localStorage.setItem("prdc_name", n.trim()); }catch(e){}
             fixName();
