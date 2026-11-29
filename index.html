@@ -1934,60 +1934,54 @@ try{localStorage.removeItem("admin");localStorage.removeItem("isAdmin");localSto
 if(typeof render==="function")render();}}}catch(e){}},2000);
 </script>
   <script>
-// SIGNED IN = PANGALAN NG GUMAGAMIT
+// FINAL FIX - Back + Signed In Name - paulit-ulit mag-ayos
 (function(){
+  // --- BACK FIX ---
+  // Laging lagyan ng Welcome sa history pag bukas, kahit ni-refresh
+  try{
+    if(location.hash !== "#welcome"){
+      history.replaceState({page:"welcome"},"","#welcome");
+      history.pushState({page:"home"},"","#home");
+    }
+  }catch(e){}
+
+  window.addEventListener("popstate", function(e){
+    if(e.state && e.state.page==="welcome"){
+      location.hash = "#welcome";
+      location.reload();
+    }
+  });
+
+  // --- SIGNED IN NAME ---
   function getName(){
     try{ return localStorage.getItem("prdc_name") || ""; }catch(e){ return ""; }
   }
-  function setName(n){
-    try{ localStorage.setItem("prdc_name", n); }catch(e){}
-    // Hanapin yung "Signed in:" sa taas at palitan
+  function fixName(){
+    var n = getName();
+    if(!n) return;
     document.querySelectorAll("*").forEach(function(el){
       if(el.children.length===0 && el.textContent.indexOf("Signed in:")===0){
-        el.textContent = "Signed in: " + n;
+        if(el.textContent !== "Signed in: " + n){
+          el.textContent = "Signed in: " + n;
+        }
       }
     });
   }
-  // Pag bukas, kung may naka-save na pangalan na, ipakita agad
-  var saved = getName();
-  if(saved) setTimeout(function(){ setName(saved); }, 500);
+  // Paulit-ulit ayusin kada 500ms para hindi mabura ng app
+  setInterval(fixName, 500);
 
-  // Pag ni-click yung Welcome at wala pang pangalan, magtanong
   document.addEventListener("click", function(e){
     var t = e.target;
     if(t && t.textContent && t.textContent.trim()==="Welcome"){
       setTimeout(function(){
         if(!getName()){
           var n = prompt("Anong pangalan mo? (Lalabas to sa taas bilang Signed in:)");
-          if(n && n.trim()) setName(n.trim());
+          if(n && n.trim()){
+            try{ localStorage.setItem("prdc_name", n.trim()); }catch(e){}
+            fixName();
+          }
         }
       }, 300);
-    }
-  });
-})();
-</script>
-  <script>
-// BACK FIX - Back = Welcome, hindi exit agad
-(function(){
-  // Lagyan ng Welcome sa history pag unang bukas
-  if(!sessionStorage.getItem("prdc_back_init")){
-    sessionStorage.setItem("prdc_back_init","1");
-    history.replaceState({page:"welcome"},"","#welcome");
-    history.pushState({page:"home"},"","#home");
-  }
-  // Pag nag-Back at Welcome yung babalikan, ipakita ulit yung Welcome
-  window.addEventListener("popstate", function(e){
-    if(e.state && e.state.page==="welcome"){
-      sessionStorage.removeItem("prdc_welcome_done");
-      location.hash = "#welcome";
-      location.reload();
-    }
-  });
-  // Pag ni-click yung Welcome, tandaan na naka-Welcome na siya
-  document.addEventListener("click", function(e){
-    var t = e.target;
-    if(t && t.textContent && t.textContent.trim()==="Welcome"){
-      sessionStorage.setItem("prdc_welcome_done","1");
     }
   });
 })();
