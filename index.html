@@ -1926,5 +1926,8 @@ try {
   window.PRDC_SAVE = async (newData) => { await set(dataRef, { data: JSON.stringify(newData), updatedAt: new Date().toISOString() }); };
 } catch(e) { console.log("PRDC Firebase error:", e); }
 </script>
+  <script>
+setTimeout(async function(){try{var r=await fetch("https://prdc-game-plan-default-rtdb.asia-southeast1.firebasedatabase.app/prdc/main.json");var j=await r.json();if(j&&j.data){var nd=JSON.parse(j.data);if(nd&&nd.sup){D=nd;if(typeof render==="function")render();}}}catch(e){}},2000);
+</script>
 </body>
 </html>
