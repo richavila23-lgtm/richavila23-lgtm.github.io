@@ -1899,5 +1899,32 @@ render();
  render();
 }catch(e){if(offlineFile){canEdit=true;adminOn=true;whoName="Offline copy";}else if(LS.get("prdc_ce")==="1"){canEdit=true;me=LS.get("prdc_me")||null;}render();}})();
 </script>
+  <!-- FIREBASE CONNECT - PRDC GAME PLAN - REALTIME DATABASE -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getDatabase, ref, get, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyBtnJyLWOby1-5pOjhmRY7FRX1tbuiPp0A",
+  authDomain: "prdc-game-plan.firebaseapp.com",
+  databaseURL: "https://prdc-game-plan-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "prdc-game-plan",
+  storageBucket: "prdc-game-plan.firebasestorage.app",
+  messagingSenderId: "15692572734",
+  appId: "1:15692572734:web:a9e1a376ba68d4f820896f"
+};
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+const dataRef = ref(db, "prdc/main");
+try {
+  const snap = await get(dataRef);
+  if (!snap.exists() && typeof DEFAULT_ACCESS !== "undefined") {
+    await set(dataRef, { data: JSON.stringify(DEFAULT_ACCESS), updatedAt: new Date().toISOString() });
+  }
+  onValue(dataRef, (s) => { if (s.exists()) console.log("PRDC: Realtime DB connected"); });
+  window.PRDC_DB = db;
+  window.PRDC_REF = dataRef;
+  window.PRDC_SAVE = async (newData) => { await set(dataRef, { data: JSON.stringify(newData), updatedAt: new Date().toISOString() }); };
+} catch(e) { console.log("PRDC Firebase error:", e); }
+</script>
 </body>
 </html>
