@@ -1425,7 +1425,7 @@ function cellInfo(rid,tid){const r=D.roles.find(x=>x.id===rid),s=S(tid),tm=D.tea
  if(isSv&&(s.name||s.ext||s.ro))return{d:true,v:n+sv};
  if(/salesman/i.test(r.name)&&s.ro)return{d:true,v:n};
  if(n>0)return{d:true,v:n};
- return{d:false,v:(D.c[rid]||{})[tid]};}
+ return{d:true,v:0};
 const cellVal=(rid,tid)=>cellInfo(rid,tid).v;
 const isDer=(rid,tid)=>cellInfo(rid,tid).d;
 (function(){let taps=[];const tap=()=>{const n=Date.now();taps=taps.filter(x=>n-x<1000);taps.push(n);if(taps.length>=3){taps=[];if(false){toast("Admin mode is only for the owner / editors of this page.");return;}adminOn=!adminOn;toast(adminOn?"Admin mode ON":"Admin mode OFF");render();}};
