@@ -1097,7 +1097,7 @@ roles:[["r1","Sales Supervisor",[0,0,0,0,0,0,0,0,0,0]],["r2","Booking Salesman",
 targets:{booking:{t1:46855841,t2:15145000},dist:{}}
 };
 // normalise seed into {teams, roles:[{id,name}], c:{roleId:{teamId:val}}, targets}
-function seed(){const d={sup:{}},teams:DEF.teams,roles:[],c:{},targets:JSON.parse(JSON.stringify(DEF.targets))};
+function seed(){const d={sup:{},teams:DEF.teams,roles:[],c:{},targets:JSON.parse(JSON.stringify(DEF.targets))};
 DEF.roles.forEach(([id,name,v])=>{d.roles.push({id,name});d.c[id]={};DEF.teams.forEach((t,i)=>d.c[id][t.id]=v[i]);});return d;}
 let view=(location.hash||'#home').slice(1),D=defaultD(),canEdit=true,preview=false,ref=null,timer=null;
 const LS={get(){return null},set(){}}; /* no localStorage: nothing is read from or kept in the browser */
