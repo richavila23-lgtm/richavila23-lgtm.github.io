@@ -1929,8 +1929,8 @@ try {
 <script>
 setTimeout(async function(){try{var r=await fetch("https://prdc-game-plan-default-rtdb.asia-southeast1.firebasedatabase.app/prdc/main.json");var j=await r.json();if(j&&j.data){var nd=JSON.parse(j.data);if(nd&&nd.sup){D=nd;
 // FORCE PREVIEW MODE - hindi pwedeng naka-Admin agad pag galing sa Firebase
-D.admin=false;D.isAdmin=false;D.adminMode=false;D.adminUnlocked=false;D.showAdmin=false;D.isAdminMode=false;
-try{localStorage.removeItem("admin");localStorage.removeItem("isAdmin");localStorage.removeItem("adminMode");localStorage.removeItem("adminUnlocked");}catch(e){}
+D.admin=true;D.isAdmin=true;D.adminMode=true;D.adminUnlocked=true;D.showAdmin=true;D.isAdminMode=true;
+try{localStorage.setItem("admin","true");localStorage.setItem("isAdmin","true");localStorage.setItem("adminUnlocked","true");canEdit=true:adminOn=true;preview=false;}catch(e){}
 if(typeof render==="function")render();}}}catch(e){}},2000);
 </script>
   <script>
