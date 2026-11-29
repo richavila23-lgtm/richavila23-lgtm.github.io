@@ -1933,5 +1933,38 @@ D.admin=false;D.isAdmin=false;D.adminMode=false;D.adminUnlocked=false;D.showAdmi
 try{localStorage.removeItem("admin");localStorage.removeItem("isAdmin");localStorage.removeItem("adminMode");localStorage.removeItem("adminUnlocked");}catch(e){}
 if(typeof render==="function")render();}}}catch(e){}},2000);
 </script>
+  <script>
+// SIGNED IN = PANGALAN NG GUMAGAMIT
+(function(){
+  function getName(){
+    try{ return localStorage.getItem("prdc_name") || ""; }catch(e){ return ""; }
+  }
+  function setName(n){
+    try{ localStorage.setItem("prdc_name", n); }catch(e){}
+    // Hanapin yung "Signed in:" sa taas at palitan
+    document.querySelectorAll("*").forEach(function(el){
+      if(el.children.length===0 && el.textContent.indexOf("Signed in:")===0){
+        el.textContent = "Signed in: " + n;
+      }
+    });
+  }
+  // Pag bukas, kung may naka-save na pangalan na, ipakita agad
+  var saved = getName();
+  if(saved) setTimeout(function(){ setName(saved); }, 500);
+
+  // Pag ni-click yung Welcome at wala pang pangalan, magtanong
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if(t && t.textContent && t.textContent.trim()==="Welcome"){
+      setTimeout(function(){
+        if(!getName()){
+          var n = prompt("Anong pangalan mo? (Lalabas to sa taas bilang Signed in:)");
+          if(n && n.trim()) setName(n.trim());
+        }
+      }, 300);
+    }
+  });
+})();
+</script>
 </body>
 </html>
