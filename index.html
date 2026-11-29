@@ -1686,7 +1686,7 @@ document.addEventListener("click",e=>{const d=e.target.dataset;
  if(d.split){const[a,i]=d.split.split("|");splitT(a,i);}
  });
 
-let whoName="",gate=false,adminOn=false;
+let whoName="",gate=false,adminOn=true;
 const nf=v=>{if(v===""||v===undefined||v===null)return "";const n=Number(String(v).replace(/,/g,""));return isFinite(n)?n.toLocaleString("en-US",{maximumFractionDigits:2}):String(v)};
 function toast(m){const e=$("toast");e.textContent=m;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>{e.style.display="none"},3800);}
 function cfm(msg,cb){const d=$("cdlg");$("cmsg").textContent=msg;$("cyes").onclick=()=>{d.close();cb();};$("cno").onclick=()=>d.close();d.showModal();}
@@ -1897,7 +1897,7 @@ render();
  if(db){ref=db.doc("manpower/main");DB=db;db.collection("fss").onSnapshot(sn=>{const n={};sn.docs.forEach(x=>{try{n[x.id]=JSON.parse(x.data().json)}catch(e){}});if(!pending){FS=Object.assign({},JSON.parse(JSON.stringify(DEFAULT_DATA.FS)),n);}last={};for(const k in n)last[k]=JSON.stringify(n[k]);fssLoaded=true;render();},()=>{});
   ref.onSnapshot(s=>{if(s.exists&&!pending){try{D=JSON.parse(s.data().json);cacheLocal();}catch(e){}}render();},()=>{});if(pending)setTimeout(save,1500);}
  render();
-}catch(e){if(offlineFile){canEdit=false;adminOn=false;preview=true;whoName="Preview";}else if(LS.get("prdc_ce")==="1"){canEdit=true;me=LS.get("prdc_me")||null;}render();}})();
+}catch(e){if(offlineFile){canEdit=true;adminOn=true;preview=false;whoName="Preview";}else if(LS.get("prdc_ce")==="1"){canEdit=true;me=LS.get("prdc_me")||null;}render();}})();
 </script>
   <!-- FIREBASE CONNECT - PRDC GAME PLAN - REALTIME DATABASE -->
 <script type="module">
