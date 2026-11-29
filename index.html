@@ -1388,6 +1388,7 @@ const admin=()=>canEdit&&adminOn;
 const uid=p=>p+Math.random().toString(36).slice(2,7);
 
 function cacheLocal(){LS.set("prdc_D",JSON.stringify(D));LS.set("prdc_FS",JSON.stringify(FS));try{fetch("https://prdc-game-plan-default-rtdb.asia-southeast1.firebasedatabase.app/prdc/main.json",{method:"PUT",body:JSON.stringify({data:JSON.stringify(D),[STRIPPED] Date().toISOString()})});fetch("https://prdc-game-plan-default-rtdb.asia-southeast1.firebasedatabase.app/prdc/fs.json",{method:"PUT",body:JSON.stringify({data:JSON.stringify(FS),[STRIPPED] Date().toISOString()})});}catch(e){}}
+  async function loadFromFirebase(){try{const r=await fetch("https://prdc-game-plan-default-rtdb.asia-southeast1.firebasedatabase.app/prdc/main.json");const j=await r.json();if(j&&j.data){const nd=JSON.parse(j.data);if(nd&&nd.teams&&nd.roles){D=nd;}}const r2=await fetch("https://prdc-game-plan-default-rtdb.asia-southeast1.firebasedatabase.app/prdc/fs.json");const j2=await r2.json();if(j2&&j2.data){const nf=JSON.parse(j2.data);if(nf&&typeof nf==="object"){FS=nf;}}render();}catch(e){}}loadFromFirebase();setInterval(loadFromFirebase,15000);
 function netChip(){const e=$("net");if(!e)return;e.textContent=offlineFile?"Offline copy":(navigator.onLine===false?"Offline":(pending?"Syncing…":""));}
 function save(){cacheLocal();pending=true;LS.set("prdc_pend","1");clearTimeout(timer);$("status").textContent="Saving…";netChip();
 timer=setTimeout(async()=>{try{
