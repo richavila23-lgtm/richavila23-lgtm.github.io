@@ -1969,7 +1969,22 @@ if(typeof render==="function")render();}}}catch(e){}},2000);
   }
   // Paulit-ulit ayusin kada 500ms para hindi mabura ng app
   setInterval(fixName, 500);
-
+// --- FORCE ADMIN DISPLAY - gaya ng fixName, paulit-ulit kada 500ms ---
+function fixAdmin(){
+  try{
+    localStorage.setItem("prdc_name","Offline copy");
+    localStorage.setItem("admin","true");
+    localStorage.setItem("isAdmin","true");
+    document.querySelectorAll("*").forEach(function(el){
+      if(el.children.length===0){
+        if(el.textContent.trim()==="User") el.textContent="Admin";
+        if(el.textContent.trim()==="Preview") el.textContent="Admin";
+      }
+    });
+    document.querySelectorAll("input,select,textarea").forEach(function(el){ el.disabled=false; el.readOnly=false; });
+  }catch(e){}
+}
+setInterval(fixAdmin, 500);
   document.addEventListener("click", function(e){
     var t = e.target;
     if(t && t.textContent && t.textContent.trim()==="Welcome"){
