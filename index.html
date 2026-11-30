@@ -89,7 +89,7 @@ h3{font:600 15px/1.2 Georgia,serif;margin:16px 0 8px}
 <div class="scroll"><table id="tbl"></table></div>
 <p class="note" id="foot"></p>
 </section>
-<section id="v-teams"><div id="teams"></div></section>
+<section id="v-teams"><div id="cmt" class="card" style="margin-bottom:12px"></div><div id="teams"></div></section>
 <section id="v-targets"><div id="targets"></div></section>
 <section id="v-setting"><div id="setting"></div></section>
 <section id="v-principal"><div id="principal"></div></section>
@@ -1090,6 +1090,18 @@ function applyAccess(d){const a=DEFAULT_ACCESS;d.admins=(a.admins||[]).map(x=>({
   if(r&&/supervisor|operations manager/i.test(r.name))return; /* supervisor at OM ang hindi ginagalaw */
   const o=d.c[rid];Object.keys(o).forEach(k=>o[k]=0);});
  d.mpz=1;return d;}
+  function roleForType(ty,strict){
+ const re=ty==="Distribution"?/distribution salesman/i:ty==="BTDT"?/btdt/i:/booking salesman/i;
+ const r=D.roles.find(x=>re.test(x.name));
+ if(r||strict)return r||null;
+ return D.roles.find(x=>/salesman/i.test(x.name))||D.roles[0]||null;
+}
+function syncRoles(){let ch=false;
+ const nm=["Booking","Distribution","BTDT"].map(x=>roleForType(x,true)).filter(Boolean).map(r=>r.name);
+ D.teams.forEach(t=>{if(t.g==="Management"||t.g==="Warehouse")return;
+  S(t.id).members.forEach(m=>{if(!m.type)return;const r=roleForType(m.type,true);
+   if(r&&m.role!==r.name&&(!m.role||nm.includes(m.role))){m.role=r.name;ch=true;}});});
+ if(ch)save();return ch;}
 function typeCnt(){const c={Booking:0,Distribution:0,BTDT:0};
  D.teams.forEach(t=>{if(t.g==="Management"||t.g==="Warehouse")return;
   S(t.id).members.forEach(m=>{let ty=m.type;
@@ -1140,7 +1152,7 @@ timer=setTimeout(async()=>{try{
 window.addEventListener("online",()=>{if(pending&&!offlineFile)save();netChip();});window.addEventListener("offline",netChip);
 
 function teamsShown(){const g=$("grp").value,w=$("wh").value;return D.teams.filter(t=>(!g||t.g===g)&&(!w||t.g!=="Warehouse"||t.id===w));}
-function render(){ens();
+function render(){ens();syncRoles();
  {const hq=D.teams.findIndex(x=>x.g==="Management");if(hq>0)D.teams.unshift(D.teams.splice(hq,1)[0]);const orr=D.roles.findIndex(r=>/^operations manager/i.test(r.name));if(orr>0)D.roles.unshift(D.roles.splice(orr,1)[0]);}
  $("omline").innerHTML=`<strong>Operations Manager (OM):</strong> ${D.om?esc(D.om):'<span class="mut">not set</span>'}${admin()?` <button data-om="1" style="margin-left:8px">${D.om?"Change OM":"Set OM name"}</button>`:""}`;
  const A=admin(),T=teamsShown(),q=$("q").value.trim().toLowerCase();
@@ -1253,7 +1265,7 @@ function renderHome(){
   h+=`</table></div>`;}
  $("home").innerHTML=h+`<p class="note">Open “Teams &amp; roster” to see each supervisor and the people under them.</p>`;}
 function renderTeams(){const A=admin();
- $("teams").innerHTML=(A?accessPanel():"")+D.teams.filter(t=>t.g!=="Management").map(t=>{const s=S(t.id),E=canTeam(t.id);
+ $("teams").innerHTML=D.teams.filter(t=>t.g!=="Management").map(t=>{const s=S(t.id),E=canTeam(t.id);
   const who=t.uid?`<div class="mut" style="font-size:13px">FSS user: ${esc(NAMES[t.uid]||"assigned")}${t.uid===me?" (you)":""}</div>`:"";
   return `<div class="card tc">${A?`<div class="mr"><input data-tn="${t.id}" value="${esc(t.name)}" placeholder="Team / FSS name" style="font-weight:700"><button class="x" data-dt="${t.id}" title="Delete team">🗑 Delete</button></div><div class="mr"><input data-ts="${t.id}" value="${esc(t.sub||"")}" placeholder="Sub-label (e.g. FMCG)"><input data-tg="${t.id}" value="${esc(t.g||"")}" placeholder="Group"></div>`:`<b>${esc(t.name)}</b><div class="th"><small>${esc(t.sub||"")}</small></div>`}${who}${A&&UM?`<div style="margin:6px 0"><button data-asg="${t.id}">${t.uid?"Change FSS user":"Assign FSS user"}</button></div>`:""}
   ${(t.g==="Warehouse"?[["name","Internal supervisor"],["ext","External supervisor"]]:[["name","Supervisor"]]).map(([f,l])=>`<label>${l}</label>${E?`<input style="width:100%" data-sup="${t.id}|${f}" value="${esc(s[f]||"")}" placeholder="${l} name">`:`<div>${s[f]?esc(s[f]):'<span class="mut">Not assigned</span>'}</div>`}`).join("")}
@@ -1777,6 +1789,57 @@ try {
       timer = setTimeout(function(){ clicks = 0; }, 2000);
     }
   });
+})();
+</script>
+  <script>
+(function(){
+ const B="https://prdc-game-plan-default-rtdb.asia-southeast1.firebasedatabase.app/prdc/comments";
+ const box=document.getElementById("cmt");if(!box)return;
+ const ls=k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}};
+ const lset=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+ box.innerHTML=`<b>Comments</b><div class="note" style="margin:2px 0 8px">Usapan ng lahat ng may access sa page na ito.</div>
+ <div id="cmtlist" style="max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg)"></div>
+ <div class="mr" style="margin-top:8px"><input id="cmtname" placeholder="Pangalan mo" style="flex:0 0 160px"><input id="cmttext" placeholder="Mag-type ng comment…" style="min-width:180px"><button type="button" class="p" id="cmtsend">Send</button></div>`;
+ const L=document.getElementById("cmtlist"),NI=document.getElementById("cmtname"),TI=document.getElementById("cmttext"),BT=document.getElementById("cmtsend");
+ NI.value=ls("prdc_cname")||((typeof whoName!=="undefined"&&whoName)||"");
+ let items=[],busy=false,stick=true;
+ const fT=t=>{try{return new Date(t).toLocaleString("en-PH",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return ""}};
+ function draw(){
+  const near=L.scrollTop+L.clientHeight>=L.scrollHeight-40,me=NI.value.trim().toLowerCase();
+  L.innerHTML=items.length?items.map(c=>`<div style="margin:0 0 10px"><b>${esc(c.n||"Guest")}</b> <span class="mut" style="font-size:12px">${esc(fT(c.t))}</span>${(admin()||(me&&String(c.n||"").toLowerCase()===me))?` <button class="x" data-cdel="${esc(c.k)}" title="Delete">✕</button>`:""}<div style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(c.m)}</div></div>`).join(""):'<div class="mut">Wala pang comment. Ikaw ang mauna.</div>';
+  if(stick||near)L.scrollTop=L.scrollHeight;stick=false;
+ }
+ async function load(){
+  if(busy)return;busy=true;
+  try{
+   const r=await fetch(B+'.json?orderBy=%22%24key%22&limitToLast=100');
+   if(!r.ok)throw new Error(r.status);
+   const o=(await r.json())||{};
+   items=Object.keys(o).map(k=>Object.assign({k},o[k])).filter(x=>x&&x.m).sort((a,b)=>a.k<b.k?-1:a.k>b.k?1:0);
+   draw();
+  }catch(e){console.warn("comments load",e);}
+  busy=false;
+ }
+ async function send(){
+  const n=NI.value.trim(),m=TI.value.trim();
+  if(!m)return;
+  if(!n){toast("Ilagay muna ang pangalan mo.");return;}
+  lset("prdc_cname",n);BT.disabled=true;
+  try{
+   const r=await fetch(B+".json",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({n:n,m:m.slice(0,1000),t:new Date().toISOString()})});
+   if(!r.ok)throw new Error(r.status);
+   TI.value="";stick=true;await load();
+  }catch(e){toast("Hindi na-send ang comment. Subukan ulit.");}
+  BT.disabled=false;
+ }
+ BT.onclick=send;
+ TI.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();send();}};
+ NI.onchange=draw;
+ document.addEventListener("click",e=>{const k=e.target.dataset&&e.target.dataset.cdel;
+  if(k)cfm("Burahin ang comment na ito?",async()=>{try{await fetch(B+"/"+k+".json",{method:"DELETE"});}catch(x){}load();});});
+ load();
+ setInterval(()=>{const v=document.getElementById("v-teams");if(v&&v.style.display!=="none"&&!document.hidden)load();},8000);
+ window.addEventListener("hashchange",()=>setTimeout(()=>{if(location.hash==="#teams")load();},50));
 })();
 </script>
 </body>
