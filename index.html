@@ -1085,8 +1085,18 @@ const DEFAULT_DATA={"D":{
  }
 },"FS":{}};
 function applyAccess(d){const a=DEFAULT_ACCESS;d.admins=(a.admins||[]).map(x=>({...x}));d.omUid=(a.om&&a.om.id)||"";d.omEm=(a.om&&a.om.em)||"";if(a.om&&a.om.name&&!d.om)d.om=a.om.name;(d.teams||[]).forEach(t=>{const x=(a.teams||{})[t.id];if(x){t.em=x.em||"";t.uid=x.uid||null;}});return d;}
-function defaultD(){return applyAccess(JSON.parse(JSON.stringify(DEFAULT_DATA.D)));}
-
+  function zeroMP(d){d.c=d.c||{};
+ Object.keys(d.c).forEach(rid=>{const r=(d.roles||[]).find(x=>x.id===rid);
+  if(r&&/supervisor|operations manager/i.test(r.name))return; /* supervisor at OM ang hindi ginagalaw */
+  const o=d.c[rid];Object.keys(o).forEach(k=>o[k]=0);});
+ d.mpz=1;return d;}
+function typeCnt(){const c={Booking:0,Distribution:0,BTDT:0};
+ D.teams.forEach(t=>{if(t.g==="Management"||t.g==="Warehouse")return;
+  S(t.id).members.forEach(m=>{let ty=m.type;
+   if(!ty){if(/distribution salesman/i.test(m.role||""))ty="Distribution";else if(/booking salesman/i.test(m.role||""))ty="Booking";}
+   if(c[ty]!==undefined)c[ty]++;});});
+ return c;}
+function defaultD(){return zeroMP(applyAccess(JSON.parse(JSON.stringify(DEFAULT_DATA.D))));}
 const DEF={
 teams:[
 {id:"t1",name:"FSS Marquez",sub:"FMCG",g:"FMCG"},{id:"t2",name:"FSS Bruna",sub:"FMCG",g:"FMCG"},{id:"t3",name:"FSS Atilano",sub:"FMCG",g:"FMCG"},
@@ -1141,8 +1151,20 @@ function render(){ens();
  const grp=g=>D.teams.filter(t=>t.g===g).reduce((s,t)=>s+colTotal(t),0);
                   const supCnt=()=>D.teams.filter(t=>t.g!=="Management").reduce((s,t)=>{let n=t.name.replace(/^(FSS|WSS)\s*/,""); return s+n.split("/").filter(x=>x.trim()).length;},0);
  const sales=D.roles.filter(r=>/salesman|supervisor/i.test(r.name)&&!/warehouse/i.test(r.name)).reduce((s,r)=>s+rowTotal(r,D.teams),0);
- const bt=salesTot().t;
- $("cards").innerHTML=`<div class="card"><b>${all}</b><span>Total manpower</span></div><div class="card"><b>${D.teams.length}</b><span>Teams</span></div><div class="card"><b>${D.roles.length}</b><span>Positions</span></div><div class="card"><b>${grp("Warehouse")}</b><span>Warehouse staff</span></div><div class="card"><b>${grp("Booking")}</b><span>Booking Salesman</span></div><div class="card"><b>${grp("Distribution")}</b><span>Distribution Salesman</span></div><div class="card"><b>${grp("BTDT")}</b><span>BTDT</span></div><b>${bt?(bt/1e6).toFixed(1)+"M":"–"}</b><span>Total monthly sales target</span></div>`;
+  const st=salesTot(),tc=typeCnt();
+ $("cards").innerHTML=`
+ <div class="card" style="grid-column:1/-1;background:var(--accbg);border-color:var(--acc)">
+  <span>Total monthly sales target</span>
+  <b style="font-size:34px;color:var(--acc)">₱ ${st.t?fmt(st.t):"–"}</b>
+  <span>Booking <b style="display:inline;font-size:14px">${fmt(st.b)}</b> · Distribution <b style="display:inline;font-size:14px">${fmt(st.d)}</b> · BTDT <b style="display:inline;font-size:14px">${fmt(st.bt)}</b> · Annual <b style="display:inline;font-size:14px">${st.t?fmt(st.t*12):"–"}</b></span>
+ </div>
+ <div class="card"><b>${all}</b><span>Total manpower</span></div>
+ <div class="card"><b>${D.teams.length}</b><span>Teams</span></div>
+ <div class="card"><b>${D.roles.length}</b><span>Positions</span></div>
+ <div class="card"><b>${grp("Warehouse")}</b><span>Warehouse staff</span></div>
+ <div class="card"><b>${tc.Booking}</b><span>Booking Salesman</span></div>
+ <div class="card"><b>${tc.Distribution}</b><span>Distribution Salesman</span></div>
+ <div class="card"><b>${tc.BTDT}</b><span>BTDT</span></div>`;
  const gs=[...new Set(D.teams.map(t=>t.g))],cur=$("grp").value;
  $("grp").innerHTML='<option value="">All teams</option>'+gs.map(g=>`<option ${g===cur?"selected":""}>${esc(g)}</option>`).join("");const wc=$("wh").value;$("wh").innerHTML='<option value="">All warehouses</option>'+D.teams.filter(t=>t.g==="Warehouse").map(t=>`<option value="${t.id}" ${t.id===wc?"selected":""}>${esc(t.sub||t.name)}</option>`).join("");
  let h=`<tr><th style="text-align:left">Position</th><th>Total</th>${T.map(t=>`<th>${esc(t.name)}<small>${esc(t.sub||"")}</small>${A?`<button class="x" data-dt="${t.id}" title="Remove team">✕</button>`:""}</th>`).join("")}</tr>`;
@@ -1664,9 +1686,11 @@ try {
  const get=p=>fetch(B+p).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();});
  try{
   const [a,b]=await Promise.all([get("main.json"),get("fs.json")]);
-  if(a&&a.data){const nd=JSON.parse(a.data);if(nd&&nd.sup&&nd.teams)D=nd;}
+    let migrated=false;
+  if(a&&a.data){const nd=JSON.parse(a.data);if(nd&&nd.sup&&nd.teams){D=nd;if(!D.mpz){zeroMP(D);migrated=true;}}}
   if(b&&b.data){const nf=JSON.parse(b.data);if(nf&&typeof nf==="object")FS=nf;}
   remoteReady=true;
+  if(migrated)cacheLocal(); /* isang beses lang: isusulat sa Firebase ang zero na bersyon */
   render();
  }catch(e){
   console.warn("PRDC load failed",e);
