@@ -1099,7 +1099,7 @@ targets:{booking:{t1:46855841,t2:15145000},dist:{}}
 // normalise seed into {teams, roles:[{id,name}], c:{roleId:{teamId:val}}, targets}
 function seed(){const d={sup:{},teams:DEF.teams,roles:[],c:{},targets:JSON.parse(JSON.stringify(DEF.targets))};
 DEF.roles.forEach(([id,name,v])=>{d.roles.push({id,name});d.c[id]={};DEF.teams.forEach((t,i)=>d.c[id][t.id]=v[i]);});return d;}
-let view=(location.hash||'#home').slice(1),D=defaultD(),canEdit=true,preview=false,ref=null,timer=null;
+let view=(location.hash||'#home').slice(1),D=defaultD(),canEdit=true,preview=false,ref=null,timer=null,remoteReady=false;
 const LS={get(){return null},set(){}}; /* no localStorage: nothing is read from or kept in the browser */
 const offlineFile=false;
 let pending=LS.get("prdc_pend")==="1";
@@ -1112,7 +1112,13 @@ const fmt=n=>n?n.toLocaleString("en-US"):"–";
 const admin=()=>canEdit&&adminOn;
 const uid=p=>p+Math.random().toString(36).slice(2,7);
 
-function cacheLocal(){LS.set("prdc_D",JSON.stringify(D));LS.set("prdc_FS",JSON.stringify(FS));try{fetch("https://prdc-game-plan-default-rtdb.asia-southeast1.firebasedatabase.app/prdc/main.json",{method:"PUT",body:JSON.stringify({data:JSON.stringify(D),t:new Date().toISOString()})});fetch("https://prdc-game-plan-default-rtdb.asia-southeast1.firebasedatabase.app/prdc/fs.json",{method:"PUT",body:JSON.stringify({data:JSON.stringify(FS),t:new Date().toISOString()})});}catch(e){}}
+function cacheLocal(){
+ LS.set("prdc_D",JSON.stringify(D));LS.set("prdc_FS",JSON.stringify(FS));
+ if(!remoteReady)return; /* huwag mag-save hangga't hindi pa nakaka-load ang totoong data, para hindi ma-overwrite ng defaults */
+ const B="https://prdc-game-plan-default-rtdb.asia-southeast1.firebasedatabase.app/prdc/",T=new Date().toISOString();
+ const put=(p,o)=>fetch(B+p,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({data:JSON.stringify(o),t:T})}).catch(e=>console.warn("save failed",e));
+ put("main.json",D);put("fs.json",FS);
+}
 function netChip(){const e=$("net");if(!e)return;e.textContent=offlineFile?"Preview":(navigator.onLine===false?"Offline":(pending?"Syncing…":""));}
 function save(){cacheLocal();pending=true;LS.set("prdc_pend","1");clearTimeout(timer);$("status").textContent="Saving…";netChip();
 timer=setTimeout(async()=>{try{
@@ -1653,7 +1659,20 @@ try {
 } catch(e) { console.log("PRDC Firebase error:", e); }
 </script>
 <script>
-setTimeout(async function(){try{var r=await fetch("https://prdc-game-plan-default-rtdb.asia-southeast1.firebasedatabase.app/prdc/main.json");var j=await r.json();if(j&&j.data){var nd=JSON.parse(j.data);if(nd&&nd.sup){D=nd;
+(async function(){
+ const B="https://prdc-game-plan-default-rtdb.asia-southeast1.firebasedatabase.app/prdc/";
+ const get=p=>fetch(B+p).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();});
+ try{
+  const [a,b]=await Promise.all([get("main.json"),get("fs.json")]);
+  if(a&&a.data){const nd=JSON.parse(a.data);if(nd&&nd.sup&&nd.teams)D=nd;}
+  if(b&&b.data){const nf=JSON.parse(b.data);if(nf&&typeof nf==="object")FS=nf;}
+  remoteReady=true;
+  render();
+ }catch(e){
+  console.warn("PRDC load failed",e);
+  toast("Hindi ma-load ang saved data. I-refresh ulit; hindi muna magsa-save para hindi mabura ang laman.");
+ }
+})();
 </script>
   <script>
 // FINAL FIX - Back + Signed In Name - paulit-ulit mag-ayos
