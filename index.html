@@ -1093,7 +1093,7 @@ function applyAccess(d){const a=DEFAULT_ACCESS;d.admins=(a.admins||[]).map(x=>({
   const o=d.c[rid];Object.keys(o).forEach(k=>o[k]=0);});
  d.mpz=1;return d;}
   function roleForType(ty,strict){
- const re=ty==="Distribution"?/distribution salesman/i:ty==="BTDT"?/btdt/i:ty==="Junior"?/junior salesman/i:/distribution salesman/i;
+ const re=ty==="Distribution"?/distribution salesman/i:ty==="BTDT"?/btdt/i:ty==="Junior"?/junior salesman/i:/booking salesman/i;
  const r=D.roles.find(x=>re.test(x.name));
  if(r||strict)return r||null;
  return D.roles.find(x=>/salesman/i.test(x.name))||D.roles[0]||null;
@@ -1662,7 +1662,7 @@ document.addEventListener("change",e=>{const t=e.target,d=t.dataset;
 document.addEventListener("click",e=>{const d=e.target.dataset;
  if(d.v){location.hash=d.v;}
  if(d.dm){const[a,i]=d.dm.split("|");cfm("Remove this member?",()=>{S(a).members.splice(i,1);save();render();});}
- if(d.am){const a=d.am;ask("Add salesman / staff","Name","",v=>{if(!v[0])return;const re=v[2]==="Distribution"?/distribution salesman/i:v[2]==="Junior"?/junior salesman/i:v[2]==="BTDT"?/btdt/i:/distribution salesman/i;const r=D.roles.find(r=>re.test(r.name))||D.roles.find(r=>/salesman/i.test(r.name))||D.roles[0];S(a).ro=true;S(a).members.push({name:v[0],type:v[2],s:v[3]||[],role:r?r.name:""});save();render();},1,(D.teams.find(t=>t.id===a)||{}).g==="Warehouse"?0:a);}});
+ if(d.am){const a=d.am;ask("Add salesman / staff","Name","",v=>{if(!v[0])return;const re=v[2]==="Distribution"?/distribution salesman/i:v[2]==="Junior"?/junior salesman/i:v[2]==="BTDT"?/btdt/i:/booking salesman/i;const r=D.roles.find(r=>re.test(r.name))||D.roles.find(r=>/salesman/i.test(r.name))||D.roles[0];S(a).ro=true;S(a).members.push({name:v[0],type:v[2],s:v[3]||[],role:r?r.name:""});save();render();},1,(D.teams.find(t=>t.id===a)||{}).g==="Warehouse"?0:a);}});
 window.addEventListener("hashchange",()=>{view=location.hash.slice(1);render();});
 render();
 
