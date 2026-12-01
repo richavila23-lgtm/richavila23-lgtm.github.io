@@ -1804,7 +1804,7 @@ try {
  const box=document.getElementById("cmt");if(!box)return;
  const ls=k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}};
  const lset=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
- box.innerHTML=`<b>Comments</b><div class="note" style="margin:2px 0 8px">Usapan ng lahat ng may access sa page na ito.</div>
+ box.innerHTML=`<b>Discussion Board</b><div class="note" style="margin:2px 0 8px">Questions and updates for the team.</div>
  <div id="cmtlist" style="max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg)"></div>
  <div class="mr" style="margin-top:8px"><input id="cmtname" placeholder="Name:" style="flex:0 0 160px"><input id="cmttext" placeholder="Type here…" style="min-width:180px"><button type="button" class="p" id="cmtsend">Send</button></div>`;
  const L=document.getElementById("cmtlist"),NI=document.getElementById("cmtname"),TI=document.getElementById("cmttext"),BT=document.getElementById("cmtsend");
@@ -1813,7 +1813,7 @@ try {
  const fT=t=>{try{return new Date(t).toLocaleString("en-PH",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return ""}};
  function draw(){
   const near=L.scrollTop+L.clientHeight>=L.scrollHeight-40,me=NI.value.trim().toLowerCase();
-  L.innerHTML=items.length?items.map(c=>`<div style="margin:0 0 10px"><b>${esc(c.n||"Guest")}</b> <span class="mut" style="font-size:12px">${esc(fT(c.t))}</span>${(admin()||(me&&String(c.n||"").toLowerCase()===me))?` <button class="x" data-cdel="${esc(c.k)}" title="Delete">✕</button>`:""}<div style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(c.m)}</div></div>`).join(""):'<div class="mut">Wala pang comment. Ikaw ang mauna.</div>';
+  L.innerHTML=items.length?items.map(c=>`<div style="margin:0 0 10px"><b>${esc(c.n||"Guest")}</b> <span class="mut" style="font-size:12px">${esc(fT(c.t))}</span>${(admin()||(me&&String(c.n||"").toLowerCase()===me))?` <button class="x" data-cdel="${esc(c.k)}" title="Delete">✕</button>`:""}<div style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(c.m)}</div></div>`).join(""):'<div class="mut">Start a discussion here.</div>';
   if(stick||near)L.scrollTop=L.scrollHeight;stick=false;
  }
  async function load(){
