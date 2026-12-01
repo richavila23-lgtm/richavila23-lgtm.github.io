@@ -1093,21 +1093,21 @@ function applyAccess(d){const a=DEFAULT_ACCESS;d.admins=(a.admins||[]).map(x=>({
   const o=d.c[rid];Object.keys(o).forEach(k=>o[k]=0);});
  d.mpz=1;return d;}
   function roleForType(ty,strict){
- const re=ty==="Distribution"?/distribution salesman/i:ty==="BTDT"?/btdt/i:ty==="Junior"?/junior salesman/i:/booking salesman/i;
+ const re=ty==="Distribution"?/distribution salesman/i:ty==="BTDT"?/btdt/i:ty==="Junior"?/junior salesman/i:ty==="Servicing"?/servicing/i:/booking salesman/i;
  const r=D.roles.find(x=>re.test(x.name));
  if(r||strict)return r||null;
  return D.roles.find(x=>/salesman/i.test(x.name))||D.roles[0]||null;
 }
 function syncRoles(){let ch=false;
- const nm=["Booking","Distribution","BTDT","Junior"].map(x=>roleForType(x,true)).filter(Boolean).map(r=>r.name);
+ const nm=["Booking","Distribution","BTDT","Junior","Servicing"].map(x=>roleForType(x,true)).filter(Boolean).map(r=>r.name);
  D.teams.forEach(t=>{if(t.g==="Management"||t.g==="Warehouse")return;
   S(t.id).members.forEach(m=>{if(!m.type)return;const r=roleForType(m.type,true);
    if(r&&m.role!==r.name&&(!m.role||nm.includes(m.role))){m.role=r.name;ch=true;}});});
  if(ch)save();return ch;}
-function typeCnt(){const c={Booking:0,Distribution:0,BTDT:0,Junior:0};
+function typeCnt(){const c={Booking:0,Distribution:0,BTDT:0,Junior:0,Servicing:0};
  D.teams.forEach(t=>{if(t.g==="Management"||t.g==="Warehouse")return;
   S(t.id).members.forEach(m=>{let ty=m.type;
-if(!ty){if(/junior salesman/i.test(m.role||""))ty="Junior";else if(/distribution salesman/i.test(m.role||""))ty="Distribution";else if(/booking salesman/i.test(m.role||""))ty="Booking";}
+if(!ty){if(/servicing/i.test(m.role||""))ty="Servicing";else if(/junior salesman/i.test(m.role||""))ty="Junior";else if(/distribution salesman/i.test(m.role||""))ty="Distribution";else if(/booking salesman/i.test(m.role||""))ty="Booking";}
    if(c[ty]!==undefined)c[ty]++;});});
  return c;}
 function defaultD(){return zeroMP(applyAccess(JSON.parse(JSON.stringify(DEFAULT_DATA.D))));}
@@ -1210,7 +1210,7 @@ function openAdd(){const d=$("tdlg");const sl_="padding:7px;border:1px solid var
  $("amok").onclick=()=>{const t=$("am1").value,r=$("am2").value,n=parseInt($("am3").value)||0;if(n<1)return;d.close();
   if(isDer(r,t)){toast("That count comes from the roster. Add the person in Teams & roster.");location.hash="teams";return;}
   D.c[r]=D.c[r]||{};D.c[r][t]=num(D.c[r][t])+n;save();render();};}
-function ask(t,p1,p2,cb,sel,tid,opts){$("dt").textContent=t;$("d3").style.display=sel?"":"none";$("d3").innerHTML=(opts||["Booking","Distribution","BTDT","Junior"]).map(o=>`<option>${o}</option>`).join("");const q=$("d4");q.style.display=tid?"":"none";q.innerHTML=tid?`<div class="note" style="margin:0 0 4px">Assign suppliers (choose at least one)</div>`+supList(tid).filter(o=>o.x.active!==false).map(o=>`<label style="display:block;margin:3px 0"><input type="checkbox" value="${o.x.id}" style="width:auto;margin:0 6px 0 0">${esc(o.x.code)} <small class="mut">${esc(o.x.name)}${skuStr(o.x)?" · SKUs "+skuStr(o.x):""}</small></label>`).join(""):"";$("derr").textContent="";$("dadd").onclick=ev=>{ev.preventDefault();if(tid&&!q.querySelector("input:checked")){$("derr").textContent="Choose at least one supplier for this salesman.";return;}const dd=$("dlg"),v=[$("d1").value.trim(),$("d2").value.trim(),$("d3").value,[...$("d4").querySelectorAll("input:checked")].map(x=>x.value)];dd.close();cb(v);};$("dcancel").onclick=()=>$("dlg").close();$("d1").placeholder=p1;$("d1").value="";$("d2").style.display=p2?"":"none";$("d2").placeholder=p2;$("d2").value="";
+function ask(t,p1,p2,cb,sel,tid,opts){$("dt").textContent=t;$("d3").style.display=sel?"":"none";$("d3").innerHTML=(opts||["Booking","Distribution","BTDT","Junior","Servicing"]).map(o=>`<option>${o}</option>`).join("");const q=$("d4");q.style.display=tid?"":"none";q.innerHTML=tid?`<div class="note" style="margin:0 0 4px">Assign suppliers (choose at least one)</div>`+supList(tid).filter(o=>o.x.active!==false).map(o=>`<label style="display:block;margin:3px 0"><input type="checkbox" value="${o.x.id}" style="width:auto;margin:0 6px 0 0">${esc(o.x.code)} <small class="mut">${esc(o.x.name)}${skuStr(o.x)?" · SKUs "+skuStr(o.x):""}</small></label>`).join(""):"";$("derr").textContent="";$("dadd").onclick=ev=>{ev.preventDefault();if(tid&&!q.querySelector("input:checked")){$("derr").textContent="Choose at least one supplier for this salesman.";return;}const dd=$("dlg"),v=[$("d1").value.trim(),$("d2").value.trim(),$("d3").value,[...$("d4").querySelectorAll("input:checked")].map(x=>x.value)];dd.close();cb(v);};$("dcancel").onclick=()=>$("dlg").close();$("d1").placeholder=p1;$("d1").value="";$("d2").style.display=p2?"":"none";$("d2").placeholder=p2;$("d2").value="";
  const d=$("dlg");d.onclose=null;d.showModal();}
 async function saveFile(name,text,mime){try{const dl=await claude.use("downloads");if(dl){await dl.save({filename:name,data:text});toast("Downloaded "+name);return;}}catch(e){}
  try{const b=new Blob([text],{type:mime||"text/plain"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast("Downloaded "+name);}catch(e){toast("Download is not available here.");}}
@@ -1662,7 +1662,7 @@ document.addEventListener("change",e=>{const t=e.target,d=t.dataset;
 document.addEventListener("click",e=>{const d=e.target.dataset;
  if(d.v){location.hash=d.v;}
  if(d.dm){const[a,i]=d.dm.split("|");cfm("Remove this member?",()=>{S(a).members.splice(i,1);save();render();});}
- if(d.am){const a=d.am;ask("Add salesman / staff","Name","",v=>{if(!v[0])return;const re=v[2]==="Distribution"?/distribution salesman/i:v[2]==="Junior"?/junior salesman/i:v[2]==="BTDT"?/btdt/i:/booking salesman/i;const r=D.roles.find(r=>re.test(r.name))||D.roles.find(r=>/salesman/i.test(r.name))||D.roles[0];S(a).ro=true;S(a).members.push({name:v[0],type:v[2],s:v[3]||[],role:r?r.name:""});save();render();},1,(D.teams.find(t=>t.id===a)||{}).g==="Warehouse"?0:a);}});
+ if(d.am){const a=d.am;ask("Add salesman / staff","Name","",v=>{if(!v[0])return;const re=v[2]==="Distribution"?/distribution salesman/i:v[2]==="Junior"?/junior salesman/i:v[2]==="BTDT"?/btdt/i:v[2]==="Servicing"?/servicing/i:/booking salesman/i;const r=D.roles.find(r=>re.test(r.name))||D.roles.find(r=>/salesman/i.test(r.name))||D.roles[0];S(a).ro=true;S(a).members.push({name:v[0],type:v[2],s:v[3]||[],role:r?r.name:""});save();render();},1,(D.teams.find(t=>t.id===a)||{}).g==="Warehouse"?0:a);}});
 window.addEventListener("hashchange",()=>{view=location.hash.slice(1);render();});
 render();
 
