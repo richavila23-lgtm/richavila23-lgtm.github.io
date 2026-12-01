@@ -1806,7 +1806,7 @@ try {
  const lset=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
  box.innerHTML=`<b>Comments</b><div class="note" style="margin:2px 0 8px">Usapan ng lahat ng may access sa page na ito.</div>
  <div id="cmtlist" style="max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg)"></div>
- <div class="mr" style="margin-top:8px"><input id="cmtname" placeholder="Pangalan mo" style="flex:0 0 160px"><input id="cmttext" placeholder="Mag-type ng comment…" style="min-width:180px"><button type="button" class="p" id="cmtsend">Send</button></div>`;
+ <div class="mr" style="margin-top:8px"><input id="cmtname" placeholder="Name:" style="flex:0 0 160px"><input id="cmttext" placeholder="Mag-type ng comment…" style="min-width:180px"><button type="button" class="p" id="cmtsend">Send</button></div>`;
  const L=document.getElementById("cmtlist"),NI=document.getElementById("cmtname"),TI=document.getElementById("cmttext"),BT=document.getElementById("cmtsend");
  NI.value=ls("prdc_cname")||((typeof whoName!=="undefined"&&whoName)||"");
  let items=[],busy=false,stick=true;
