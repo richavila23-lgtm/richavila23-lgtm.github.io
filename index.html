@@ -1836,14 +1836,14 @@ try {
    const r=await fetch(B+".json",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({n:n,m:m.slice(0,1000),t:new Date().toISOString()})});
    if(!r.ok)throw new Error(r.status);
    TI.value="";stick=true;await load();
-  }catch(e){toast("Hindi na-send ang comment. Subukan ulit.");}
+  }catch(e){toast("Not sent. Try again.");}
   BT.disabled=false;
  }
  BT.onclick=send;
  TI.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();send();}};
  NI.onchange=draw;
  document.addEventListener("click",e=>{const k=e.target.dataset&&e.target.dataset.cdel;
-  if(k)cfm("Burahin ang comment na ito?",async()=>{try{await fetch(B+"/"+k+".json",{method:"DELETE"});}catch(x){}load();});});
+  if(k)cfm("Are you sure you want to delete?",async()=>{try{await fetch(B+"/"+k+".json",{method:"DELETE"});}catch(x){}load();});});
  load();
  setInterval(()=>{const v=document.getElementById("v-teams");if(v&&v.style.display!=="none"&&!document.hidden)load();},8000);
  window.addEventListener("hashchange",()=>setTimeout(()=>{if(location.hash==="#teams")load();},50));
