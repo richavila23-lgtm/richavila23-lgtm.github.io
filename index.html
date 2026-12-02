@@ -1201,7 +1201,13 @@ function actions(){const a=$("actions");let h="";
  const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
  on("pv",()=>{adminOn=false;render()});on("am",openAdd);on("mp",openPos);
  on("ar",()=>ask("Add position","Position name","",v=>{if(!v[0])return;const id=uid("r");D.roles.push({id,name:v[0]});D.c[id]={};save();render()}));
- on("at",()=>ask("Add FSS / team","Team name","Sub-label (e.g. FMCG, or Martha Warehouse)",v=>{if(!v[0])return;const wh=/^warehouse/i.test(v[2]);D.teams.push({id:uid("t"),name:v[0],sub:v[1]||"",g:wh?"Warehouse":(v[1]||"Other")});save();render()},1,0,["FSS / Sales team","Warehouse / Logistics"]));
+ on("at",()=>ask("Add FSS / team","Team name","Sub-label / area (e.g. FMCG, Martha Warehouse, Zamboanga)",v=>{if(!v[0])return;const k=v[2]||"";
+  const co=/^coordinator/i.test(k),ot=/^other/i.test(k),wh=/^warehouse/i.test(k),id=uid("t");
+  const tm={id,name:v[0],sub:v[1]||"",g:wh?"Warehouse":(co?"Coordinator":(v[1]||"Other"))};
+  if(co)tm.k="co";if(ot)tm.k="other";
+  D.teams.push(tm);
+  if(co||ot){ensRoles(tm.k);D.sup=D.sup||{};D.sup[id]={name:"",members:[],ro:true};}
+  save();render()},1,0,["FSS / Sales team","Warehouse / Logistics","Coordinator team (with Disers)","Other group / position"]));
  on("rs",()=>cfm("Reset everything to the original figures?",()=>{D=defaultD();save();render()}));
  on("csv",csv);}
 function openAdd(){const d=$("tdlg");const sl_="padding:7px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;width:100%;margin:6px 0";
@@ -1269,13 +1275,18 @@ function renderHome(){
    ["Internal","External"].forEach(g=>{const L=s.members.filter(m=>(m.wh||"Internal")===g),by={};L.forEach(m=>{const k=m.role||"–";by[k]=(by[k]||0)+1});
     h+=`<tr><td>${nmx}</td><td>${g} warehouse</td><td>${esc((g==="Internal"?s.name:s.ext)||"–")}</td><td><b>${L.length}</b></td><td style="text-align:left" class="mut">${Object.entries(by).map(([k,v])=>esc(k)+" "+v).join(" · ")||"–"}</td></tr>`;});});
   h+=`</table></div>`;}
+   const ct=D.teams.filter(isStaffT);
+ if(ct.length){h+=`<h2>Coordinators / Other teams</h2><div class="scroll"><table><tr><th style="text-align:left">Team</th><th>Lead</th><th>Staff</th><th style="text-align:left">Who (by position)</th></tr>`;
+  ct.forEach(t=>{const s=S(t.id),by={};s.members.forEach(m=>{const k=m.role||"–";by[k]=(by[k]||0)+1});
+   h+=`<tr><td>${esc(t.name)} <small class="mut">${esc(t.sub||"")}</small></td><td>${s.name?esc(s.name):'<span class="mut">Not assigned</span>'}</td><td><b>${s.members.length}</b></td><td style="text-align:left" class="mut">${Object.entries(by).map(([k,v])=>esc(k)+" "+v).join(" · ")||"–"}</td></tr>`;});
+  h+=`</table></div>`;}
  $("home").innerHTML=h+`<p class="note">Open “Teams &amp; roster” to see each supervisor and the people under them.</p>`;}
 function renderTeams(){const A=admin();
  $("teams").innerHTML=D.teams.filter(t=>t.g!=="Management").map(t=>{const s=S(t.id),E=canTeam(t.id);
   const who=t.uid?`<div class="mut" style="font-size:13px">FSS user: ${esc(NAMES[t.uid]||"assigned")}${t.uid===me?" (you)":""}</div>`:"";
   return `<div class="card tc">${A?`<div class="mr"><input data-tn="${t.id}" value="${esc(t.name)}" placeholder="Team / FSS name" style="font-weight:700"><button class="x" data-dt="${t.id}" title="Delete team">🗑 Delete</button></div><div class="mr"><input data-ts="${t.id}" value="${esc(t.sub||"")}" placeholder="Sub-label (e.g. FMCG)"><input data-tg="${t.id}" value="${esc(t.g||"")}" placeholder="Group"></div>`:`<b>${esc(t.name)}</b><div class="th"><small>${esc(t.sub||"")}</small></div>`}${who}${A&&UM?`<div style="margin:6px 0"><button data-asg="${t.id}">${t.uid?"Change FSS user":"Assign FSS user"}</button></div>`:""}
-  ${(t.g==="Warehouse"?[["name","Internal supervisor"],["ext","External supervisor"]]:[["name","Supervisor"]]).map(([f,l])=>`<label>${l}</label>${E?`<input style="width:100%" data-sup="${t.id}|${f}" value="${esc(s[f]||"")}" placeholder="${l} name">`:`<div>${s[f]?esc(s[f]):'<span class="mut">Not assigned</span>'}</div>`}`).join("")}
-  ${t.g==="Warehouse"?whStaff(t,s,E):`<label>Salesmen / staff (${s.members.length})</label>
+  ${(t.g==="Warehouse"?[["name","Internal supervisor"],["ext","External supervisor"]]:[["name",isStaffT(t)?(t.k==="other"?"Team lead":"Coordinator"):"Supervisor"]]).map(([f,l])=>`<label>${l}</label>${E?`<input style="width:100%" data-sup="${t.id}|${f}" value="${esc(s[f]||"")}" placeholder="${l} name">`:`<div>${s[f]?esc(s[f]):'<span class="mut">Not assigned</span>'}</div>`}`).join("")}
+  ${t.g==="Warehouse"?whStaff(t,s,E):isStaffT(t)?coStaff(t,s,E):`<label>Salesmen / staff (${s.members.length})</label>
   ${s.members.map((m,i)=>E?`<div class="mr"><input data-mn="${t.id}|${i}" value="${esc(m.name)}"><select data-mr="${t.id}|${i}">${D.roles.map(r=>`<option ${r.name===m.role?"selected":""}>${esc(r.name)}</option>`).join("")}</select><select data-mt="${t.id}|${i}"><option value="">Type</option>${["Booking","Distribution","BTDT"].map(x=>`<option ${x===m.type?"selected":""}>${x}</option>`).join("")}</select><button class="x" data-dm="${t.id}|${i}">✕</button><div class="mut" style="width:100%;font-size:12px">Suppliers: ${esc(asg(m).map(id=>(supList(t.id).find(o=>o.x.id===id)||{x:{code:"?"}}).x.code).join(", ")||"none")} <button data-tt="${t.id}|${i}" style="padding:2px 8px;font-size:12px">Edit suppliers</button></div></div>`:`<div class="mr"><span>${esc(m.name)}</span><span class="mut">${esc(m.type?m.type+" · ":"")}${esc(m.role)}</span></div>`).join("")||'<div class="mut">No one added yet</div>'}
   ${E?`<div style="margin-top:8px"><button data-am="${t.id}">+ Add member</button></div>`:""}`}</div>`}).join("");nm();}
 async function nm(){const ids=[...new Set([...D.teams.map(t=>t.uid),D.omUid,...(D.admins||[]).map(a=>a.id)].filter(Boolean))].filter(i=>!(i in NAMES));if(!ids.length||!UM)return;try{const ps=await UM.profiles(ids);ids.forEach(i=>NAMES[i]=(ps[i]&&ps[i].name)||"");}catch(e){ids.forEach(i=>NAMES[i]="");}render();}
@@ -1325,8 +1336,11 @@ const asg=m=>m.s||Object.keys(m.t||{});const tgt=m=>asg(m).reduce((s,id)=>s+num(
 function supList(tid){const o=[];D.suppliers.forEach((x,i)=>o.push({x,k:"g",i,e:admin()}));if(tid)TS(tid).forEach((x,i)=>o.push({x,k:"t",i,e:canTeam(tid)}));return o;}
 let tch=false,stch=false,vsel="";
 const dflt=()=>{const o=D.teams.find(x=>x.uid&&x.uid===me&&x.g!=="Warehouse"&&x.g!=="Management");return o?o.id:""};
-const okT=id=>D.teams.some(x=>x.id===id&&x.g!=="Warehouse"&&x.g!=="Management"&&x.g!=="Management");
-function fssTeams(){return D.teams.filter(x=>x.g!=="Warehouse"&&x.g!=="Management"&&x.g!=="Management")}
+function isStaffT(t){return !!t&&(t.k==="co"||t.k==="other")}
+const leadRole=t=>t&&t.k==="other"?"Team Lead":"Coordinator";
+function ensRoles(k){(k==="other"?["Team Lead"]:["Coordinator","Diser"]).forEach(n=>{if(!D.roles.some(r=>r.name.toLowerCase()===n.toLowerCase())){const id=uid("r");D.roles.push({id,name:n});D.c[id]={};}});}
+const okT=id=>D.teams.some(x=>x.id===id&&x.g!=="Warehouse"&&x.g!=="Management"&&!isStaffT(x));
+function fssTeams(){return D.teams.filter(x=>x.g!=="Warehouse"&&x.g!=="Management"&&!isStaffT(x))}
 function renderTargets(){const A=admin();ens();
  if(!tch)tsel=dflt();if(tsel&&!okT(tsel))tsel="";
  const T=tsel?D.teams.filter(x=>x.id===tsel):fssTeams();
@@ -1466,7 +1480,8 @@ function toast(m){const e=$("toast");e.textContent=m;e.style.display="block";cle
 function cfm(msg,cb){const d=$("cdlg");$("cmsg").textContent=msg;$("cyes").onclick=()=>{d.close();cb();};$("cno").onclick=()=>d.close();d.showModal();}
 function cellInfo(rid,tid){const r=D.roles.find(x=>x.id===rid),s=S(tid),tm=D.teams.find(x=>x.id===tid)||{};if(!r)return{d:false,v:undefined};
  const n=s.members.filter(m=>m.role===r.name).length;let sv=0,isSv=false;
- if(/^sales supervisor$/i.test(r.name)&&tm.g!=="Warehouse"){isSv=true;sv=s.name?1:0}
+  if(/^sales supervisor$/i.test(r.name)&&tm.g!=="Warehouse"&&!isStaffT(tm)){isSv=true;sv=s.name?1:0}
+ if(isStaffT(tm)&&r.name.toLowerCase()===leadRole(tm).toLowerCase()){isSv=true;sv=s.name?1:0}
  if(/warehouse supervisor/i.test(r.name)&&tm.g==="Warehouse"&&!D.roles.some(x=>/^(internal|external) supervisor$/i.test(x.name))){isSv=true;sv=(s.name?1:0)+(s.ext?1:0)}
  if(/^internal supervisor$/i.test(r.name)&&tm.g==="Warehouse"){isSv=true;sv=s.name?1:0}
  if(/^external supervisor$/i.test(r.name)&&tm.g==="Warehouse"){isSv=true;sv=s.ext?1:0}
@@ -1592,6 +1607,18 @@ function setOM(name){let tm=D.teams.find(x=>x.g==="Management");
  const s=S(tm.id);s.members=[{name:name,role:r.name,s:[]}];s.ro=true;D.om=name;save();render();toast("OM saved and counted in the manpower dashboard.");}
 function renameArea(i,nw){const g=gp(),old=g.areas[i];if(!nw||nw===old||g.areas.includes(nw)){render();return;}g.areas[i]=nw;D.teams.forEach(t=>S(t.id).members.forEach(m=>{if(m.area===old)m.area=nw;if(m.areas)m.areas=m.areas.map(x=>x===old?nw:x)}));save();render();}
 function delArea(i){const g=gp(),old=g.areas[i];g.areas.splice(i,1);D.teams.forEach(t=>S(t.id).members.forEach(m=>{if(m.area===old)m.area=(m.areas||[]).filter(x=>x!==old)[0]||"";if(m.areas)m.areas=m.areas.filter(x=>x!==old)}));save();render();}
+function coStaff(t,s,E){
+ const L=s.members.map((m,i)=>({m,i})),opt=m=>D.roles.filter(r=>!/supervisor|salesman|operations manager|^coordinator$|^team lead$/i.test(r.name)||r.name===m.role).map(r=>`<option ${r.name===m.role?"selected":""}>${esc(r.name)}</option>`).join("");
+ return `<label>Disers / staff (${L.length})</label>`+(L.map(({m,i})=>E?`<div class="mr"><input data-mn="${t.id}|${i}" value="${esc(m.name)}"><select data-mr="${t.id}|${i}">${opt(m)}</select><button class="x" data-dm="${t.id}|${i}">✕</button></div>`:`<div class="mr"><span>${esc(m.name)}</span><span class="mut">${esc(m.role)}</span></div>`).join("")||'<div class="mut">No one added yet</div>')+(E?`<div style="margin-top:8px"><button data-ac="${t.id}">+ Add diser / staff</button></div>`:"");}
+function openDiser(tid){const d=$("tdlg"),sl_="padding:7px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;width:100%;margin:6px 0";
+ const rl=D.roles.filter(r=>!/supervisor|salesman|operations manager|^coordinator$|^team lead$/i.test(r.name));
+ d.innerHTML=`<div><b>Add diser / staff</b><p class="note">Choose a position, or type a NEW position below. It will be saved in the positions list.</p><input id="ds1" placeholder="Name" style="${sl_}"><select id="ds2" style="${sl_}">${rl.map(r=>`<option>${esc(r.name)}</option>`).join("")}</select><input id="ds3" placeholder="Or type a new position (optional)" style="${sl_}"><input id="ds4" type="number" min="1" value="1" style="${sl_}" title="How many"><div class="row"><button type="button" class="p" id="dsok">Add</button><button type="button" data-close="1">Cancel</button></div></div>`;
+ d.onclose=null;if(d.open)d.close();d.showModal();
+ $("dsok").onclick=()=>{const n=$("ds1").value.trim(),np=$("ds3").value.trim(),q=Math.max(1,parseInt($("ds4").value)||1);if(!n)return;
+  let role=np||$("ds2").value;const ex=D.roles.find(r=>r.name.toLowerCase()===role.toLowerCase());
+  if(ex)role=ex.name;else{const id=uid("r");D.roles.push({id,name:role});D.c[id]={};}
+  d.close();const s=S(tid);s.ro=true;for(let k=1;k<=q;k++)s.members.push({name:q>1?n+" "+k:n,role,s:[]});save();render();};}
+document.addEventListener("click",e=>{const d=e.target.dataset;if(d.ac)openDiser(d.ac);});
 function whStaff(t,s,E){const grp=g=>{const L=s.members.map((m,i)=>({m,i})).filter(x=>(x.m.wh||"Internal")===g);
   return `<label>${g} warehouse staff (${L.length}) · Supervisor: ${esc((g==="Internal"?s.name:s.ext)||"not assigned")}</label>`+(L.map(({m,i})=>E?`<div class="mr"><input data-mn="${t.id}|${i}" value="${esc(m.name)}"><select data-mr="${t.id}|${i}">${D.roles.filter(r=>!/salesman|supervisor/i.test(r.name)||r.name===m.role).map(r=>`<option ${r.name===m.role?"selected":""}>${esc(r.name)}</option>`).join("")}</select><select data-mw="${t.id}|${i}"><option ${g==="Internal"?"selected":""}>Internal</option><option ${g==="External"?"selected":""}>External</option></select><button class="x" data-dm="${t.id}|${i}">✕</button></div>`:`<div class="mr"><span>${esc(m.name)}</span><span class="mut">${esc(m.role)}</span></div>`).join("")||'<div class="mut">No one added yet</div>');};
  return grp("Internal")+grp("External")+(E?`<div style="margin-top:8px"><button data-aw="${t.id}">+ Add staff</button></div>`:"");}
