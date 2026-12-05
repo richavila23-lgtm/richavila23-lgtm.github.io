@@ -1548,7 +1548,7 @@ function gpCalc(){const g=gp();let M=0,prev=0;const rows={};
  const fssAnnual=M*12,mg=num(g.mgmt),annual=mg>0?mg:fssAnnual,mon=annual/12,sa=areas.reduce((s,a)=>s+a.t,0);
  const days=g.days.map(num),ds=days.reduce((a,b)=>a+b,0);
  const last=g.hist.length?{y:g.hist[g.hist.length-1].y,t:num(g.hist[g.hist.length-1].t)}:(prev>0?{y:"previous",t:prev*12}:null);
- return{g,mon,annual,fssAnnual,areas,sa,days,ds,last,gap:mon-sa,sales:salesAll(),salesYr:(g.sbase==="month"?salesAll()*12:salesAll()),M,prev};}
+ return{g,mon,annual,fssAnnual,areas,sa,days,ds,last,gap:mon-sa,sales:salesAll(),salesYr:(g.sbase==="month"?salesAll()*12:salesAll()),M,prev,nS:areas.reduce((s,a)=>s+a.cnt,0)};}
 function gpAnalysis(c){const L=[],W=[],g=c.g,lt=c.last?c.last.t:0,gr=pct(c.annual,lt);
  if(!c.annual){L.push({k:"empty",t:"No targets yet. This page fills in by itself as each FSS enters its salesmen’s targets (Target setting)."});return{L,W};}
  L.push({k:"tgt",t:`${esc(g.year)} target: <b>${fmt(Math.round(c.annual))}</b> a year (<b>${fmt(Math.round(c.mon))}</b> a month)${gr!==null?`, ${pf(gr)} vs the ${esc(c.last.y)} target of ${fmt(lt)}`:""}.`});
