@@ -1378,7 +1378,7 @@ const isOM=()=>!!(me&&D.omUid&&me===D.omUid);
 const canAppr=()=>admin()||isOM();
 const locked=t=>{let b=null;const c=x=>{if(x&&x[t]&&(!b||num(x[t].at)>=num(b.at)))b=x[t]};c(D.appr);Object.values(FS).forEach(f=>c(f&&f.appr));return !!(b&&b.ok)};
 function setAppr(tid,ok){const r={ok,at:Date.now()};if(admin()){D.appr=D.appr||{};D.appr[tid]=r;}else if(isOM()){FS[me]=FS[me]||{};FS[me].appr=FS[me].appr||{};FS[me].appr[tid]=r;}}
-  const rec=(m,g)=>(m.prop===undefined||m.prop==="")?0:(isScheme(m)?num(m.prop):Math.round(num(m.prop)*(1+g/100)*100)/100
+  const rec=(m,g)=>(m.prop===undefined||m.prop==="")?0:(isScheme(m)?num(m.prop):Math.round(num(m.prop)*(1+g/100)*100)/100);
 const pct=(a,b)=>(a&&b)?((a/b-1)*100):null;
 const pf=v=>v===null?"–":`<span class="${v<0?"neg":"pos"}">${v>=0?"+":""}${v.toFixed(2)}%</span>`;
 function calc(t){const s=S(t),g=gOf(t),M=s.members;const prev=M.reduce((a,m)=>a+num(m.prev),0),prop=M.reduce((a,m)=>a+num(m.prop),0),rc=M.reduce((a,m)=>a+rec(m,g),0);return{s,g,M,prev,prop,rc,corp:prev*(1+g/100)};}
