@@ -79,7 +79,7 @@ h3{font:600 15px/1.2 Georgia,serif;margin:16px 0 8px}
 <body>
 <div class="wrap">
 <div id="top"><header>
-<div class="brand"><div class="logo" id="lg1"></div><img class="rwh" id="rw1" src="REACHWELL LOGO.jpg" alt="Philippine Reachwell Distribution Corporation"><h1 style="font-size:16px;">Philippine Reachwell Distribution Corporation</h1>
+<div class="brand"><div class="logo" id="lg1"></div><img class="rwh" id="rw1" src="REACHWELL LOGO.jpg" alt="Philippine Reachwell Distribution Corporation"><h1 style="font-size:16px;">Philippine Reachwell Distribution Corporation</h1><span id="role"></span> <span id="who"></span>
   <div class="row"><span class="note" id="net" style="margin:0;font-weight:600"></span><span class="note" id="who" style="margin:0"></span><span class="row" id="actions"></span></div>
 </header><nav><button data-v="home">Home</button><button data-v="manpower">Manpower dashboard</button><button data-v="teams">Teams &amp; roster</button><button data-v="targets">Salesman targets</button><button data-v="setting">Target setting</button><button data-v="principal">Per Principal vs. YAGO TGT</button><button data-v="sales">Sales targets</button></nav></div>
 <div id="cover" style="text-align:center;display:flex;flex-direction:column;align-items:center;min-height:100vh;box-sizing:border-box;padding-bottom:24px"><div class="cvtl" style="text-align:center;margin:0 auto;display:flex;flex-direction:column;align-items:center;align-self:flex-start;padding-left:28px;padding-top:18px"><img class="rw" id="rw2" src="REACHWELL LOGO.jpg" alt="Philippine Reachwell Distribution Corporation"></div><div class="cvin" style="margin:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:100px"><div class="logo big" id="lg2"></div><button class="p" id="enter" style="margin-top:10px;padding:5px 18px;font-size:13px">Welcome</button></div><p class="note" style="text-align:center;margin-top:auto;padding-top:40px;font-size:13px;width:100%;display:block">Philippine Reachwell Distribution Corporation<br>Block V, Martha Drive, Sta. Catalina<br>Zamboanga City, Philippines 7000</p></div>
@@ -1157,7 +1157,7 @@ function render(){ens();syncRoles();
  {const hq=D.teams.findIndex(x=>x.g==="Management");if(hq>0)D.teams.unshift(D.teams.splice(hq,1)[0]);const orr=D.roles.findIndex(r=>/^operations manager/i.test(r.name));if(orr>0)D.roles.unshift(D.roles.splice(orr,1)[0]);}
  $("omline").innerHTML=`<strong>Operations Manager (OM):</strong> ${D.om?esc(D.om):'<span class="mut">not set</span>'}${admin()?` <button data-om="1" style="margin-left:8px">${D.om?"Change OM":"Set OM name"}</button>`:""}`;
  const A=admin(),T=teamsShown(),q=$("q").value.trim().toLowerCase();
- $("role").textContent=A?"Admin":(isOM()?"OM":(me&&D.teams.some(t=>t.uid===me)?"FSS":"User"));
+if($("role"))$("role").textContent=A?"Admin":(isOM()?"OM":(me&&D.teams.some(t=>t.uid==me)?"FSS":"User"));
  const rowTotal=(r,ts)=>ts.reduce((s,t)=>s+num(cellVal(r.id,t.id)),0);
  const colTotal=t=>D.roles.reduce((s,r)=>s+num(cellVal(r.id,t.id)),0);
  const all=D.teams.reduce((s,t)=>s+colTotal(t),0);
