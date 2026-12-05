@@ -1249,7 +1249,7 @@ const own=id=>{const t=D.teams.find(x=>x.id===id);return !!(me&&t&&t.uid===me)};
 const canTeam=id=>admin()||own(id);
 const VS=["home","manpower","teams","targets","setting","principal","sales"];
 function views(){netChip();const OKV=priv()?VS:["teams","setting","principal"];if(!OKV.includes(view))view=OKV[0];$("who").textContent=whoName?"Signed in: "+whoName:"";const regAdm=!!me&&!canEdit&&(D.admins||[]).some(a=>a.id===me),noFss=!!me&&!canEdit&&!isOM()&&!regAdm&&!D.teams.some(x=>x.uid===me);$("gate").textContent=gate?"Please sign in with your email account to make changes. Without signing in you can only view.":(regAdm?"You are registered as an admin, but the page must be shared with you as an Editor. Ask the owner to change your access in Share.":"You are signed in but not assigned to an FSS yet. Ask the admin to assign you so you can update your salesmen, sales and targets.");$("gate").style.display=(gate||noFss||regAdm)?"":"none";
- VS.forEach(v=>{$(`#v-`+v).style.display=v===view?"":"none";const nb=document.querySelector(`[data-v=${v}]`);nb.classList.toggle("on",v===view);nb.style.display=OKV.includes(v)?"":"none";});
+VS.forEach(v=>{const el=$("#v-"+v);if(el)el.style.display=v===view?"":"none";const nb=document.querySelector(`[data-v=${v}]`);if(nb){nb.classList.toggle("on",v===view);nb.style.display=OKV.includes(v)?"":"none";}});
 if(view==="home")renderHome();if(view==="teams")renderTeams();if(view==="targets")renderTargets();if(view==="setting")renderSetting();if(view==="sales")renderSales();if(view==="principal")renderPrincipal();}
 function renderHome(){
  const col=t=>D.roles.reduce((s,r)=>s+num(cellVal(r.id,t.id)),0);
