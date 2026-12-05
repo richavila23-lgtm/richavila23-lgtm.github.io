@@ -1196,7 +1196,7 @@ function render(){ens();syncRoles();
 function actions(){const a=$("actions");let h="";
  if(canEdit){if(adminOn)h+=`<button id="pv">Exit admin mode</button>`;
   if(admin()){if(view==="manpower")h+=`<button id="am" class="p">+ Add manpower</button><button id="ar">+ Position</button><button id="mp">Manage positions</button><button data-om="1">Operations Manager (OM)</button>`;if(view==="manpower"||view==="teams")h+=`<button id="at">+ FSS / Team</button>`;if(view==="manpower")h+=`<button id="rs">Reset</button>`;}}
- h+=`<button id="csv">Download</button><button id="so"/.Sign out</button>`;a.innerHTML=h;
+ h+=`<button id="csv">Download</button><button id="so"/Sign out</button>`;a.innerHTML=h;
  const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
  on("pv",()=>{adminOn=false;render()});on("am",openAdd);on("mp",openPos);
  on("ar",()=>ask("Add position","Position name","",v=>{if(!v[0])return;const id=uid("r");D.roles.push({id,name:v[0]});D.c[id]={};save();render()}));
