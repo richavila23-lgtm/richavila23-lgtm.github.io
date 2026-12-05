@@ -1496,7 +1496,6 @@ const isDer=(rid,tid)=>cellInfo(rid,tid).d;
  const cv=$("cover");try{if(sessionStorage.getItem("seen"))cv.style.display="none";}catch(e){}
  $("enter").onclick=()=>{cv.style.display="none";try{sessionStorage.setItem("seen","1")}catch(e){}};
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-close]");if(b){const dl=b.closest("dialog");if(dl)dl.close();}});}}})();
-
 function getLogo(){return `<svg viewBox="0 0 250 60" role="img" aria-label="PRDC Game Plan"><rect width="60" height="60" rx="14" style="fill:var(--acc)"/><path d="M12 42 L24 30 L33 37 L48 18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="18" r="4.5" fill="#f2c14e"/><text x="72" y="31" font-family="Georgia,serif" font-weight="700" font-size="29" style="fill:var(--acc)">PRDC</text><text x="73" y="51" font-family="system-ui,sans-serif" font-size="15" letter-spacing="4" style="fill:var(--mut)">GAME PLAN</text></svg>`}
 const lbPrev=()=>D.lbPrev||"Prev target 2026",lbSales=()=>D.lbSales||"Sales Dec 25–Nov 26";
 const whL=w=>{const k=["martha","ipil","dipolog"][w],t=D.teams.find(x=>(x.name+" "+(x.sub||"")).toLowerCase().includes(k));return t?(t.sub||t.name):k[0].toUpperCase()+k.slice(1)};
