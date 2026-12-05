@@ -1378,10 +1378,10 @@ const isOM=()=>!!(me&&D.omUid&&me===D.omUid);
 const canAppr=()=>admin()||isOM();
 const locked=t=>{let b=null;const c=x=>{if(x&&x[t]&&(!b||num(x[t].at)>=num(b.at)))b=x[t]};c(D.appr);Object.values(FS).forEach(f=>c(f&&f.appr));return !!(b&&b.ok)};
 function setAppr(tid,ok){const r={ok,at:Date.now()};if(admin()){D.appr=D.appr||{};D.appr[tid]=r;}else if(isOM()){FS[me]=FS[me]||{};FS[me].appr=FS[me].appr||{};FS[me].appr[tid]=r;}}
-const rec=(m,g)=>(m.prop===undefined||m.prop==="")?0:(isScheme(m)?Math.round(num(m.prop)):Math.round(num(m.prop)*(1+g/100)/10)*10);
+const rec=(m,g)=>(m.prop===undefined||m.prop==="")?0:(isScheme(m)?num(m.prop):(num(m.prop)*(1+g/100));};
 const pct=(a,b)=>(a&&b)?((a/b-1)*100):null;
 const pf=v=>v===null?"–":`<span class="${v<0?"neg":"pos"}">${v>=0?"+":""}${v.toFixed(2)}%</span>`;
-function calc(t){const s=S(t),g=gOf(t),M=s.members;const prev=M.reduce((a,m)=>a+num(m.prev),0),prop=M.reduce((a,m)=>a+num(m.prop),0),rc=M.reduce((a,m)=>a+rec(m,g),0);return{s,g,M,prev,prop,rc,corp:Math.round(prev*(1+g/100))};}
+function calc(t){const s=S(t),g=gOf(t),M=s.members;const prev=M.reduce((a,m)=>a+num(m.prev),0),prop=M.reduce((a,m)=>a+num(m.prop),0),rc=M.reduce((a,m)=>a+rec(m,g),0);return{s,g,M,prev,prop,rc,corp:(prev*(1+g/100)
 function ctlH(){return `<label class="note" style="margin:0">Growth % <input data-gg="1" value="${esc(D.growth===undefined?15:D.growth)}" style="width:56px;padding:5px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)"> all FSS</label><label class="note" style="margin:0">Column labels: <input data-lbp="1" value="${esc(lbPrev())}" style="width:130px;padding:5px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)"> <input data-lbs="1" value="${esc(lbSales())}" style="width:150px;padding:5px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)"></label>`}
 function sumTable(){let h=`<h2>All FSS summary</h2><div class="scroll"><table><tr><th style="text-align:left">FSS</th><th>Salesmen</th><th>Prev target</th><th>Proposed</th><th>Recommended</th><th>vs LY</th><th>Corporate target</th><th>Status</th></tr>`;
  let G={n:0,p:0,pr:0,r:0,c:0};
@@ -1402,7 +1402,7 @@ function renderSetting(){const A=admin();
  if(canAppr()&&(lk_||c.s.sub))h+=`<button data-reo="1">Reopen</button>`;
  
  h+=`</div><div class="scroll"><table><tr><th style="text-align:left">Salesman</th><th>Type</th><th title="The salesman's area / route / coverage">Designation (Area)</th><th>${esc(lbPrev())}</th><th>SOB</th><th>Active mo's</th><th>${esc(lbSales())}</th><th>Mo's avg</th><th>Proposed monthly</th><th>Recommended (+${c.g}%)</th><th>vs LY</th><th>Supplier split</th><th>Remarks</th><th>Checks</th></tr>`;
- const I=(f,i,v,w,cls)=>E?`<input class="${cls||""}" data-f="${f}|${t}|${i}" value="${esc(cls?(v??""):nf(v))}" style="width:${w}px" inputmode="${cls?"text":"decimal"}">`:(cls?esc(v||""):fmt(num(v)));
+ const I=(f,i,v,w,cls)=>E?`<input class="${cls||""}" data-f="${f}|${t}|${i}" value="${esc(cls?(v??""):nf(v))}" style="width:${w}px;text-align:${f=='months'?'center':'right'}" inputmode="${cls?"text":"decimal"}">`:(cls?esc(v||""):fmt(num(v)));
  M.forEach((m,i)=>{const rc=rec(m,c.g),vs=pct(rc,num(m.prev)),sp=tgt(m),av=(num(m.ytd)&&num(m.months))?num(m.ytd)/num(m.months):0,fl=[];
   if(!m.prop)fl.push("No proposed target");if(vs!==null&&Math.abs(vs)>50)fl.push("Growth over 50%");
   if(!m.months)fl.push("Active months missing");else if(num(m.months)<12)fl.push(num(m.months)+" active months");
