@@ -1381,7 +1381,7 @@ function setAppr(tid,ok){const r={ok,at:Date.now()};if(admin()){D.appr=D.appr||{
 const rec=(m,g)=>(m.prop===undefined||m.prop==="")?0:(isScheme(m)?num(m.prop):(num(m.prop)*(1+g/100));
 const pct=(a,b)=>(a&&b)?((a/b-1)*100):null;
 const pf=v=>v===null?"–":`<span class="${v<0?"neg":"pos"}">${v>=0?"+":""}${v.toFixed(2)}%</span>`;
-function calc(t){const s=S(t),g=gOf(t),M=s.members;const prev=M.reduce((a,m)=>a+num(m.prev),0),prop=M.reduce((a,m)=>a+num(m.prop),0),rc=M.reduce((a,m)=>a+rec(m,g),0);return{s,g,M,prev,prop,rc,corp:(prev*(1+g/100)};}
+function calc(t){const s=S(t),g=gOf(t),M=s.members;const prev=M.reduce((a,m)=>a+num(m.prev),0),prop=M.reduce((a,m)=>a+num(m.prop),0),rc=M.reduce((a,m)=>a+rec(m,g),0);return{s,g,M,prev,prop,rc,corp:prev*(1+g/100)};}
 function ctlH(){return `<label class="note" style="margin:0">Growth % <input data-gg="1" value="${esc(D.growth===undefined?15:D.growth)}" style="width:56px;padding:5px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)"> all FSS</label><label class="note" style="margin:0">Column labels: <input data-lbp="1" value="${esc(lbPrev())}" style="width:130px;padding:5px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)"> <input data-lbs="1" value="${esc(lbSales())}" style="width:150px;padding:5px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)"></label>`}
 function sumTable(){let h=`<h2>All FSS summary</h2><div class="scroll"><table><tr><th style="text-align:left">FSS</th><th>Salesmen</th><th>Prev target</th><th>Proposed</th><th>Recommended</th><th>vs LY</th><th>Corporate target</th><th>Status</th></tr>`;
  let G={n:0,p:0,pr:0,r:0,c:0};
