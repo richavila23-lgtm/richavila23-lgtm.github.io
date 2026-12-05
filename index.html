@@ -1132,7 +1132,7 @@ try{const c0=LS.get("prdc_D");if(c0)D=JSON.parse(c0);}catch(e){}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num=v=>{const n=Number(v);return isFinite(n)&&v!==""&&v!==null?n:0};
-const fmt=n=>n?n.toLocaleString("en-US"):"–";
+const fmt=n=>n?Number(n).toLocaleString("en-US",{maximumFractionDigits:2}):"–";
 const admin=()=>canEdit&&adminOn;
 const uid=p=>p+Math.random().toString(36).slice(2,7);
 
@@ -1378,7 +1378,7 @@ const isOM=()=>!!(me&&D.omUid&&me===D.omUid);
 const canAppr=()=>admin()||isOM();
 const locked=t=>{let b=null;const c=x=>{if(x&&x[t]&&(!b||num(x[t].at)>=num(b.at)))b=x[t]};c(D.appr);Object.values(FS).forEach(f=>c(f&&f.appr));return !!(b&&b.ok)};
 function setAppr(tid,ok){const r={ok,at:Date.now()};if(admin()){D.appr=D.appr||{};D.appr[tid]=r;}else if(isOM()){FS[me]=FS[me]||{};FS[me].appr=FS[me].appr||{};FS[me].appr[tid]=r;}}
-  const rec=(m,g)=>(m.prop===undefined||m.prop==="")?0:(isScheme(m)?num(m.prop):num(m.prop)*(1+g/100));
+  const rec=(m,g)=>(m.prop===undefined||m.prop==="")?0:(isScheme(m)?num(m.prop):Math.round(num(m.prop)*(1+g/100)*100)/100
 const pct=(a,b)=>(a&&b)?((a/b-1)*100):null;
 const pf=v=>v===null?"–":`<span class="${v<0?"neg":"pos"}">${v>=0?"+":""}${v.toFixed(2)}%</span>`;
 function calc(t){const s=S(t),g=gOf(t),M=s.members;const prev=M.reduce((a,m)=>a+num(m.prev),0),prop=M.reduce((a,m)=>a+num(m.prop),0),rc=M.reduce((a,m)=>a+rec(m,g),0);return{s,g,M,prev,prop,rc,corp:prev*(1+g/100)};}
@@ -1409,7 +1409,7 @@ function renderSetting(){const A=admin();
   if(!asg(m).length&&m.type!==undefined)fl.push("No suppliers assigned");
   if(cnt[(m.name||"").toLowerCase().trim()]>1)fl.push("Duplicate name");
   if(m.prop&&sp&&Math.round(sp)!==Math.round(num(m.prop)))fl.push("Supplier split ≠ proposed");
-  h+=`<tr><td>${esc(m.name)}</td><td>${E?`<select data-f="type|${t}|${i}"><option value="">–</option>${["Booking","Distribution","BTDT"].map(x=>`<option ${x===m.type?"selected":""}>${x}</option>`).join("")}</select>`:esc(m.type||"–")}</td><td style="text-align:left">${I("des",i,m.des,150,"t")}${E?`<div style="margin-top:4px;font-size:12px;white-space:normal;width:150px">${gp().areas.map((a,ai)=>`<label style="display:block"><input type="checkbox" data-ar="${t}|${i}|${ai}" ${mAreas(m).includes(a)?"checked":""} style="width:auto;margin:0 4px 0 0">${esc(a)}</label>`).join("")}</div>`:(mAreas(m).length?`<div class="mut" style="font-size:12px">${esc(mAreas(m).join(" + "))}</div>`:"")}</td><td>${I("prev",i,m.prev,100)}</td><td>${c.prev?(num(m.prev)/c.prev*100).toFixed(2)+"%":"–"}</td><td>${I("months",i,m.months,48)}</td><td>${I("ytd",i,m.ytd,110)}</td><td>${av.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}</td><td>${I("prop",i,m.prop,100)}</td><td><b>${rc.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionsDigits:2})}</b></td><td>${pf(vs)}</td><td>${fmt(sp)}${E&&m.prop&&asg(m).length?` <button data-split="${t}|${i}" style="padding:2px 6px;font-size:12px">Auto split</button>`:""}${E&&m.tbk!==undefined?` <button data-unsplit="${t}|${i}" style="padding:2px 6px;font-size:12px">Undo</button>`:""}</td><td style="text-align:left">${I("rem",i,m.rem,150,"t")}</td><td class="fl">${fl.join("<br>")}</td></tr>`;});
+  h+=`<tr><td>${esc(m.name)}</td><td>${E?`<select data-f="type|${t}|${i}"><option value="">–</option>${["Booking","Distribution","BTDT"].map(x=>`<option ${x===m.type?"selected":""}>${x}</option>`).join("")}</select>`:esc(m.type||"–")}</td><td style="text-align:left">${I("des",i,m.des,150,"t")}${E?`<div style="margin-top:4px;font-size:12px;white-space:normal;width:150px">${gp().areas.map((a,ai)=>`<label style="display:block"><input type="checkbox" data-ar="${t}|${i}|${ai}" ${mAreas(m).includes(a)?"checked":""} style="width:auto;margin:0 4px 0 0">${esc(a)}</label>`).join("")}</div>`:(mAreas(m).length?`<div class="mut" style="font-size:12px">${esc(mAreas(m).join(" + "))}</div>`:"")}</td><td>${I("prev",i,m.prev,100)}</td><td>${c.prev?(num(m.prev)/c.prev*100).toFixed(2)+"%":"–"}</td><td>${I("months",i,m.months,48)}</td><td>${I("ytd",i,m.ytd,110)}</td><td>${av.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}</td><td>${I("prop",i,m.prop,100)}</td><td><b>${rc.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}</b></td><td>${pf(vs)}</td><td>${fmt(sp)}${E&&m.prop&&asg(m).length?` <button data-split="${t}|${i}" style="padding:2px 6px;font-size:12px">Auto split</button>`:""}${E&&m.tbk!==undefined?` <button data-unsplit="${t}|${i}" style="padding:2px 6px;font-size:12px">Undo</button>`:""}</td><td style="text-align:left">${I("rem",i,m.rem,150,"t")}</td><td class="fl">${fl.join("<br>")}</td></tr>`;});
  if(!M.length)h+=`<tr><td colspan="14" class="mut" style="text-align:left">No salesmen yet. Add them in Teams &amp; roster.</td></tr>`;
  h+=`<tr class="tot"><td>TOTAL</td><td></td><td></td><td>${fmt(c.prev)}</td><td>${M.length?"100%":""}</td><td></td><td>${fmt(M.reduce((a,m)=>a+num(m.ytd),0))}</td><td>${(M.reduce((a,m)=>a+((num(m.ytd)&&num(m.months))?num(m.ytd)/num(m.months):0),0)).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}</td><td>${fmt(c.prop)}</td><td>${c.rc.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}</td><td>${pf(pct(c.rc,c.prev))}</td><td>${fmt(M.reduce((a,m)=>a+tgt(m),0))}</td><td></td><td></td></tr>`;
  h+= `<tr><td colspan="14" style="text-align:right" class="mut">${c.rc>=c.corp?"Meets":"Short of"} corporate target by ${Math.abs(c.rc-c.corp).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}</td></tr></table></div>`;
@@ -1540,15 +1540,15 @@ function gp(){if(!D.gp){D.gp=JSON.parse(JSON.stringify(GP0));D.gp.year=String(ne
  return g;}
 function salesAll(){return fssTeams().reduce((s,t)=>s+supList(t.id).reduce((a,o)=>a+salesFor(o.x,t.id),0),0)}
   const mAreas=m=>Array.isArray(m.areas)?m.areas:(m.area?[m.area]:[]);
-function gpCalc(){const g=gp();let M=0,prev=0;const rows={};
+  function gpCalc(){const g=gp();let M=0,prev=0,nS=0;const rows={};
  const add=(k,v,ty)=>{const r=rows[k]=rows[k]||{b:0,d:0,y:0,n:0};if(ty==="Distribution")r.d+=v;else if(ty==="BTDT")r.y+=v;else r.b+=v;r.n++};
- fssTeams().forEach(t=>{const k=calc(t.id);prev+=k.prev;k.M.forEach(m=>{const v=rec(m,k.g);M+=v;add(g.areas.includes(m.area)?m.area:"",v,m.type);});});
+ fssTeams().forEach(t=>{const k=calc(t.id);prev+=k.prev;k.M.forEach(m=>{const v=rec(m,k.g);M+=v;nS++;const L=mAreas(m).filter(a=>g.areas.includes(a));if(!L.length)add("",v,m.type);else L.forEach(a=>add(a,v/L.length,m.type));});});
  const areas=g.areas.map(n=>{const r=rows[n]||{b:0,d:0,y:0,n:0};return{n,b:r.b,d:r.d,y:r.y,cnt:r.n,t:r.b+r.d+r.y}});
  const un=rows[""];if(un&&(un.b+un.d+un.y)>0)areas.push({n:"(No area yet)",b:un.b,d:un.d,y:un.y,cnt:un.n,t:un.b+un.d+un.y,un:true});
  const fssAnnual=M*12,mg=num(g.mgmt),annual=mg>0?mg:fssAnnual,mon=annual/12,sa=areas.reduce((s,a)=>s+a.t,0);
  const days=g.days.map(num),ds=days.reduce((a,b)=>a+b,0);
  const last=g.hist.length?{y:g.hist[g.hist.length-1].y,t:num(g.hist[g.hist.length-1].t)}:(prev>0?{y:"previous",t:prev*12}:null);
- return{g,mon,annual,fssAnnual,areas,sa,days,ds,last,gap:mon-sa,sales:salesAll(),salesYr:(g.sbase==="month"?salesAll()*12:salesAll()),M,prev,nS:areas.reduce((s,a)=>s+a.cnt,0)};}
+ return{g,mon,annual,fssAnnual,areas,sa,days,ds,last,gap:mon-sa,sales:salesAll(),salesYr:(g.sbase==="month"?salesAll()*12:salesAll()),M,prev,nS};}
 function gpAnalysis(c){const L=[],W=[],g=c.g,lt=c.last?c.last.t:0,gr=pct(c.annual,lt);
  if(!c.annual){L.push({k:"empty",t:"No targets yet. This page fills in by itself as each FSS enters its salesmen’s targets (Target setting)."});return{L,W};}
  L.push({k:"tgt",t:`${esc(g.year)} target: <b>${fmt(Math.round(c.annual))}</b> a year (<b>${fmt(Math.round(c.mon))}</b> a month)${gr!==null?`, ${pf(gr)} vs the ${esc(c.last.y)} target of ${fmt(lt)}`:""}.`});
