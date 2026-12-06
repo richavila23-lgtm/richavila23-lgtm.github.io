@@ -92,7 +92,8 @@ header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:cen
 }
 /* --- HEADER FINAL - TAMA NA SELECTOR --- */
 header{flex-wrap:wrap !important;position:relative !important}
-.brand{flex:1 !important}
+.brand{flex:0 1 auto !important;margin:0 auto !important}
+header .row{flex-basis:auto !important;margin-left:auto !important;justify-content:flex-end !important}
 .brand{display:flex !important;align-items:center !important;justify-content:center !important;gap:12px !important}
 #lg1{position:absolute !important;left:16px !important;top:16px !important}
 .rwh{margin:0 !important;position:static !important;transform:none !important}
@@ -1812,6 +1813,14 @@ await rf(B+".json",{method:"POST",headers:{"Content-Type":"application/json"},bo
  setInterval(()=>{const v=document.getElementById("v-teams");if(v&&v.style.display!=="none"&&!document.hidden)load();},8000);
  window.addEventListener("hashchange",()=>setTimeout(()=>{if(location.hash==="#teams")load();},50));
 })();
+</script>
+  <script>
+setInterval(()=>{
+  var w=document.getElementById('who');
+  if(w && w.textContent.includes('@') && !w.querySelector('b')){
+    w.innerHTML=w.textContent.replace(/(\S+@\S+)/,'<b style="color:#1a7a2e">$1</b>');
+  }
+},500);
 </script>
 </body>
 </html>
