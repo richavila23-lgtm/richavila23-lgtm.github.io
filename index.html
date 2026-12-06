@@ -1556,7 +1556,6 @@ function gp(){if(!D.gp){D.gp=JSON.parse(JSON.stringify(GP0));D.gp.year=String(ne
  const g=D.gp;
  if(g.areas&&g.areas.length&&typeof g.areas[0]==="object")g.areas=g.areas.map(a=>a.n);
  if(g.annual!==undefined)delete g.annual;
- if(g.hist&&g.hist.length===4&&num(g.hist[0].t)===694413245)g.hist=[];
  if(g.days&&g.days.join()==="26,25,26,26,26,26,26,26,26,26,26,22")g.days=GP0.days.slice();
  if(g.mgmt===undefined)g.mgmt="";
  if(!g.dn){const d0=g.days||[];g.days=[d0[11]??"",...d0.slice(0,11)];g.dn=1;}
