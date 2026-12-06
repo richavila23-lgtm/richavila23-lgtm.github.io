@@ -1430,7 +1430,7 @@ function renderSetting(){const A=admin();
  if(canAppr()&&(lk_||c.s.sub))h+=`<button data-reo="1">Reopen</button>`;
  
  h+=`</div><div class="scroll"><table><tr><th style="text-align:left">Salesman</th><th>Type</th><th title="The salesman's area / route / coverage">Designation (Area)</th><th>${esc(lbPrev())}</th><th>SOB</th><th>Active mo's</th><th>${esc(lbSales())}</th><th>Mo's avg</th><th>Proposed monthly</th><th>Recommended (+${c.g}%)</th><th>vs LY</th><th>Supplier split</th><th>Remarks</th><th>Checks</th></tr>`;
- const I=(f,i,v,w,cls)=>E?`<input class="${cls||""}" data-f="${f}|${t}|${i}" value="${esc(cls?(v??""):nf(v))}" style="width:${w}px;text-align:${f=='months'?'center':'right'}" inputmode="${cls?"text":"decimal"}">`:(cls?esc(v||""):fmt(num(v)));
+ const I=(f,i,v,w,cls)=>E?`<input class="${cls||""}" data-f="${f}|${t}|${i}" value="${esc(cls?(v??""):nf(v))}" style="width:${w}px;text-align:${f=='months'?'center':f=='des'?'left':'right'}" inputmode="${cls?"text":"decimal"}">`:(cls?esc(v||""):fmt(num(v)));
  M.forEach((m,i)=>{const rc=rec(m,c.g),vs=pct(rc,num(m.prev)),sp=tgt(m),av=(num(m.ytd)&&num(m.months))?num(m.ytd)/num(m.months):0,fl=[];
   if(!m.prop)fl.push("No proposed target");if(vs!==null&&Math.abs(vs)>50)fl.push("Growth over 50%");
   if(!m.months)fl.push("Active months missing");else if(num(m.months)<12)fl.push(num(m.months)+" active months");
