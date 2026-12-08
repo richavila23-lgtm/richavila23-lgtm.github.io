@@ -72,6 +72,8 @@ nav{flex-wrap:nowrap;overflow-x:auto;margin-bottom:6px;padding-bottom:4px}nav bu
 .pieWrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:6px}.pieWrap svg{width:100%;max-width:340px;height:auto;flex:1 1 240px}
 .leg{flex:1 1 170px;font-size:13px}.leg div{display:flex;gap:8px;align-items:center;margin:4px 0}.leg i{width:12px;height:12px;border-radius:3px;display:inline-block;flex:0 0 auto}
 ul.al{margin:6px 0 6px 18px;padding:0}ul.al li{margin:4px 0}
+  ul.al li{display:block;width:100%;}
+ul.al textarea{width:100% !important;min-width:100% !important;display:block !important;box-sizing:border-box !important;min-height:36px !important;}
 h3{font:600 15px/1.2 Georgia,serif;margin:16px 0 8px}
 .sm table{min-width:0;width:100%}.sm th,.sm td{white-space:normal}.sm{overflow:visible}
 /* --- HEADER AYOS - MALINIS --- */
@@ -1586,7 +1588,7 @@ function gpAnalysis(c){const L=[],W=[],g=c.g,lt=c.last?c.last.t:0,gr=pct(c.annua
 const strip=s=>String(s).replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'");
 function analysisBox(c,A){const g=c.g,an=gpAnalysis(c);g.ao=g.ao||{};g.ah=g.ah||{};g.notes=g.notes||[];
  const ST='style="width:calc(100% - 30px);padding:4px 6px;resize:none;overflow:hidden;display:block;box-sizing:border-box;min-height:32px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit"';
- const it=x=>{if(g.ah[x.k])return"";const ov=g.ao[x.k];return A?`<li><textarea data-ao="${x.k}" style='width:calc(100% -30px);padding:4px 6px;resize:none;overflow:hidden;display:block;box-sizing:border-box;min-height:32px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit' rows='1' oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'">${esc(ov==undefined?"":strip(x.t))}</textarea> <button class="x" data-ah="${x.k}" title="Hide this line">✕</button></li>`:`<li>${ov!==undefined?esc(ov):x.t}</li>`};
+ const it=x=>{if(g.ah[x.k])return"";const ov=g.ao[x.k];return A?`<li><textarea data-ao="${x.k}" style='width:calc(100% -30px);padding:4px 6px;resize:none;overflow:hidden;display:block;box-sizing:border-box;min-height:32px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit' rows='1' oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'">${esc(ov==undefined?strip(x.t):ov)}</textarea> <button class="x" data-ah="${x.k}" title="Hide this line">✕</button></li>`:`<li>${ov!==undefined?esc(ov):x.t}</li>`};
  const L=an.L.map(it).join(""),W=an.W.map(it).join("");
  const N=g.notes.map((n,i)=>A?`<li><textarea data-nt="${i}" style='width:calc(100% - 30px);padding:4px 6px;resize:none;overflow:hidden;display:block;box-sizing:border-box;min-height:28px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit' rows='1' oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'>${esc(n)}</textarea> <button class="x" data-ntd="${i}">✕</button></li>`:`<li>${esc(n)}</li>`).join("");
  return `<div class="card"><b>Analysis</b><ul class="al">${L}${N}</ul>${W?`<div class="neg"><b>Please check:</b><ul class="al">${W}</ul></div>`:(an.W.length?"":'<div class="pos"><b>✓ The plan adds up.</b></div>')}${A?`<div class="row"><button data-nta="1">+ Add note</button>${Object.keys(g.ah).length?'<button data-ahr="1">Restore hidden lines</button>':""}</div>`:""}</div>`;}
