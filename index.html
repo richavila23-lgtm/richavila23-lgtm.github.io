@@ -8,7 +8,7 @@
   #gate{display:none!important}
   table td:not(:first-child):not(:nth-child(2)) { text-align:center !important; }
 table th:not(:first-child):not(:nth-child(2)) { text-align:center !important; }
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f5f1;--card:#fff;--ink:#1c1c1a;--mut:#6b6a64;--line:#e2e0d8;--acc:#1f5f4a;--accbg:#e3efe9;--tot:#d9d7cf;--warn:#b3261e}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f5f1;--card:#eaf7ec;--ink:#1c1c1a;--mut:#6b6a64;--line:#e2e0d8;--acc:#1f5f4a;--accbg:#e3efe9;--tot:#d9d7cf;--warn:#b3261e}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171716;--card:#222220;--ink:#eeede8;--mut:#a09f97;--line:#363632;--acc:#6fc4a3;--accbg:#22362e;--tot:#34332f;--warn:#ff8a80}}
 :root[data-theme="dark"]{--bg:#171716;--card:#222220;--ink:#eeede8;--mut:#a09f97;--line:#363632;--acc:#6fc4a3;--accbg:#22362e;--tot:#34332f;--warn:#ff8a80}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -38,7 +38,7 @@ tr.tot td{background:var(--tot);font-weight:700}
 tr.tot td:first-child{background:var(--tot)}
 td.mut{color:var(--mut)}
 td input{width:62px;text-align:right;font:inherit;padding:3px 5px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
-td input.w{width:110px}
+td input.w{width:160px}
 .x{border:none;background:none;color:var(--warn);padding:0 4px;font-size:14px}
 .note{color:var(--mut);font-size:13px;margin-top:12px}
 .sh{color:var(--warn);font-size:12px}
@@ -1437,7 +1437,7 @@ function renderSetting(){const A=admin();
   if(!asg(m).length&&m.type!==undefined)fl.push("No suppliers assigned");
   if(cnt[(m.name||"").toLowerCase().trim()]>1)fl.push("Duplicate name");
   if(m.prop&&sp&&Math.round(sp)!==Math.round(num(m.prop)))fl.push("Supplier split ≠ proposed");
-  h+=`<tr><td>${esc(m.name)}</td><td>${E?`<select data-f="type|${t}|${i}"><option value="">–</option>${["Booking","Distribution","BTDT"].map(x=>`<option ${x===m.type?"selected":""}>${x}</option>`).join("")}</select>`:esc(m.type||"–")}</td><td style="text-align:left">${I("des",i,m.des,150,"t")}${E?`<div style="margin-top:4px;font-size:12px;text-align:left;width:150px">${gp().areas.map((a,ai)=>`<label style="display:flex;align-items:center;gap:6px;margin:0;padding:0;text-align:left"><input type="checkbox" data-ar="${t}|${i}|${ai}" ${mAreas(m).includes(a)?"checked":""} style="width:auto;margin:0;flex-shrink:0">${esc(a)}</label>`).join("")}</div>`:(mAreas(m).length?`<div class="mut" style="font-size:12px">${esc(mAreas(m).join(" + "))}</div>`:"")}</td><td>${I("prev",i,m.prev,100)}</td><td>${c.prev?(num(m.prev)/c.prev*100).toFixed(2)+"%":"–"}</td><td>${I("months",i,m.months,48)}</td><td>${I("ytd",i,m.ytd,110)}</td><td>${av.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}</td><td>${I("prop",i,m.prop,100)}</td><td><b>${rc.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}</b></td><td>${pf(vs)}</td><td>${fmt(sp)}${E&&m.prop&&asg(m).length?` <button data-split="${t}|${i}" style="padding:2px 6px;font-size:12px">Auto split</button>`:""}${E&&m.tbk!==undefined?` <button data-unsplit="${t}|${i}" style="padding:2px 6px;font-size:12px">Undo</button>`:""}</td><td style="text-align:left">${I("rem",i,m.rem,150,"t")}</td><td class="fl">${fl.join("<br>")}</td></tr>`;});
+  h+=`<tr><td>${esc(m.name)}</td><td>${E?`<select data-f="type|${t}|${i}"><option value="">–</option>${["Booking","Distribution","BTDT"].map(x=>`<option ${x===m.type?"selected":""}>${x}</option>`).join("")}</select>`:esc(m.type||"–")}</td><td style="text-align:left">${I("des",i,m.des,150,"t")}${E?`<div style="margin-top:4px;font-size:12px;text-align:left;width:150px">${gp().areas.map((a,ai)=>`<label style="display:flex;align-items:center;gap:6px;margin:0;padding:0;text-align:left"><input type="checkbox" data-ar="${t}|${i}|${ai}" ${mAreas(m).includes(a)?"checked":""} style="width:auto;margin:0;flex-shrink:0">${esc(a)}</label>`).join("")}</div>`:(mAreas(m).length?`<div class="mut" style="font-size:12px">${esc(mAreas(m).join(" + "))}</div>`:"")}</td><td>${I("prev",i,m.prev,100)}</td><td>${c.prev?(num(m.prev)/c.prev*100).toFixed(2)+"%":"–"}</td><td>${I("months",i,m.months,48)}</td><td>${I("ytd",i,m.ytd,110)}</td><td>${av.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}</td><td>${I("prop",i,m.prop,160)}</td><td><b>${rc.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}</b></td><td>${pf(vs)}</td><td>${fmt(sp)}${E&&m.prop&&asg(m).length?` <button data-split="${t}|${i}" style="padding:2px 6px;font-size:12px">Auto split</button>`:""}${E&&m.tbk!==undefined?` <button data-unsplit="${t}|${i}" style="padding:2px 6px;font-size:12px">Undo</button>`:""}</td><td style="text-align:left">${I("rem",i,m.rem,150,"t")}</td><td class="fl">${fl.join("<br>")}</td></tr>`;});
  if(!M.length)h+=`<tr><td colspan="14" class="mut" style="text-align:left">No salesmen yet. Add them in Teams &amp; roster.</td></tr>`;
  h+=`<tr class="tot"><td>TOTAL</td><td></td><td></td><td>${fmt(c.prev)}</td><td>${M.length?"100%":""}</td><td></td><td>${fmt(M.reduce((a,m)=>a+num(m.ytd),0))}</td><td>${(M.reduce((a,m)=>a+((num(m.ytd)&&num(m.months))?num(m.ytd)/num(m.months):0),0)).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}</td><td>${fmt(c.prop)}</td><td>${c.rc.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}</td><td>${pf(pct(c.rc,c.prev))}</td><td>${fmt(M.reduce((a,m)=>a+tgt(m),0))}</td><td></td><td></td></tr>`;
  h+= `<tr><td colspan="14" style="text-align:right" class="mut">Corporate Target: ${c.corp.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})} <br>${c.rc>=c.corp?"Meets":"Short of"} corporate target by ${Math.abs(c.rc-c.corp).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}</td></tr></table></div>`;
@@ -1503,7 +1503,7 @@ if(d.unsplit){const[a,i]=d.unsplit.split("|"),m=S(a).members[i];if(m.tbk!==undef
  });
 
 let whoName="",gate=false,adminOn=false;
-const nf=v=>{if(v===""||v===undefined||v===null)return "";const n=Number(String(v).replace(/,/g,""));return isFinite(n)?n.toLocaleString("en-US",{maximumFractionDigits:2}):String(v)};
+const nf=v=>{if(v===""||v===undefined||v===null)return "";const n=Number(String(v).replace(/,/g,""));return isFinite(n)?n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}):String(v)};
 function toast(m){const e=$("toast");e.textContent=m;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>{e.style.display="none"},3800);}
 function cfm(msg,cb){const d=$("cdlg");$("cmsg").textContent=msg;$("cyes").onclick=()=>{d.close();cb();};$("cno").onclick=()=>d.close();d.showModal();}
 function cellInfo(rid,tid){const r=D.roles.find(x=>x.id===rid),s=S(tid),tm=D.teams.find(x=>x.id===tid)||{};if(!r)return{d:false,v:undefined};
