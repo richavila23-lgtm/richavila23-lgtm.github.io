@@ -8,7 +8,7 @@
   #gate{display:none!important}
   table td:not(:first-child):not(:nth-child(2)) { text-align:center !important; }
 table th:not(:first-child):not(:nth-child(2)) { text-align:center !important; }
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#e8f0e8;--card:#eaf7ec;--ink:#1c1c1a;--mut:#6b6a64;--line:#e2e0d8;--acc:#1f5f4a;--accbg:#e3efe9;--tot:#d9d7cf;--warn:#b3261e}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#c9ddc9;--card:#eaf7ec;--ink:#1c1c1a;--mut:#6b6a64;--line:#e2e0d8;--acc:#1f5f4a;--accbg:#e3efe9;--tot:#d9d7cf;--warn:#b3261e}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171716;--card:#222220;--ink:#eeede8;--mut:#a09f97;--line:#363632;--acc:#6fc4a3;--accbg:#22362e;--tot:#34332f;--warn:#ff8a80}}
 :root[data-theme="dark"]{--bg:#171716;--card:#222220;--ink:#eeede8;--mut:#a09f97;--line:#363632;--acc:#6fc4a3;--accbg:#22362e;--tot:#34332f;--warn:#ff8a80}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -1586,9 +1586,9 @@ function gpAnalysis(c){const L=[],W=[],g=c.g,lt=c.last?c.last.t:0,gr=pct(c.annua
 const strip=s=>String(s).replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'");
 function analysisBox(c,A){const g=c.g,an=gpAnalysis(c);g.ao=g.ao||{};g.ah=g.ah||{};g.notes=g.notes||[];
  const ST='style="width:calc(100% - 30px);padding:4px 6px;resize:none;overflow:hidden;field-sizing:content;min-height:28px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit"';
- const it=x=>{if(g.ah[x.k])return"";const ov=g.ao[x.k];return A?`<li><textarea data-ao="${x.k}" ${ST}> rows="1"oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'">${esc(ov==undefined?ov:strip(x.t))}</textarea> <button class="x" data-ah="${x.k}" title="Hide this line">✕</button></li>`:`<li>${ov!==undefined?esc(ov):x.t}</li>`};
+ const it=x=>{if(g.ah[x.k])return"";const ov=g.ao[x.k];return A?`<li><textarea data-ao="${x.k}" style='width:calc(100% -30px);padding:4px 6px;resize:none;overflow:hidden;field-sizing:content;min-height:28px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit' rows='1' oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'">${esc(ov==undefined?"":strip(x.t))}</textarea> <button class="x" data-ah="${x.k}" title="Hide this line">✕</button></li>`:`<li>${ov!==undefined?esc(ov):x.t}</li>`};
  const L=an.L.map(it).join(""),W=an.W.map(it).join("");
- const N=g.notes.map((n,i)=>A?`<li><textarea data-nt=" ${ST} rows="1" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'>${esc(n)}</textarea>> <button class="x" data-ntd="${i}">✕</button></li>`:`<li>${esc(n)}</li>`).join("");
+ const N=g.notes.map((n,i)=>A?`<li><textarea data-nt="${i}" style='width:calc(100% - 30px);padding:4px 6px;resize:none;overflow:hidden;field-sizing:content;min-height:28px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit' rows='1' oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'>${esc(n)}</textarea> <button class="x" data-ntd="${i}">✕</button></li>`:`<li>${esc(n)}</li>`).join("");
  return `<div class="card"><b>Analysis</b><ul class="al">${L}${N}</ul>${W?`<div class="neg"><b>Please check:</b><ul class="al">${W}</ul></div>`:(an.W.length?"":'<div class="pos"><b>✓ The plan adds up.</b></div>')}${A?`<div class="row"><button data-nta="1">+ Add note</button>${Object.keys(g.ah).length?'<button data-ahr="1">Restore hidden lines</button>':""}</div>`:""}</div>`;}
 function sumRows(c){const s=c.g.sum||{},lt=c.last;
  const ov=(k,def,dl)=>{const o=s[k]||{},has=o.n!==undefined&&o.n!=="";return{l:(o.l!==undefined&&o.l!=="")?o.l:dl,v:has?num(o.n):def}};
