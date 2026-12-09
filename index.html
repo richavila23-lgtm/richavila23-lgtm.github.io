@@ -1307,14 +1307,14 @@ function renderHome(){
  if(wt.length){h+=`<h2>Logistics / Warehouse — Internal and External</h2><div class="scroll"><table><tr><th style="text-align:left">Warehouse</th><th>Group</th><th>Supervisor</th><th>Staff</th><th style="text-align:left">Who (by position)</th></tr>`;
   wt.forEach(t=>{const s=S(t.id),nmx=esc(t.sub||t.name);
    if(!s.members.length){const by=D.roles.filter(r=>!/supervisor|salesman/i.test(r.name)).map(r=>[r.name,num(cellVal(r.id,t.id))]).filter(x=>x[1]);
-    h+=`<tr><td>${nmx}</td><td>All</td><td>Internal: ${esc(s.name||"–")}<br>External: ${esc(s.ext||"–")}</td><td><b>${by.reduce((a,x)=>a+x[1],0)}</b></td><td style="text-align:left" class="mut">${by.map(x=>esc(x[0])+" "+x[1]).join(" · ")||"No staff yet"} <small>(not split Internal / External yet — add staff in Teams &amp; roster)</small></td></tr>`;return;}
+    h+=`<tr><td>${nmx}</td><td>All</td><td>Internal: ${esc(s.name||"–")}<br>External: ${esc(s.ext||"–")}</td><td style="text-align:center"><b>${by.reduce((a,x)=>a+x[1],0)}</b></td><td style="text-align:left" class="mut">${by.map(x=>esc(x[0])+" "+x[1]).join(" · ")||"No staff yet"} <small>(not split Internal / External yet — add staff in Teams &amp; roster)</small></td></tr>`;return;}
    ["Internal","External"].forEach(g=>{const L=s.members.filter(m=>(m.wh||"Internal")===g),by={};L.forEach(m=>{const k=m.role||"–";by[k]=(by[k]||0)+1});
     h+=`<tr><td>${nmx}</td><td>${g} warehouse</td><td>${esc((g==="Internal"?s.name:s.ext)||"–")}</td><td><b>${L.length}</b></td><td style="text-align:left" class="mut">${Object.entries(by).map(([k,v])=>esc(k)+" "+v).join(" · ")||"–"}</td></tr>`;});});
   h+=`</table></div>`;}
    const ct=D.teams.filter(isStaffT);
  if(ct.length){h+=`<h2>Coordinators / Other teams</h2><div class="scroll"><table><tr><th style="text-align:left">Team</th><th style="text-align:center">Full Name</th><th style="text-align:center;width:80px">Staff</th><th style="text-align:left">Who (by position)</th></tr>`;
   ct.forEach(t=>{const s=S(t.id),by={};s.members.forEach(m=>{const k=m.role||"–";by[k]=(by[k]||0)+1});
-   h+=`<tr><td>${esc(t.name)} <small class="mut">${esc(t.sub||"")}</small></td><td style="text-align:left">${s.name?esc(s.name):'<span class="mut">Not assigned</span>'}</td><td><b>${s.members.length}</b></td><td style="text-align:center" class="mut">${Object.entries(by).map(([k,v])=>esc(k)+" "+v).join(" · ")||"–"}</td></tr>`;});
+   h+=`<tr><td>${esc(t.name)} <small class="mut">${esc(t.sub||"")}</small></td><td style="text-align:left">${s.name?esc(s.name):'<span class="mut">Not assigned</span>'}</td><td style="text-align:center"><b>${s.members.length}</b></td><td style="text-align:center" class="mut">${Object.entries(by).map(([k,v])=>esc(k)+" "+v).join(" · ")||"–"}</td></tr>`;});
   h+=`</table></div>`;}
  $("home").innerHTML=h+`<p class="note">Open “Teams &amp; roster” to see each supervisor and the people under them.</p>`;}
 function renderTeams(){const A=admin();
