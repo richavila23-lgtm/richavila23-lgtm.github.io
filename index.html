@@ -97,6 +97,10 @@ table td b{ text-align:center !important; }
 table td[style*="left"] b{ text-align:left !important; }
   /* CENTER POSITION + TOTAL sa Manpower + FREEZE HEADER */
 #tbl1 th, #tbl1 td{ text-align:center !important; }
+  /* PRDC LOGO */
+header{ padding-left:195px !important; }
+#lg1{ left:200px !important; }
+.brand{ margin-left:0 !important; }
 
 /* FREEZE HEADER - pag nag-scroll pababa, maiiwan yung header */
 .scroll{ max-height:75vh !important; overflow:auto !important; }
@@ -146,23 +150,7 @@ body{ padding-left:185px !important; }
 #sideBar{ z-index:100 !important; pointer-events:auto !important; }
 #menuBtn{ z-index:101 !important; pointer-events:auto !important; }
 #sideBar button{ pointer-events:auto !important; cursor:pointer !important; }
-  /* DELETE - icon */
-button[data-dr], button[data-dt]{
-background:transparent !important;
-border:none !important;
-color:#888 !important;
-font-size:0 !important;
-padding:4px 6px !important;
-cursor:pointer !important;
-box-shadow:none !important;
-}
-button[data-dr]::after, button[data-dt]::after{
-content:"🗑️";
-font-size:16px !important;
-}
-button[data-dr]:hover, button[data-dt]:hover{
-transform:scale(1.2);
-}
+  
 
 /* --- ADMIN SA KANAN --- */
 #role{position:absolute !important;right:16px !important;top:38px !important;text-align:right !important}
