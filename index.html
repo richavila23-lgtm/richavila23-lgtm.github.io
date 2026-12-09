@@ -89,6 +89,12 @@ header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:cen
 #who{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
 #actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center}
 #actions button:last-child{color:#c62828 !important;background:#fff !important;border:1px solid #ddd !important}
+  /* FINAL FIX - center lahat, left lang first col at FULL NAME */
+table th, table td{ text-align:center !important; }
+table th:first-child, table td:first-child{ text-align:left !important; }
+table th[style*="left"], table td[style*="left"]{ text-align:left !important; }
+table td b{ text-align:center !important; }
+table td[style*="left"] b{ text-align:left !important; }
 
 @media(max-width:640px){
   header{flex-direction:column;align-items:flex-start}
