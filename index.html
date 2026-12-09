@@ -133,8 +133,8 @@ header .row{flex-basis:100% !important;justify-content:flex-end !important;margi
   /* TRANSPARENT GLASS MENU + AYOS LOGOUT */
 #sideBar{
 width:185px !important;
-background:rgba(16,29,22,.82) !important;
-backdrop-filter:blur(12px) !important;
+background:#111111 !important;
+backdrop-filter:none !important;
 -webkit-backdrop-filter:blur(12px) !important;
 padding:14px 10px !important;
 border-right:1px solid rgba(255,255,255,.12) !important;
@@ -146,6 +146,23 @@ body{ padding-left:185px !important; }
 #sideBar{ z-index:100 !important; pointer-events:auto !important; }
 #menuBtn{ z-index:101 !important; pointer-events:auto !important; }
 #sideBar button{ pointer-events:auto !important; cursor:pointer !important; }
+  /* DELETE - icon */
+button[data-dr], button[data-dt]{
+background:transparent !important;
+border:none !important;
+color:#888 !important;
+font-size:0 !important;
+padding:4px 6px !important;
+cursor:pointer !important;
+box-shadow:none !important;
+}
+button[data-dr]::after, button[data-dt]::after{
+content:"🗑️";
+font-size:16px !important;
+}
+button[data-dr]:hover, button[data-dt]:hover{
+transform:scale(1.2);
+}
 
 /* --- ADMIN SA KANAN --- */
 #role{position:absolute !important;right:16px !important;top:38px !important;text-align:right !important}
