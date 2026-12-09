@@ -95,6 +95,13 @@ table th:first-child, table td:first-child{ text-align:left !important; }
 table th[style*="left"], table td[style*="left"]{ text-align:left !important; }
 table td b{ text-align:center !important; }
 table td[style*="left"] b{ text-align:left !important; }
+  /* CENTER POSITION + TOTAL sa Manpower + FREEZE HEADER */
+#tbl1 th, #tbl1 td{ text-align:center !important; }
+
+/* FREEZE HEADER - pag nag-scroll pababa, maiiwan yung header */
+.scroll{ max-height:75vh !important; overflow:auto !important; }
+table tr:first-child th{ position:sticky !important; top:0 !important; z-index:3 !important; background:var(--card) !important; }
+table tr:first-child th:first-child{ left:0 !important; z-index:4 !important; }
 
 @media(max-width:640px){
   header{flex-direction:column;align-items:flex-start}
