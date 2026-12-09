@@ -130,8 +130,24 @@ header .row{flex-basis:auto !important;margin-left:auto !important;justify-conte
 #lg1{position:absolute !important;left:16px !important;top:16px !important}
 .rwh{margin:0 !important;position:static !important;transform:none !important}
 header .row{flex-basis:100% !important;justify-content:flex-end !important;margin-top:8px !important}
-  /* --- ADMIN SAGAD SA KANAN --- */
-/* --- ADMIN SAGAD SA KANAN --- */
+  /* TRANSPARENT GLASS MENU + AYOS LOGOUT */
+#sideBar{
+width:185px !important;
+background:rgba(16,29,22,.82) !important;
+backdrop-filter:blur(12px) !important;
+-webkit-backdrop-filter:blur(12px) !important;
+padding:14px 10px !important;
+border-right:1px solid rgba(255,255,255,.12) !important;
+}
+body{ padding-left:185px !important; }
+#sideBar .sideLink{ font-size:13px !important; padding:8px 10px !important; }
+#sideBar div{ font-size:14px !important; }
+  /* CLICKABLE MENU */
+#sideBar{ z-index:100 !important; pointer-events:auto !important; }
+#menuBtn{ z-index:101 !important; pointer-events:auto !important; }
+#sideBar button{ pointer-events:auto !important; cursor:pointer !important; }
+
+/* --- ADMIN SA KANAN --- */
 #role{position:absolute !important;right:16px !important;top:38px !important;text-align:right !important}
 #who{position:absolute !important;right:16px !important;top:18px !important;text-align:right !important}
   </style>
@@ -149,7 +165,7 @@ header .row{flex-basis:100% !important;justify-content:flex-end !important;margi
 <button onclick="goSide('Target setting',this)" class="sideLink" style="text-align:left;background:transparent;color:#fff;border:0;padding:10px 12px;border-radius:8px;cursor:pointer">📈 Target setting</button>
 <button onclick="goSide('Per Principal',this)" class="sideLink" style="text-align:left;background:transparent;color:#fff;border:0;padding:10px 12px;border-radius:8px;cursor:pointer">📊 Per Principal vs. YAGO TGT</button>
 <button onclick="goSide('Sales targets',this)" class="sideLink" style="text-align:left;background:transparent;color:#fff;border:0;padding:10px 12px;border-radius:8px;cursor:pointer">💰 Sales targets</button>
-  <button onclick="doLogout()" style="text-align:left;background:#ff5252;color:#fff;border:0;padding:10px 12px;border-radius:8px;cursor:pointer;font-weight:700;margin-top:10px">🚪 Log out</button>
+  <button onclick="doLogout()" style="text-align:left;background:#ff5252;color:#fff;...">🚪 Log out</button>
 <div style="margin-top:auto;font-size:11px;opacity:.6;padding:8px">PRDC • Zamboanga City</div>
 </aside>
 <div class="wrap">
@@ -1887,20 +1903,20 @@ setInterval(()=>{
 },500);
 </script>
   <script>
-// SIDE MENU - click = hanapin yung dating tab button, pindutin
+// SIDE MENU - hash na lang, para sure clickable
 function goSide(key,btn){
-document.querySelectorAll('.sideLink').forEach(b=>{b.classList.remove('active');b.style.background='transparent';b.style.color='#fff'});
-if(btn){btn.classList.add('active');btn.style.background='#f2c230';btn.style.color='#111';}
+document.querySelectorAll('.sideLink').forEach(b=>{b.style.background='transparent';b.style.color='#fff'});
+if(btn){btn.style.background='#f2c230';btn.style.color='#111';}
 document.getElementById('sideBar').classList.remove('open');
-let tabs=[...document.querySelectorAll('button')];
-let t=tabs.find(b=>!b.classList.contains('sideLink') && b.textContent.trim().toLowerCase().includes(key.toLowerCase()));
-if(t){t.click();return;}
+let map={'Home':'home','Manpower':'manpower','Teams':'teams','Salesman targets':'salesman','Target setting':'target','Per Principal':'principal','Sales targets':'sales'};
+let h=map[key]||key.toLowerCase().replace(/[^a-z]+/g,'');
+location.hash=h;
 }
 // lagay pangalan sa side bar
 setTimeout(()=>{let u=document.getElementById('sideUser'); if(u){ let who=(window.CUR&&CUR.name)||'User'; u.textContent='👤 '+who; }},800);
 function doLogout(){
-let b=[...document.querySelectorAll('button')].find(x=>/exit admin|sign out|log out/i.test(x.textContent) && !x.classList.contains('sideLink'));
-if(b && b.textContent.trim().toLowerCase()!=='log out'){ b.click(); return; }
+let b=[...document.querySelectorAll('button')].find(x=>!x.closest('#sideBar') && /exit admin|sign out/i.test(x.textContent));
+if(b){ b.click(); return; }
 localStorage.clear(); location.reload();
 }
 </script>
