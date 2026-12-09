@@ -120,6 +120,12 @@ body{ padding-left:0 !important; }
   .cards{grid-template-columns:1fr !important}
   table{font-size:12px}
 }
+  /* AYOS - tago yung ☰ sa laptop, labas lang pag mobile */
+#menuBtn{ display:none !important; }
+@media(max-width:800px){
+#menuBtn{ display:block !important; }
+#sideBar{ padding-top:50px !important; }
+}
 /* --- HEADER FINAL - TAMA NA SELECTOR --- */
 header{flex-wrap:wrap !important;position:relative !important}
 .brand{flex:0 1 auto !important;margin:0 auto !important}
