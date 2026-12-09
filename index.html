@@ -135,6 +135,20 @@ header .row{flex-basis:100% !important;justify-content:flex-end !important;margi
   </style>
 </head>
 <body>
+  <!-- SIDE MENU BAR -->
+<button id="menuBtn" onclick="document.getElementById('sideBar').classList.toggle('open')" style="position:fixed;top:12px;left:12px;z-index:60;font-size:20px;background:#fff;border:1px solid #ddd;border-radius:8px;padding:6px 10px;cursor:pointer">☰</button>
+<aside id="sideBar" style="position:fixed;top:0;left:0;bottom:0;width:230px;background:#101d16;color:#fff;z-index:55;padding:18px 14px;display:flex;flex-direction:column;gap:4px;overflow:auto">
+<div style="font-weight:900;font-size:17px;padding:8px 8px 2px">PRDC <span style="color:#f2c230">GAME PLAN</span></div>
+<div style="font-size:12px;opacity:.8;padding:0 8px 12px;border-bottom:1px solid rgba(255,255,255,.15);margin-bottom:10px">👤 RICH AVILA - Admin</div>
+<button onclick="goSide('Home',this)" class="sideLink" style="text-align:left;background:transparent;color:#fff;border:0;padding:10px 12px;border-radius:8px;cursor:pointer">🏠 Home</button>
+<button onclick="goSide('Manpower',this)" class="sideLink" style="text-align:left;background:transparent;color:#fff;border:0;padding:10px 12px;border-radius:8px;cursor:pointer">👥 Manpower dashboard</button>
+<button onclick="goSide('Teams',this)" class="sideLink" style="text-align:left;background:transparent;color:#fff;border:0;padding:10px 12px;border-radius:8px;cursor:pointer">🧑‍🤝‍🧑 Teams & roster</button>
+<button onclick="goSide('Salesman targets',this)" class="sideLink" style="text-align:left;background:transparent;color:#fff;border:0;padding:10px 12px;border-radius:8px;cursor:pointer">🎯 Salesman targets</button>
+<button onclick="goSide('Target setting',this)" class="sideLink" style="text-align:left;background:transparent;color:#fff;border:0;padding:10px 12px;border-radius:8px;cursor:pointer">📈 Target setting</button>
+<button onclick="goSide('Per Principal',this)" class="sideLink" style="text-align:left;background:transparent;color:#fff;border:0;padding:10px 12px;border-radius:8px;cursor:pointer">📊 Per Principal vs. YAGO TGT</button>
+<button onclick="goSide('Sales targets',this)" class="sideLink" style="text-align:left;background:transparent;color:#fff;border:0;padding:10px 12px;border-radius:8px;cursor:pointer">💰 Sales targets</button>
+<div style="margin-top:auto;font-size:11px;opacity:.6;padding:8px">PRDC • Zamboanga</div>
+</aside>
 <div class="wrap">
 <div id="top"><header>
 <div class="brand"><div class="logo" id="lg1"></div><img class="rwh" id="rw1" src="REACHWELL LOGO.jpg" alt="Philippine Reachwell Distribution Corporation"><h1 style="font-size:16px;">Philippine Reachwell Distribution Corporation</h1><span id="role"></span> <span id="who"></span>
@@ -1875,12 +1889,9 @@ function goSide(key,btn){
 document.querySelectorAll('.sideLink').forEach(b=>{b.classList.remove('active');b.style.background='transparent';b.style.color='#fff'});
 if(btn){btn.classList.add('active');btn.style.background='#f2c230';btn.style.color='#111';}
 document.getElementById('sideBar').classList.remove('open');
-// hanapin yung dating tab mo na may key na yan
-let t=document.querySelector(`[data-tab*="${key}"], [data-page*="${key}"], [onclick*="${key}"]`);
-if(t){ t.click(); return; }
-// fallback: scroll sa section na may id na yan
-let s=document.getElementById(key)||document.querySelector('#'+key);
-if(s) s.scrollIntoView({behavior:'smooth'});
+let tabs=[...document.querySelectorAll('button')];
+let t=tabs.find(b=>!b.classList.contains('sideLink') && b.textContent.trim().toLowerCase().includes(key.toLowerCase()));
+if(t){t.click();return;}
 }
 // lagay pangalan sa side bar
 setTimeout(()=>{let u=document.getElementById('sideUser'); if(u){ let who=(window.CUR&&CUR.name)||'User'; u.textContent='👤 '+who; }},800);
