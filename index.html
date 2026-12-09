@@ -120,12 +120,8 @@ body{ padding-left:0 !important; }
   .cards{grid-template-columns:1fr !important}
   table{font-size:12px}
 }
-  /* AYOS - tago yung ☰ sa laptop, labas lang pag mobile */
-#menuBtn{ display:none !important; }
-@media(max-width:800px){
 #menuBtn{ display:block !important; }
 #sideBar{ padding-top:50px !important; }
-}
 /* --- HEADER FINAL - TAMA NA SELECTOR --- */
 header{flex-wrap:wrap !important;position:relative !important}
 .brand{flex:0 1 auto !important;margin:0 auto !important}
@@ -153,7 +149,8 @@ header .row{flex-basis:100% !important;justify-content:flex-end !important;margi
 <button onclick="goSide('Target setting',this)" class="sideLink" style="text-align:left;background:transparent;color:#fff;border:0;padding:10px 12px;border-radius:8px;cursor:pointer">📈 Target setting</button>
 <button onclick="goSide('Per Principal',this)" class="sideLink" style="text-align:left;background:transparent;color:#fff;border:0;padding:10px 12px;border-radius:8px;cursor:pointer">📊 Per Principal vs. YAGO TGT</button>
 <button onclick="goSide('Sales targets',this)" class="sideLink" style="text-align:left;background:transparent;color:#fff;border:0;padding:10px 12px;border-radius:8px;cursor:pointer">💰 Sales targets</button>
-<div style="margin-top:auto;font-size:11px;opacity:.6;padding:8px">PRDC • Zamboanga</div>
+  <button onclick="doLogout()" style="text-align:left;background:#ff5252;color:#fff;border:0;padding:10px 12px;border-radius:8px;cursor:pointer;font-weight:700;margin-top:10px">🚪 Log out</button>
+<div style="margin-top:auto;font-size:11px;opacity:.6;padding:8px">PRDC • Zamboanga City</div>
 </aside>
 <div class="wrap">
 <div id="top"><header>
@@ -1901,6 +1898,11 @@ if(t){t.click();return;}
 }
 // lagay pangalan sa side bar
 setTimeout(()=>{let u=document.getElementById('sideUser'); if(u){ let who=(window.CUR&&CUR.name)||'User'; u.textContent='👤 '+who; }},800);
+function doLogout(){
+let b=[...document.querySelectorAll('button')].find(x=>/exit admin|sign out|log out/i.test(x.textContent) && !x.classList.contains('sideLink'));
+if(b && b.textContent.trim().toLowerCase()!=='log out'){ b.click(); return; }
+localStorage.clear(); location.reload();
+}
 </script>
 </body>
 </html>
