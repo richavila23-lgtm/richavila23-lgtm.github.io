@@ -1203,11 +1203,11 @@ if($("role"))$("role").textContent=A?"Admin":(isOM()?"OM":(me&&D.teams.some(t=>t
   const st=salesTot(),tc=typeCnt();
  $("cards").innerHTML=`
  <div class="card" style="grid-column:1/-1;background:var(--accbg);border-color:var(--acc)">
-  <span>Total monthly sales target</span>
+  <span>Total recommended monthly sales target</span>
   <b style="font-size:34px;color:var(--acc)">₱ ${st.t?fmt(st.t):"–"}</b>
   <span>Booking <b style="display:inline;font-size:14px">${fmt(st.b)}</b> · Distribution <b style="display:inline;font-size:14px">${fmt(st.d)}</b> · BTDT <b style="display:inline;font-size:14px">${fmt(st.bt)}</b> · Annual <b style="display:inline;font-size:14px">${st.t?fmt(st.t*12):"–"}</b></span>
  </div>
- <div class="card"><b>${all}</b><span>Total manpower</span></div>
+ 
  <div class="card"><b>${D.teams.length}</b><span>Teams</span></div>
  <div class="card"><b>${D.roles.length}</b><span>Positions</span></div>
  <div class="card"><b>${grp("Warehouse")}</b><span>Warehouse staff</span></div>
