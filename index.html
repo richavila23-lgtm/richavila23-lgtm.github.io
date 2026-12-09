@@ -97,10 +97,14 @@ table td b{ text-align:center !important; }
 table td[style*="left"] b{ text-align:left !important; }
   /* CENTER POSITION + TOTAL sa Manpower + FREEZE HEADER */
 #tbl1 th, #tbl1 td{ text-align:center !important; }
-  /* PRDC LOGO */
-header{ padding-left:195px !important; }
-#lg1{ left:200px !important; }
-.brand{ margin-left:0 !important; }
+ 
+  /* MENU - tago muna sa Welcome */
+#sideBar{ transform:translateX(-100%) !important; transition:.3s !important; }
+body{ padding-left:0 !important; }
+body.menu-on #sideBar{ transform:none !important; }
+body.menu-on{ padding-left:185px !important; }
+header{ padding-left:0 !important; }
+#lg1{ position:static !important; left:auto !important; }
 
 /* FREEZE HEADER - pag nag-scroll pababa, maiiwan yung header */
 .scroll{ max-height:75vh !important; overflow:auto !important; }
@@ -1924,6 +1928,23 @@ let b=[...document.querySelectorAll('button')].find(x=>!x.closest('#sideBar') &&
 if(b){ b.click(); return; }
 localStorage.clear(); location.reload();
 }
+   // MENU BAR - tago muna sa Welcome, labas lang pag ni-click na yung Welcome
+function syncMenu(){
+let h=(location.hash||'').replace('#','').toLowerCase();
+let isWelcome = !h || h==='home' || h==='welcome' || h==='';
+document.body.classList.toggle('menu-on', !isWelcome);
+}
+window.addEventListener('hashchange', syncMenu);
+syncMenu();
+document.addEventListener('click', function(e){
+let b=e.target.closest('button');
+if(b && b.textContent.trim().toLowerCase()==='welcome'){
+document.body.classList.add('menu-on');
+}
+if(b && b.classList.contains('sideLink') && b.textContent.includes('Home')){
+document.body.classList.remove('menu-on');
+}
+});
 </script>
 </body>
 </html>
