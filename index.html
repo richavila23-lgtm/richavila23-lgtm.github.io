@@ -1620,16 +1620,15 @@ function histTable(c,A){const g=c.g,H=g.hist,lt=c.last?c.last.t:0;
  const inc=(v,key)=>A?`<input ${key} value="${v===null?"":nf(+(+v).toFixed(2))}" style="width:70px" inputmode="decimal"> %`:pf(v);
  const eff=(x,i)=>(x.inc!==undefined&&x.inc!=="")?num(x.inc):(i?pct(num(x.t),num(H[i-1].t)):null);
  return `<table><tr><th>Target history</th><th>Target</th><th>Incremental vs LY</th>${A?"<th></th>":""}</tr>`+H.map((x,i)=>`<tr><td>${A?`<input data-gh="${i}|y" value="${esc(x.y)}" style="width:60px">`:esc(x.y)}</td><td>${A?`<input data-gh="${i}|t" value="${nf(x.t)}" style="width:125px" inputmode="decimal">`:fmt(num(x.t))}</td><td>${inc(eff(x,i),`data-gh="${i}|inc"`)}</td>${A?`<td><button class="x" data-ghd="${i}">✕</button></td>`:""}</tr>`).join("")+`<tr class="tot"><td>${esc(g.year)} (plan)</td><td>${fmt(Math.round(c.annual))}</td><td>${inc((g.incPlan!==undefined&&g.incPlan!=="")?num(g.incPlan):pct(c.annual,lt),'data-gpi="1"')}</td>${A?"<td></td>":""}</tr></table>`;}
-function pie3d(items){const tot=items.reduce((a,x)=>a+Math.max(0,x.v),0);if(!tot)return '<p class="note">No data yet.</p>';
- const w=360,hh=250,cx=w/2,cy=105,rx=140,ry=72,dp=30,P=(a,dy=0)=>[cx+rx*Math.cos(a),cy+ry*Math.sin(a)+dy];
- let a=-Math.PI/2,sides="",tops="",lb="";const live=items.filter(x=>x.v>0);
- if(live.length===1){const c0=PAL[items.indexOf(live[0])%PAL.length];sides=`<path d="M${cx-rx},${cy} L${cx-rx},${cy+dp} A${rx},${ry} 0 0 0 ${cx+rx},${cy+dp} L${cx+rx},${cy} Z" fill="${c0}" style="filter:brightness(.7)"/>`;tops=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${c0}"/>`;lb=`<text x="${cx}" y="${cy+5}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">100%</text>`;}
- else items.forEach((x,i)=>{if(x.v<=0)return;const a0=a,a1=a+x.v/tot*2*Math.PI;a=a1;const c0=PAL[i%PAL.length];
-  const[p0x,p0y]=P(a0),[p1x,p1y]=P(a1);
-  tops+=`<path d="M${cx},${cy} L${p0x},${p0y} A${rx},${ry} 0 ${(a1-a0)>Math.PI?1:0} 1 ${p1x},${p1y} Z" fill="${c0}" stroke="var(--card)" stroke-width="1.5"/>`;
-  [0,2*Math.PI].forEach(bs=>{const lo=Math.max(a0,bs),hi=Math.min(a1,bs+Math.PI);if(hi>lo+1e-6){const[q0x,q0y]=P(lo),[q1x,q1y]=P(hi),[r0x,r0y]=P(lo,dp),[r1x,r1y]=P(hi,dp);sides+=`<path d="M${q0x},${q0y} A${rx},${ry} 0 0 1 ${q1x},${q1y} L${r1x},${r1y} A${rx},${ry} 0 0 0 ${r0x},${r0y} Z" fill="${c0}" style="filter:brightness(.7)"/>`;}});
-  const m=(a0+a1)/2;if(x.v/tot>.04)lb+=`<text x="${cx+rx*.62*Math.cos(m)}" y="${cy+ry*.62*Math.sin(m)+4}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" style="paint-order:stroke;stroke:rgba(0,0,0,.4);stroke-width:3px">${(x.v/tot*100).toFixed(1)}%</text>`;});
- return `<svg viewBox="0 0 ${w} ${hh}" role="img"><ellipse cx="${cx}" cy="${cy+dp+6}" rx="${rx+6}" ry="${ry+4}" fill="rgba(0,0,0,.13)"/>${sides}${tops}${lb}</svg>`;}
+function pie3d(items){const tot=items.reduce((a,x)=>a+Math.max(0,x.v),0);if(!tot)return `<p class="note">No data yet.</p>`;
+const w=360,hh=260,cx=w/2,cy=130,rx=115,ry=115;
+let a=-Math.PI/2,tops="",lb="";
+items.forEach((x,i)=>{if(x.v<=0)return;const a0=a,a1=a+x.v/tot*2*Math.PI;a=a1;const c0=PAL[i%PAL.length];
+const p0x=cx+rx*Math.cos(a0),p0y=cy+ry*Math.sin(a0),p1x=cx+rx*Math.cos(a1),p1y=cy+ry*Math.sin(a1);
+tops+=`<path d="M${cx},${cy} L${p0x},${p0y} A${rx},${ry} 0 ${(a1-a0)>Math.PI?1:0} 1 ${p1x},${p1y} Z" fill="${c0}" stroke="var(--card)" stroke-width="1.5"/>`;
+const m=(a0+a1)/2,pct=(x.v/tot*100).toFixed(1);
+if(x.v/tot*100>=3){lb+=`<text x="${cx+rx*.62*Math.cos(m)}" y="${cy+ry*.62*Math.sin(m)+4}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" style="paint-order:stroke;stroke:rgba(0,0,0,.4);stroke-width:3px">${pct}%</text>`;}});
+return `<svg viewBox="0 0 ${w} ${hh}" role="img">${tops}${lb}</svg>`;}
 function pieCard(title,items,vf){const tot=items.reduce((a,x)=>a+Math.max(0,x.v),0);
  return `<div class="card"><b>${esc(title)}</b><div class="pieWrap">${pie3d(items)}<div class="leg">${items.map((x,i)=>`<div><i style="background:${PAL[i%PAL.length]}"></i><span>${esc(x.n)}<br><small class="mut">${vf?vf(x.v):x.v} · ${tot?(x.v/tot*100).toFixed(1):0}%</small></span></div>`).join("")}</div></div></div>`;}
 function renderGP(A){const c=gpCalc(),g=c.g,an=gpAnalysis(c);
