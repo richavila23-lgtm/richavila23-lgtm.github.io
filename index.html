@@ -1628,7 +1628,9 @@ const p0x=cx+rx*Math.cos(a0),p0y=cy+ry*Math.sin(a0),p1x=cx+rx*Math.cos(a1),p1y=c
 tops+=`<path d="M${cx},${cy} L${p0x},${p0y} A${rx},${ry} 0 ${(a1-a0)>Math.PI?1:0} 1 ${p1x},${p1y} Z" fill="${c0}" stroke="var(--card)" stroke-width="1.5"/>`;
 const m=(a0+a1)/2,pct=(x.v/tot*100).toFixed(1);
 if(x.v/tot*100>=3){lb+=`<text x="${cx+rx*.62*Math.cos(m)}" y="${cy+ry*.62*Math.sin(m)+4}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" style="paint-order:stroke;stroke:rgba(0,0,0,.4);stroke-width:3px">${pct}%</text>`;}});
-return `<svg viewBox="0 0 ${w} ${hh}" role="img">${tops}${lb}</svg>`;}
+const totM=(tot/1000000).toFixed(1);
+const center=`<circle cx="${cx}" cy="${cy}" r="55" fill="var(--card)" stroke="var(--card)"/><text x="${cx}" y="${cy-8}" text-anchor="middle" font-size="11" fill="var(--mut)">TOTAL</text><text x="${cx}" y="${cy+12}" text-anchor="middle" font-size="16" font-weight="800">₱${totM}M</text><text x="${cx}" y="${cy+26}" text-anchor="middle" font-size="10" fill="var(--mut)">/ month</text>`;
+return `<svg viewBox="0 0 ${w} ${hh}" role="img">${tops}${lb}${center}</svg>`;}
 function pieCard(title,items,vf){const tot=items.reduce((a,x)=>a+Math.max(0,x.v),0);
  return `<div class="card"><b>${esc(title)}</b><div class="pieWrap">${pie3d(items)}<div class="leg">${items.map((x,i)=>`<div><i style="background:${PAL[i%PAL.length]}"></i><span>${esc(x.n)}<br><small class="mut">${vf?vf(x.v):x.v} · ${tot?(x.v/tot*100).toFixed(1):0}%</small></span></div>`).join("")}</div></div></div>`;}
 function renderGP(A){const c=gpCalc(),g=c.g,an=gpAnalysis(c);
