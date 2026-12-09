@@ -1312,7 +1312,7 @@ function renderHome(){
     h+=`<tr><td>${nmx}</td><td>${g} warehouse</td><td>${esc((g==="Internal"?s.name:s.ext)||"–")}</td><td><b>${L.length}</b></td><td style="text-align:left" class="mut">${Object.entries(by).map(([k,v])=>esc(k)+" "+v).join(" · ")||"–"}</td></tr>`;});});
   h+=`</table></div>`;}
    const ct=D.teams.filter(isStaffT);
- if(ct.length){h+=`<h2>Coordinators / Other teams</h2><div class="scroll"><table><tr><th style="text-align:left">Team</th><th style="text-align:left">Full Name</th><th>Staff</th><th style="text-align:left">Who (by position)</th></tr>`;
+ if(ct.length){h+=`<h2>Coordinators / Other teams</h2><div class="scroll"><table><tr><th style="text-align:left">Team</th><th style="text-align:center">Full Name</th><th style="text-align:center;width:80px">Staff</th><th style="text-align:left">Who (by position)</th></tr>`;
   ct.forEach(t=>{const s=S(t.id),by={};s.members.forEach(m=>{const k=m.role||"–";by[k]=(by[k]||0)+1});
    h+=`<tr><td>${esc(t.name)} <small class="mut">${esc(t.sub||"")}</small></td><td style="text-align:left">${s.name?esc(s.name):'<span class="mut">Not assigned</span>'}</td><td><b>${s.members.length}</b></td><td style="text-align:center" class="mut">${Object.entries(by).map(([k,v])=>esc(k)+" "+v).join(" · ")||"–"}</td></tr>`;});
   h+=`</table></div>`;}
