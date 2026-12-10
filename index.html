@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PRDC Game Plan</title>
 <style>
+  #sideBar {
+  transform: translateX(-100%);
+  transition: 0.25s;
+}
+
+#sideBar.open {
+  transform: translateX(0);
+}
+
+#menuBtn {
+  display: block !important;
+}
   #gate{display:none!important}
   table td:not(:first-child):not(:nth-child(2)) { text-align:center !important; }
 table th:not(:first-child):not(:nth-child(2)) { text-align:center !important; }
@@ -163,7 +175,7 @@ body{ padding-left:185px !important; }
 </head>
 <body>
   <!-- SIDE MENU BAR -->
-<button id="menuBtn" onclick="document.getElementById('sideBar').classList.toggle('open')" style="position:fixed;top:12px;left:12px;z-index:60;font-size:20px;background:#fff;border:1px solid #ddd;border-radius:8px;padding:6px 10px;cursor:pointer">☰</button>
+<button id="menuBtn" onclick="toggleSide()" style="position:fixed;top:12px;left:12px;z-index:60;font-size:20px;background:#fff;border:1px solid #ddd;border-radius:8px;padding:6px 10px;cursor:pointer">☰</button>
 <aside id="sideBar" style="position:fixed;top:0;left:0;bottom:0;width:230px;background:#101d16;color:#fff;z-index:55;padding:18px 14px;display:flex;flex-direction:column;gap:4px;overflow:auto">
 <div style="font-weight:900;font-size:17px;padding:8px 8px 2px">PRDC <span style="color:#f2c230">GAME PLAN</span></div>
 <div style="font-size:12px;opacity:.8;padding:0 8px 12px;border-bottom:1px solid rgba(255,255,255,.15);margin-bottom:10px">👤 RICH AVILA - Admin</div>
@@ -1944,6 +1956,20 @@ document.body.classList.add('menu-on');
 if(b && b.classList.contains('sideLink') && b.textContent.includes('Home')){
 document.body.classList.remove('menu-on');
 }
+});
+</script>
+  <script>
+function toggleSide(){
+  const bar = document.getElementById('sideBar');
+  bar.classList.toggle('open');
+  localStorage.setItem('prdc_sidebar', bar.classList.contains('open') ? 'open' : 'closed');
+}
+
+// pag nag-refresh, ibalik kung ano yung huli
+window.addEventListener('DOMContentLoaded', () => {
+  if(localStorage.getItem('prdc_sidebar') === 'open'){
+    document.getElementById('sideBar').classList.add('open');
+  }
 });
 </script>
 </body>
