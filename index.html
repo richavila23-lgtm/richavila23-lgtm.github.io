@@ -1929,7 +1929,7 @@ function goSide(key,btn){
 document.querySelectorAll('.sideLink').forEach(b=>{b.style.background='transparent';b.style.color='#fff'});
 if(btn){btn.style.background='#f2c230';btn.style.color='#111';}
 
-let map={'Home':'home','Manpower':'manpower','Teams':'teams','Salesman targets':'salesman','Target setting':'target','Per Principal':'principal','Sales targets':'sales'};
+let map={'Home':'home','Manpower':'home','Teams':'teams','Salesman targets':'targets','Target setting':'setting','Per Principal':'principal','Sales targets':'sales'};
 let h=map[key]||key.toLowerCase().replace(/[^a-z]+/g,'');
 location.hash=h;
 }
