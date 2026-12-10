@@ -1943,7 +1943,7 @@ localStorage.clear(); location.reload();
    // MENU BAR - tago muna sa Welcome, labas lang pag ni-click na yung Welcome
 function syncMenu(){
 let h=(location.hash||'').replace('#','').toLowerCase();
-let isWelcome = !h || h==='home' || h==='welcome' || h==='';
+let isWelcome = h==='welcome';
 document.body.classList.toggle('menu-on', !isWelcome);
 }
 window.addEventListener('hashchange', syncMenu);
@@ -1953,9 +1953,7 @@ let b=e.target.closest('button');
 if(b && b.textContent.trim().toLowerCase()==='welcome'){
 document.body.classList.add('menu-on');
 }
-if(b && b.classList.contains('sideLink') && b.textContent.includes('Home')){
-document.body.classList.remove('menu-on');
-}
+
 });
 </script>
   <script>
