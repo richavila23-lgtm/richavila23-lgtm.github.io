@@ -95,13 +95,13 @@ ul.al{margin:6px 0 6px 18px;padding:0}ul.al li{margin:4px 0}
 ul.al textarea{width:100% !important;min-width:100% !important;display:block !important;box-sizing:border-box !important;min-height:36px !important;field-sizing:content;}
 h3{font:600 15px/1.2 Georgia,serif;margin:16px 0 8px}
 .sm table{min-width:0;width:100%}.sm th,.sm td{white-space:normal}.sm{overflow:visible}
-/* --- HEADER AYOS - MALINIS --- */
+/* --- HEADER  --- */
 header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
 #role{font-weight:700;font-size:12px;margin-left:8px}
 #who{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
 #actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center}
 #actions button:last-child{color:#c62828 !important;background:#fff !important;border:1px solid #ddd !important}
-  /* FINAL FIX - center lahat, left lang first col at FULL NAME */
+  /* FINAL FIX -  */
 table th, table td{ text-align:center !important; }
 table th:first-child, table td:first-child{ text-align:left !important; }
 table th[style*="left"], table td[style*="left"]{ text-align:left !important; }
@@ -110,7 +110,7 @@ table td[style*="left"] b{ text-align:left !important; }
   /* CENTER POSITION + TOTAL sa Manpower + FREEZE HEADER */
 #tbl1 th, #tbl1 td{ text-align:center !important; }
  
-  /* MENU - tago muna sa Welcome */
+  /* MENU  */
 #sideBar{ transform:translateX(-100%) !important; transition:.3s !important; }
 body{ padding-left:0 !important; }
 body.menu-on #sideBar{ transform:none !important; }
@@ -118,7 +118,7 @@ body.menu-on{ padding-left:185px !important; }
 header{ padding-left:0 !important; }
 #lg1{ position:static !important; left:auto !important; }
 
-/* FREEZE HEADER - pag nag-scroll pababa, maiiwan yung header */
+/* FREEZE HEADER */
 .scroll{ max-height:75vh !important; overflow:auto !important; }
 table tr:first-child th{ position:sticky !important; top:0 !important; z-index:3 !important; background:var(--card) !important; }
 table tr:first-child th:first-child{ left:0 !important; z-index:4 !important; }
@@ -142,7 +142,7 @@ body{ padding-left:0 !important; }
 }
 #menuBtn{ display:none !important; }
 #sideBar{ padding-top:50px !important; }
-/* --- HEADER FINAL - TAMA NA SELECTOR --- */
+/* --- HEADER FINAL -  --- */
 header{flex-wrap:wrap !important;position:relative !important}
 .brand{flex:0 1 auto !important;margin:0 auto !important}
 header .row{flex-basis:auto !important;margin-left:auto !important;justify-content:flex-end !important}
@@ -150,7 +150,7 @@ header .row{flex-basis:auto !important;margin-left:auto !important;justify-conte
 #lg1{position:absolute !important;left:16px !important;top:16px !important}
 .rwh{margin:0 !important;position:static !important;transform:none !important}
 header .row{flex-basis:100% !important;justify-content:flex-end !important;margin-top:8px !important}
-  /* TRANSPARENT GLASS MENU + AYOS LOGOUT */
+  /* TRANSPARENT MENU */
 #sideBar{
 width:185px !important;
 background:#111111 !important;
@@ -168,7 +168,7 @@ body{ padding-left:185px !important; }
 #sideBar button{ pointer-events:auto !important; cursor:pointer !important; }
   
 
-/* --- ADMIN SA KANAN --- */
+/* --- ADMIN  --- */
 #role{position:absolute !important;right:16px !important;top:38px !important;text-align:right !important}
 #who{position:absolute !important;right:16px !important;top:18px !important;text-align:right !important}
   </style>
@@ -217,7 +217,7 @@ body{ padding-left:185px !important; }
 <dialog id="tdlg" style="max-width:480px;width:92%"></dialog>
 <dialog id="dlg"><form method="dialog" id="dform"><b id="dt"></b><input id="d1" placeholder=""><input id="d2" placeholder=""><select id="d3" style="display:none;width:100%;margin:8px 0;padding:7px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit"><option>Booking</option><option>Distribution</option><option>BTDT</option><option>Junior</option><option>Servicing</option></select><div id="d4" style="display:none;max-height:35vh;overflow:auto;margin:8px 0"></div><div id="derr" class="note" style="color:var(--warn);margin:0"></div><div class="row"><button type="button" class="p" id="dadd">Add</button><button type="button" id="dcancel">Cancel</button></div></form></dialog>
 <script>
-/* ===== HARDCODED DEFAULTS (copied from the old artifact Storage). The page no longer needs Storage or localStorage to show them. ===== */
+
 const DEFAULT_ACCESS={
 "admins": [
 {
@@ -1924,7 +1924,7 @@ setInterval(()=>{
 },500);
 </script>
   <script>
-// SIDE MENU - hash na lang, para sure clickable
+// SIDE MENU 
 function goSide(key,btn){
 document.querySelectorAll('.sideLink').forEach(b=>{b.style.background='transparent';b.style.color='#fff'});
 if(btn){btn.style.background='#f2c230';btn.style.color='#111';}
@@ -1933,14 +1933,14 @@ let map={'Home':'home','Manpower':'manpower','Teams':'teams','Salesman targets':
 let h=map[key]||key.toLowerCase().replace(/[^a-z]+/g,'');
 location.hash=h;
 }
-// lagay pangalan sa side bar
+// side bar
 setTimeout(()=>{let u=document.getElementById('sideUser'); if(u){ let who=(window.CUR&&CUR.name)||'User'; u.textContent='👤 '+who; }},800);
 function doLogout(){
 let b=[...document.querySelectorAll('button')].find(x=>!x.closest('#sideBar') && /exit admin|sign out/i.test(x.textContent));
 if(b){ b.click(); return; }
 localStorage.clear(); location.reload();
 }
-   // MENU BAR - tago muna sa Welcome, labas lang pag ni-click na yung Welcome
+   // MENU BAR 
 function syncMenu(){
 let h=(location.hash||'').replace('#','').toLowerCase();
 let isWelcome = !h || h==='' || h==='welcome';
@@ -1963,7 +1963,7 @@ function toggleSide(){
   localStorage.setItem('prdc_sidebar', bar.classList.contains('open') ? 'open' : 'closed');
 }
 
-// pag nag-refresh, ibalik kung ano yung huli
+// refresh
 window.addEventListener('DOMContentLoaded', () => {
   if(localStorage.getItem('prdc_sidebar') === 'open'){
     document.getElementById('sideBar').classList.add('open');
