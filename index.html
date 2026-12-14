@@ -1718,7 +1718,7 @@ function renderGP(A){const c=gpCalc(),g=c.g,an=gpAnalysis(c);
  c.areas.forEach(a=>{const row=(l,v,st)=>`<tr><td style="${st}">${l}</td>${MONTHS.map((_,m)=>`<td>${fmt(Math.round(v*f(m)))}</td>`).join("")}<td class="tot-col">${fmt(Math.round(MONTHS.reduce((s,_,m)=>s+v*f(m),0)))}</td></tr>`;
   h+=row(esc(a.n),a.t,"font-weight:700;background:var(--accbg)")+row("Booking Salesman",num(a.b),"padding-left:22px;color:var(--mut)")+row("Distribution / Ex-Truck",num(a.d),"padding-left:22px;color:var(--mut)")+(a.y>0?row("BTDT",a.y,"padding-left:22px;color:var(--mut)"):"");});
  h+=`<tr class="tot"><td>TOTAL</td>${MONTHS.map((_,m)=>`<td>${fmt(Math.round(c.sa*f(m)))}</td>`).join("")}<td class="tot-col">${fmt(Math.round(MONTHS.reduce((s,_,m)=>s+c.sa*f(m),0)))}</td></tr></table></div>`;
- h+=`<div class="gpgrid" style="margin-top:12px">${pieCard("Share of business · "+g.year,c.areas.map(a=>({n:a.n,v:a.t})),v=>fmt(Math.round(v))+" / month")}${analysisBox(c,A)}</div>`;
+ h+=`<div class="gpgrid" style="margin-top:12px">${pieCard("Share of Business · "+g.year,c.areas.map(a=>({n:a.n,v:a.t})),v=>fmt(Math.round(v))+" / month")}${analysisBox(c,A)}</div>`;
  return h;}
 function setOM(name){let tm=D.teams.find(x=>x.g==="Management");
  if(!name){if(tm)D.teams=D.teams.filter(x=>x!==tm);D.om="";save();render();toast("OM removed.");return;}
