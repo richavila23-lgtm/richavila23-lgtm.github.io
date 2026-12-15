@@ -239,6 +239,25 @@ body.menu-on{padding-left:0 !important;}
   gap: 18px !important;
   padding-left: 10px !important;
 }
+  /* FINAL FIX: Transparent sidebar - */
+html body #sideBar{
+  background: rgba(255, 255, 255, 0.65) !important;
+  background-color: rgba(255, 255, 255, 0.65) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border-right: 1px solid rgba(0,0,0,0.08) !important;
+  box-shadow: 0 0 25px rgba(0,0,0,0.10) !important;
+}
+html body #sideBar *{
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  color: #222 !important;
+}
+html body #sideBar .sidelink:hover{
+  background: rgba(30,107,74,0.12) !important;
+  color: #1e4d3a !important;
+}
 </style>
 </head>
 <body>
