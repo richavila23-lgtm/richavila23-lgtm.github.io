@@ -17,7 +17,7 @@
 #menuBtn {
   display: block !important;
 }
-  #gate{display:none!important}
+  #gate{display:none}
   table td:not(:first-child):not(:nth-child(2)) { text-align:center !important; }
 table th:not(:first-child):not(:nth-child(2)) { text-align:center !important; }
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#c9ddc9;--card:#eaf7ec;--ink:#1c1c1a;--mut:#6b6a64;--line:#e2e0d8;--acc:#1f5f4a;--accbg:#e3efe9;--tot:#d9d7cf;--warn:#b3261e}
@@ -130,11 +130,7 @@ body{ padding-left:0 !important; }
 #sideBar{ transform:translateX(-100%); transition:.2s; }
 #sideBar.open{ transform:none; }
 }
-  @media(max-width:800px){
-body{ padding-left:0 !important; }
-#sideBar{ transform:translateX(-100%); transition:.2s; }
-#sideBar.open{ transform:none; }
-}
+
 @media(max-width:640px){
   header{flex-direction:column;align-items:flex-start}
   #role,#who{margin-left:0;max-width:100%}
@@ -175,7 +171,7 @@ body{ padding-left:185px !important; }
 /* --- ADMIN  --- */
 #role{position:absolute !important;right:16px !important;top:38px !important;text-align:right !important}
 #who{position:absolute !important;right:16px !important;top:18px !important;text-align:right !important}
- /* FINAL CONSOLIDATED SIDEBAR FIX */
+/* FINAL CONSOLIDATED SIDEBAR FIX */
 #menuBtn{display:block !important;}
 #sideBar{transform:translateX(-100%) !important;transition:transform .25s ease !important;}
 #sideBar.open, body.menu-on #sideBar{transform:translateX(0) !important;}
@@ -232,14 +228,14 @@ body.authenticated #menuBtn{display:flex !important;align-items:center !importan
 body.menu-on{padding-left:0 !important;}
 @media(max-width:800px){body,body.menu-on{padding-left:0 !important;}#sideBar{max-width:85vw !important;}}
 
-  </style>
+</style>
 </head>
 <body>
   <!-- SIDE MENU BAR -->
 <button id="menuBtn" aria-label="Open menu" title="Open menu" onclick="toggleSide()" style="position:fixed;top:12px;left:12px;z-index:9999;font-size:20px;background:#101d16;color:#fff;border:none;border-radius:8px;padding:6px 10px;cursor:pointer">☰</button>
 <aside id="sideBar" style="position:fixed;top:0;left:0;bottom:0;width:230px;background:#101d16;color:#fff;z-index:55;padding:18px 14px;display:flex;flex-direction:column;gap:4px;overflow:auto">
-<div style="font-weight:900;font-size:17px;padding:8px 8px 2px">PRDC <span style="color:#f2c230">GAME PLAN</span></div>
-<div style="font-size:12px;opacity:.8;padding:0 8px 12px;border-bottom:1px solid rgba(255,255,255,.15);margin-bottom:10px">👤 RICH AVILA - Admin</div>
+<div class="side-brand" style="font-weight:900;font-size:17px">PRDC <span style="color:#f2c230">GAME PLAN</span></div>
+<div class="side-user" style="font-size:12px;opacity:.8;border-bottom:1px solid rgba(255,255,255,.15);margin-bottom:10px">👤 RICH AVILA - Admin</div>
 <button onclick="goSide('Home',this)" class="sideLink" style="text-align:left;background:transparent;color:#fff;border:0;padding:10px 12px;border-radius:8px;cursor:pointer">🏠 Home</button>
 <button onclick="goSide('Manpower',this)" class="sideLink" style="text-align:left;background:transparent;color:#fff;border:0;padding:10px 12px;border-radius:8px;cursor:pointer">👥 Manpower dashboard</button>
 <button onclick="goSide('Teams',this)" class="sideLink" style="text-align:left;background:transparent;color:#fff;border:0;padding:10px 12px;border-radius:8px;cursor:pointer">🧑‍🤝‍🧑 Teams & roster</button>
@@ -292,7 +288,7 @@ const DEFAULT_ACCESS={
 "name": "CLARK LORENZO"
 }
 ],
-  "viewers": [
+ "viewers": [
   {
    "id": "tresalaz2002@yahoo.com",
    "em": "tresalaz2002@yahoo.com",
@@ -1342,7 +1338,7 @@ function render(){ens();syncRoles();
  {const hq=D.teams.findIndex(x=>x.g==="Management");if(hq>0)D.teams.unshift(D.teams.splice(hq,1)[0]);const orr=D.roles.findIndex(r=>/^operations manager/i.test(r.name));if(orr>0)D.roles.unshift(D.roles.splice(orr,1)[0]);}
  $("omline").innerHTML=`<strong>Operations Manager (OM):</strong> ${D.om?esc(D.om):'<span class="mut">not set</span>'}${admin()?` <button data-om="1" style="margin-left:8px">${D.om?"Change OM":"Set OM name"}</button>`:""}`;
  const A=admin(),T=teamsShown(),q=$("q").value.trim().toLowerCase();
-if($("role"))$("role").textContent=A?"Admin":(isOM()?"OM":(me&&D.teams.some(t=>t.uid==me)?"FSS":"User"));
+if($("role"))$("role").textContent=A?"Admin":(isOM()?"OM":(isViewer()?"View Only":(me&&D.teams.some(t=>t.uid==me)?"FSS":"User")));
  const rowTotal=(r,ts)=>ts.reduce((s,t)=>s+num(cellVal(r.id,t.id)),0);
  const colTotal=t=>D.roles.reduce((s,r)=>s+num(cellVal(r.id,t.id)),0);
  const all=D.teams.reduce((s,t)=>s+colTotal(t),0);
@@ -1440,7 +1436,7 @@ const TS=t=>{const tm=D.teams.find(x=>x.id===t);if(tm&&tm.uid){const f=FS[tm.uid
 const own=id=>{const t=D.teams.find(x=>x.id===id);return !!(me&&t&&t.uid===me)};
 const canTeam=id=>admin()||own(id);
 const VS=["home","manpower","teams","targets","setting","principal","sales"];
-function views(){netChip();const OKV=priv()?VS:["teams","setting","principal"];if(!OKV.includes(view))view=OKV[0];$("who").textContent=whoName?"Signed in: "+whoName:"";const regAdm=!!me&&!canEdit&&(D.admins||[]).some(a=>a.id===me),noFss=!!me&&!canEdit&&!isOM()&&!regAdm&&!D.teams.some(x=>x.uid===me);$("gate").textContent=gate?"Please sign in with your email account to make changes. Without signing in you can only view.":(regAdm?"You are registered as an admin, but the page must be shared with you as an Editor. Ask the owner to change your access in Share.":"You are signed in but not assigned to an FSS yet. Ask the admin to assign you so you can update your salesmen, sales and targets.");$("gate").style.display=(gate||noFss||regAdm)?"":"none";
+function views(){netChip();const OKV=(priv()||isViewer())?VS:["teams","setting","principal"];if(!OKV.includes(view))view=OKV[0];$("who").textContent=whoName?"Signed in: "+whoName:"";const regAdm=!!me&&!canEdit&&(D.admins||[]).some(a=>a.id===me),noFss=!!me&&!canEdit&&!isOM()&&!isViewer()&&!regAdm&&!D.teams.some(x=>x.uid===me);$("gate").textContent=gate?"Please sign in with your email account to make changes. Without signing in you can only view.":(regAdm?"You are registered as an admin, but the page must be shared with you as an Editor. Ask the owner to change your access in Share.":"You are signed in but not assigned to an FSS yet. Ask the admin to assign you so you can update your salesmen, sales and targets.");$("gate").style.display=(gate||noFss||regAdm)?"":"none";
 VS.forEach(v=>{const el=$("v-"+v);if(el)el.style.display=v===view?"":"none";const nb=document.querySelector(`[data-v=${v}]`);if(nb){nb.classList.toggle("on",v===view);nb.style.display=OKV.includes(v)?"":"none";}});
 if(view==="home")renderHome();if(view==="teams")renderTeams();if(view==="targets")renderTargets();if(view==="setting")renderSetting();if(view==="sales")renderSales();if(view==="principal")renderPrincipal();}
 function renderHome(){
@@ -1473,7 +1469,7 @@ function renderHome(){
   h+=`</table></div>`;}
  $("home").innerHTML=h+`<p class="note">Open “Teams &amp; roster” to see each supervisor and the people under them.</p>`;}
 function renderTeams(){const A=admin();
- $("teams").innerHTML=D.teams.filter(t=>t.g!=="Management"&&(priv()||own(t.id))).map(t=>{const s=S(t.id),E=canTeam(t.id);
+ $("teams").innerHTML=D.teams.filter(t=>t.g!=="Management"&&(priv()||isViewer()||own(t.id))).map(t=>{const s=S(t.id),E=canTeam(t.id);
   const who=t.uid?`<div class="mut" style="font-size:13px">FSS user: ${esc(NAMES[t.uid]||"assigned")}${t.uid===me?" (you)":""}</div>`:"";
   return `<div class="card tc">${A?`<div class="mr"><input data-tn="${t.id}" value="${esc(t.name)}" placeholder="Team / FSS name" style="font-weight:700"><button class="x" data-dt="${t.id}" title="Delete team">🗑 Delete</button></div><div class="mr"><input data-ts="${t.id}" value="${esc(t.sub||"")}" placeholder="Sub-label (e.g. FMCG)"><input data-tg="${t.id}" value="${esc(t.g||"")}" placeholder="Group"></div>`:`<b>${esc(t.name)}</b><div class="th"><small>${esc(t.sub||"")}</small></div>`}${who}${A&&UM?`<div style="margin:6px 0"><button data-asg="${t.id}">${t.uid?"Change FSS user":"Assign FSS user"}</button></div>`:""}
   ${(t.g==="Warehouse"?[["name","Internal supervisor"],["ext","External supervisor"]]:[["name",isStaffT(t)?(t.k==="other"?"Team lead":"Coordinator"):"Supervisor"]]).map(([f,l])=>`<label>${l}</label>${E?`<input style="width:100%" data-sup="${t.id}|${f}" value="${esc(s[f]||"")}" placeholder="${l} name">`:`<div>${s[f]?esc(s[f]):'<span class="mut">Not assigned</span>'}</div>`}`).join("")}
@@ -1531,7 +1527,7 @@ function isStaffT(t){return !!t&&(t.k==="co"||t.k==="other")}
 const leadRole=t=>t&&t.k==="other"?"Team Lead":"Coordinator";
 function ensRoles(k){(k==="other"?["Team Lead"]:["Coordinator","Diser"]).forEach(n=>{if(!D.roles.some(r=>r.name.toLowerCase()===n.toLowerCase())){const id=uid("r");D.roles.push({id,name:n});D.c[id]={};}});}
 const okT=id=>D.teams.some(x=>x.id===id&&x.g!=="Warehouse"&&x.g!=="Management"&&!isStaffT(x));
-function fssTeams(){const L=D.teams.filter(x=>x.g!=="Warehouse"&&x.g!=="Management"&&!isStaffT(x));return priv()?L:L.filter(x=>x.uid&&x.uid===me)}
+function fssTeams(){const L=D.teams.filter(x=>x.g!=="Warehouse"&&x.g!=="Management"&&!isStaffT(x));return (priv()||isViewer())?L:L.filter(x=>x.uid&&x.uid===me)}
 function renderTargets(){const A=admin();ens();
  if(!tch)tsel=dflt();if(tsel&&!okT(tsel))tsel="";
  const T=tsel?D.teams.filter(x=>x.id===tsel):fssTeams();
@@ -1566,9 +1562,9 @@ document.addEventListener("click",e=>{const d=e.target.dataset;
 let ssel="",lk=null;
 const gOf=t=>{const v=(D.gr||{})[t];return (v!==undefined&&v!=="")?num(v):num(D.growth===undefined||D.growth===""?15:D.growth)};
 const isOM=()=>ROLE==="om";
+const isViewer=()=>ROLE==="viewer";
 const priv=()=>canEdit||isOM();
 const canAppr=()=>admin()||isOM();
-  const isViewer=()=>ROLE==="viewer";
 const locked=t=>{let b=null;const c=x=>{if(x&&x[t]&&(!b||num(x[t].at)>=num(b.at)))b=x[t]};c(D.appr);c(APPR);Object.values(FS).forEach(f=>c(f&&f.appr));return !!(b&&b.ok)};
 function setAppr(tid,ok){const r={ok,at:Date.now()};APPR[tid]=r;rf("appr/"+tid+".json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(r)}).catch(()=>toast("Could not save approval."));}
   const rec=(m,g)=>(m.prop===undefined||m.prop==="")?0:(isScheme(m)?num(m.prop):Math.round(num(m.prop)*(1+g/100)*100)/100);
@@ -1896,20 +1892,23 @@ async function seedRoles(){const want={},A=DEFAULT_ACCESS,put=(e,r)=>{if(e&&!(ek
  [...(A.admins||[]),...(D.admins||[])].forEach(a=>put(a.em||a.id,"admin"));
  put(A.om&&A.om.em,"om");put(D.omEm||D.omUid,"om");
  Object.values(A.teams||{}).forEach(x=>put(x.em,"fss"));D.teams.forEach(t=>put(t.uid||t.em,"fss"));
+ (A.viewers||[]).forEach(x=>put(x.em||x.id,"viewer"));
  let cur={};try{cur=(await rf("roles.json"))||{}}catch(e){}
  for(const k in want){if(cur[k]===want[k]||cur[k]==="admin")continue;try{await rf("roles/"+k+".json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(want[k])});}catch(e){}}}
 window.onPrdcAuth=async function(user){
- if(!user){me=null;ROLE="";canEdit=false;adminOn=false;remoteReady=false;whoName="";$("auth").style.display="flex";render();return;}
+ if(!user){me=null;ROLE="";canEdit=false;adminOn=false;remoteReady=false;whoName="";document.body.classList.remove("authenticated");closeSide();$("auth").style.display="flex";render();return;}
  const em=(user.email||"").toLowerCase();let step="role";
  try{
   ROLE=await rf("roles/"+ek(em)+".json");if(!ROLE)throw new Error("none");
-  step="data";me=em;canEdit=ROLE==="admin";adminOn=canEdit;whoName=em;
+  step="data";me=em;canEdit=ROLE==="admin";adminOn=canEdit;
+  const viewer=(DEFAULT_ACCESS.viewers||[]).find(x=>(x.em||x.id||"").toLowerCase()===em);
+  whoName=(viewer&&viewer.name)||em;
   await loadAll();remoteReady=true;
-  if(canEdit){if(!D.mpz){zeroMP(D);save();}seedRoles();}
-  $("auth").style.display="none";$("apw").value="";render();
+  if(canEdit){if(!D.mpz){zeroMP(D);save();}await seedRoles();}
+  $("auth").style.display="none";document.body.classList.add("authenticated");$("apw").value="";render();
  }catch(e){console.warn(e);
   $("amsg").textContent=step==="role"?"This email is not registered yet. Ask the admin.":"Could not load the data. Please refresh.";
-  me=null;ROLE="";canEdit=false;if(window.PRDC_OUT)window.PRDC_OUT();}
+  me=null;ROLE="";canEdit=false;document.body.classList.remove("authenticated");closeSide();if(window.PRDC_OUT)window.PRDC_OUT();}
 };
 $("alogin").onclick=async()=>{const e=$("aem").value.trim(),p=$("apw").value;$("amsg").textContent="";if(!e||!p){$("amsg").textContent="Type your email and password.";return;}try{await window.PRDC_IN(e,p)}catch(x){$("amsg").textContent="Wrong email or password."}};
 $("apw").onkeydown=ev=>{if(ev.key==="Enter")$("alogin").click()};
@@ -1995,54 +1994,28 @@ setInterval(()=>{
   <script>
 // SIDE MENU 
 function goSide(key,btn){
-document.querySelectorAll('.sideLink').forEach(b=>{b.style.background='transparent';b.style.color='#fff'});
-if(btn){btn.style.background='#f2c230';btn.style.color='#111';}
-
-let map={'Home':'home','Manpower':'manpower','Teams':'teams','Salesman targets':'targets','Target setting':'setting','Per Principal':'principal','Sales targets':'sales'};
-let h=map[key]||key.toLowerCase().replace(/[^a-z]+/g,'');
-location.hash=h;
+  const map={'Home':'home','Manpower':'manpower','Teams':'teams','Salesman targets':'targets','Target setting':'setting','Per Principal':'principal','Sales targets':'sales'};
+  const h=map[key]||key.toLowerCase().replace(/[^a-z]+/g,'');
+  document.querySelectorAll('.sideLink').forEach(b=>b.classList.toggle('active',b===btn));
+  location.hash=h;
+  closeSide();
 }
-// side bar
-setTimeout(()=>{let u=document.getElementById('sideUser'); if(u){ let who=(window.CUR&&CUR.name)||'User'; u.textContent='👤 '+who; }},800);
-function doLogout(){
-let b=[...document.querySelectorAll('button')].find(x=>!x.closest('#sideBar') && /exit admin|sign out/i.test(x.textContent));
-if(b){ b.click(); return; }
-localStorage.clear(); location.reload();
-}
-   // MENU BAR 
-function syncMenu(){
-let h=(location.hash||'').replace('#','').toLowerCase();
-let isWelcome = !h || h==='' || h==='welcome';
-document.body.classList.toggle('menu-on', !isWelcome);
-}
-window.addEventListener('hashchange', syncMenu);
-syncMenu();
-document.addEventListener('click', function(e){
-  let b = e.target.closest('button');
-  if(b && b.textContent.trim().toLowerCase()==='welcome'){
-    document.body.classList.add('menu-on');
-    location.hash = 'home';
-  }
-});
-</script>
-  <script>
 function closeSide(){
   const bar=document.getElementById('sideBar');
   if(bar)bar.classList.remove('open');
   document.body.classList.remove('menu-on');
 }
-
 function toggleSide(){
   const bar=document.getElementById('sideBar');
-
-  if(!bar ||
-     !document.body.classList.contains('authenticated')) return;
-
+  if(!bar || !document.body.classList.contains('authenticated'))return;
   const opening=!bar.classList.contains('open');
-
   bar.classList.toggle('open',opening);
   document.body.classList.toggle('menu-on',opening);
 }
+// Sidebar stays hidden on the sign-in screen and never pushes the dashboard sideways.
+window.addEventListener('hashchange',()=>{
+  const h=(location.hash||'').slice(1);
+  if(h)closeSide();
 });
 </script>
 </body>
