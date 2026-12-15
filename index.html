@@ -130,20 +130,6 @@ body{ padding-left:0 !important; }
 #sideBar{ transform:translateX(-100%); transition:.2s; }
 #sideBar.open{ transform:none; }
 }
-#sideBar{
-  position:fixed !important;
-  top:0 !important;
-  left:0 !important;
-  bottom:0 !important;
-  transform:translateX(-105%) !important;
-  transition:transform .25s ease !important;
-  pointer-events:none !important;
-}
-
-#sideBar.open{
-  transform:translateX(0) !important;
-  pointer-events:auto !important;
-}
 @media(max-width:640px){
   header{flex-direction:column;align-items:flex-start}
   #role,#who{margin-left:0;max-width:100%}
