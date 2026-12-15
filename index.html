@@ -258,6 +258,22 @@ html body #sideBar .sidelink:hover{
   background: rgba(30,107,74,0.12) !important;
   color: #1e4d3a !important;
 }
+  /* FIX Color */
+html body #sideBar .sidelink.active,
+html body #sideBar a.active,
+html body #sideBar .sidelink[aria-current="true"]{
+  background: rgba(30, 107, 74, 0.15) !important;
+  background-color: rgba(30, 107, 74, 0.15) !important;
+  background-image: none !important;
+  color: #1e6b4a !important;
+  font-weight: 700 !important;
+  border-left: 4px solid #1e6b4a !important;
+  border-radius: 0 8px 8px 0 !important;
+}
+html body #sideBar .sidelink:hover{
+  background: rgba(30, 107, 74, 0.08) !important;
+  color: #1e6b4a !important;
+}
 </style>
 </head>
 <body>
