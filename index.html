@@ -47,7 +47,7 @@ th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;vertical-align:b
 th small{display:block;text-transform:none;letter-spacing:0;color:var(--acc);font-weight:500}
 th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--card);z-index:1}
   
-tr.tot td{background:var(--tot);font-weight:900;border-top:2px solid var(--ink);border-bottom:2px solid var(==ink)}
+tr.tot td{background:var(--tot);font-weight:900;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
 tr.tot td:first-child{background:var(--tot)}
   th.tot-col,td.tot-col{font-weight:900}
   .gpgrid>.card:first-child table td:nth-child(2){min-width:210px;white-space:nowrap}
@@ -130,7 +130,20 @@ body{ padding-left:0 !important; }
 #sideBar{ transform:translateX(-100%); transition:.2s; }
 #sideBar.open{ transform:none; }
 }
+#sideBar{
+  position:fixed !important;
+  top:0 !important;
+  left:0 !important;
+  bottom:0 !important;
+  transform:translateX(-105%) !important;
+  transition:transform .25s ease !important;
+  pointer-events:none !important;
+}
 
+#sideBar.open{
+  transform:translateX(0) !important;
+  pointer-events:auto !important;
+}
 @media(max-width:640px){
   header{flex-direction:column;align-items:flex-start}
   #role,#who{margin-left:0;max-width:100%}
@@ -171,11 +184,30 @@ body{ padding-left:185px !important; }
 /* --- ADMIN  --- */
 #role{position:absolute !important;right:16px !important;top:38px !important;text-align:right !important}
 #who{position:absolute !important;right:16px !important;top:18px !important;text-align:right !important}
+  #menuBtn{
+  display:none !important;
+  position:fixed !important;
+  top:12px !important;
+  left:12px !important;
+  width:36px !important;
+  height:32px !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  border:0 !important;
+  color:var(--ink) !important;
+  font-size:20px !important;
+}
+
+body.authenticated #menuBtn{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+}
   </style>
 </head>
 <body>
   <!-- SIDE MENU BAR -->
-<button id="menuBtn" onclick="document.getElementById('sideBar').classList.toggle('open')" style="position:fixed;top:12px;left:12px;z-index:9999;font-size:20px;background:#101d16;color:#fff;border:none;border-radius:8px;padding:6px 10px;cursor:pointer">☰</button>
+<button id="menuBtn" aria-label="Open menu" title="Open menu" onclick="toggleSide()">☰</button>
 <aside id="sideBar" style="position:fixed;top:0;left:0;bottom:0;width:230px;background:#101d16;color:#fff;z-index:55;padding:18px 14px;display:flex;flex-direction:column;gap:4px;overflow:auto">
 <div style="font-weight:900;font-size:17px;padding:8px 8px 2px">PRDC <span style="color:#f2c230">GAME PLAN</span></div>
 <div style="font-size:12px;opacity:.8;padding:0 8px 12px;border-bottom:1px solid rgba(255,255,255,.15);margin-bottom:10px">👤 RICH AVILA - Admin</div>
@@ -1507,6 +1539,7 @@ const gOf=t=>{const v=(D.gr||{})[t];return (v!==undefined&&v!=="")?num(v):num(D.
 const isOM=()=>ROLE==="om";
 const priv=()=>canEdit||isOM();
 const canAppr=()=>admin()||isOM();
+  const isViewer=()=>ROLE==="viewer";
 const locked=t=>{let b=null;const c=x=>{if(x&&x[t]&&(!b||num(x[t].at)>=num(b.at)))b=x[t]};c(D.appr);c(APPR);Object.values(FS).forEach(f=>c(f&&f.appr));return !!(b&&b.ok)};
 function setAppr(tid,ok){const r={ok,at:Date.now()};APPR[tid]=r;rf("appr/"+tid+".json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(r)}).catch(()=>toast("Could not save approval."));}
   const rec=(m,g)=>(m.prop===undefined||m.prop==="")?0:(isScheme(m)?num(m.prop):Math.round(num(m.prop)*(1+g/100)*100)/100);
@@ -1964,17 +1997,23 @@ document.addEventListener('click', function(e){
 });
 </script>
   <script>
-function toggleSide(){
-  const bar = document.getElementById('sideBar');
-  bar.classList.toggle('open');
-  localStorage.setItem('prdc_sidebar', bar.classList.contains('open') ? 'open' : 'closed');
+function closeSide(){
+  const bar=document.getElementById('sideBar');
+  if(bar)bar.classList.remove('open');
+  document.body.classList.remove('menu-on');
 }
 
-// refresh
-window.addEventListener('DOMContentLoaded', () => {
-  if(localStorage.getItem('prdc_sidebar') === 'open'){
-    document.getElementById('sideBar').classList.add('open');
-  }
+function toggleSide(){
+  const bar=document.getElementById('sideBar');
+
+  if(!bar ||
+     !document.body.classList.contains('authenticated')) return;
+
+  const opening=!bar.classList.contains('open');
+
+  bar.classList.toggle('open',opening);
+  document.body.classList.toggle('menu-on',opening);
+}
 });
 </script>
 </body>
