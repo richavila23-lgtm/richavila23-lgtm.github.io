@@ -1629,12 +1629,13 @@ function renderSetting(){const A=admin();
  if(!t){$("setting").innerHTML=`<div class="bar"><select data-ssel="1"><option value="">All FSS</option>${fssTeams().map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join("")}</select><span class="note" style="margin:0">Choose an FSS to edit its salesmen, supplier sales and targets.</span>${A?ctlH():""}</div>`+sumTable();return;}
  const c=calc(t),lk_=locked(t),E=canTeam(t)&&(A||!lk_),M=c.M;
  const cnt={};D.teams.forEach(x=>S(x.id).members.forEach(m=>{const k=(m.name||"").toLowerCase().trim();if(k)cnt[k]=(cnt[k]||0)+1}));
- const st=lk_?"Approved":(c.s.sub?"Submitted":"Draft");
+const st=lk_?"Approved":(c.s.sub?"Submitted":(c.s.dis?"Disapproved":"Draft"));
  let h=`<div class="bar"><select data-ssel="1"><option value="">All FSS</option>${fssTeams().map(x=>`<option value="${x.id}" ${x.id===t?"selected":""}>${esc(x.name)}</option>`).join("")}</select><span class="badge" style="margin:0">${st}</span>`;
  h+=A?`<label class="note" style="margin:0">Growth % <input data-gg="1" value="${esc(D.growth===undefined?15:D.growth)}" style="width:56px;padding:5px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)"> all FSS · this FSS <input data-gt="1" value="${esc((D.gr||{})[t]??"")}" placeholder="same" style="width:56px;padding:5px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)"></label>`:`<span class="note" style="margin:0">Growth: ${c.g}% (set by admin)</span>`;
  if(A)h+=`<label class="note" style="margin:0">Column labels: <input data-lbp="1" value="${esc(lbPrev())}" style="width:130px;padding:5px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)"> <input data-lbs="1" value="${esc(lbSales())}" style="width:150px;padding:5px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)"></label>`;
  if(canTeam(t)&&!lk_&&!c.s.sub)h+=`<button class="p" data-sub="1">Submit for approval</button>`;
  if(canAppr()&&!lk_)h+=`<button class="p" data-app="1">Approve</button>`;
+if(canAppr()&&!lk_&&c.s.sub)h+=`<button data-dis="1" style="background:#b42318;color:#fff;border-color:#b42318">Disapprove</button>`;
  if(canAppr()&&(lk_||c.s.sub))h+=`<button data-reo="1">Reopen</button>`;
  
  h+=`</div><div class="scroll"><table><tr><th style="text-align:left">Salesman</th><th>Type</th><th title="The salesman's area / route / coverage">Designation (Area)</th><th>${esc(lbPrev())}</th><th>SOB</th><th>Active mo's</th><th>${esc(lbSales())}</th><th>Mo's avg</th><th>Proposed monthly</th><th>Recommended (+${c.g}%)</th><th>vs LY</th><th>Supplier split</th><th>Remarks</th><th>Checks</th></tr>`;
@@ -1662,11 +1663,11 @@ document.addEventListener("change",e=>{const t=e.target,d=t.dataset;
  else if(d.gg){D.growth=t.value.replace(/[%\s]/g,"");save();render();}
  else if(d.gt){D.gr=D.gr||{};D.gr[ssel]=t.value.replace(/[%\s]/g,"");save();render();}});
 document.addEventListener("click",e=>{const d=e.target.dataset;
- if(d.sub){S(ssel).sub=true;save();render();}
+ if(d.sub){S(ssel).sub=true;S(ssel).dis=false;save();render();}
  
  if(d.reo){if(admin())S(ssel).sub=false;setAppr(ssel,false);save();render();}
- if(d.app){const sl=ssel;cfm("Approve these targets?",()=>{setAppr(sl,true);save();render();toast("Approved.");});}});
-
+if(d.app){const sl=ssel;cfm("Approve these targets?",()=>{S(sl).dis=false;setAppr(sl,true);save();render();toast("Approved.");});}
+if(d.dis){const sl=ssel;cfm("Disapprove these targets? Kindly edit and submit again.",()=>{S(sl).sub=false;S(sl).dis=true;setAppr(sl,false);save();render();toast("Disapproved.");});}
 
 const salesFor=(x,t)=>{const v=(S(t).ssales||{})[x.id];return(v===undefined||v==="")?0:num(v)};
 const mtRow=(l,a,b)=>{const d=a-b,ok=Math.round(a)===Math.round(b);return `<tr><td style="text-align:left">${l}</td><td>${fmt(a)}</td><td>${fmt(b)}</td><td class="${ok?"pos":"neg"}">${ok?"–":(d>0?"+":"")+fmt(Math.round(d))}</td><td class="${ok?"pos":"neg"}">${ok?"✓ match":"✗ check"}</td></tr>`};
