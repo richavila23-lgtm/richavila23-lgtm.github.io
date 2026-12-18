@@ -1668,7 +1668,7 @@ document.addEventListener("click",e=>{const d=e.target.dataset;
  if(d.reo){if(admin())S(ssel).sub=false;setAppr(ssel,false);save();render();}
 if(d.app){const sl=ssel;cfm("Approve these targets?",()=>{S(sl).dis=false;setAppr(sl,true);save();render();toast("Approved.");});}
 if(d.dis){const sl=ssel;cfm("Disapprove these targets? Kindly edit and submit again.",()=>{S(sl).sub=false;S(sl).dis=true;setAppr(sl,false);save();render();toast("Disapproved.");});}
-
+                                     });
 const salesFor=(x,t)=>{const v=(S(t).ssales||{})[x.id];return(v===undefined||v==="")?0:num(v)};
 const mtRow=(l,a,b)=>{const d=a-b,ok=Math.round(a)===Math.round(b);return `<tr><td style="text-align:left">${l}</td><td>${fmt(a)}</td><td>${fmt(b)}</td><td class="${ok?"pos":"neg"}">${ok?"–":(d>0?"+":"")+fmt(Math.round(d))}</td><td class="${ok?"pos":"neg"}">${ok?"✓ match":"✗ check"}</td></tr>`};
 function recon(t){const c=calc(t),s=c.s,ids=new Set();c.M.forEach(m=>asg(m).forEach(id=>ids.add(id)));
