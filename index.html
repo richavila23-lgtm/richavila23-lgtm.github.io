@@ -1392,6 +1392,7 @@ if($("role"))$("role").textContent=A?"Admin":(isOM()?"OM":(isViewer()?"View Only
                   const supCnt=()=>D.teams.filter(t=>t.g!=="Management").reduce((s,t)=>{let n=t.name.replace(/^(FSS|WSS)\s*/,""); return s+n.split("/").filter(x=>x.trim()).length;},0);
  const sales=D.roles.filter(r=>/salesman|supervisor/i.test(r.name)&&!/warehouse/i.test(r.name)).reduce((s,r)=>s+rowTotal(r,D.teams),0);
   const st=salesTot(),tc=typeCnt();
+  const corpTot=fssTeams().reduce((s,x)=>{const k=calc(x.id);return k.M.length?s+k.corp:s},0),prevTot=fssTeams().reduce((s,x)=>{const k=calc(x.id);return k.M.length?s+k.prev:s},0);
  $("cards").innerHTML=`
  <div class="card" style="grid-column:1/-1;background:var(--accbg);border-color:#333;display:flex;justify-content:space-between;align-items:center;gap:20px">
 <div>
@@ -1401,8 +1402,8 @@ if($("role"))$("role").textContent=A?"Admin":(isOM()?"OM":(isViewer()?"View Only
 </div>
 <div style="text-align:right;min-width:230px;border-left:1px solid #333;padding-left:20px">
 <span>Proposed Corporate target</span>
-<b style="display:block;font-size:28px">₱ 112,520,946.93</b>
-<span>Monthly · Annual 1,350,251,363.16 · +12.68% vs Prev</span>
+<b style="display:block;font-size:28px">₱ ${fmt(corpTot)}</b>
+<span>Monthly · Annual ${fmt(corpTot*12)} · ${pf(pct(corpTot,prevTot))} vs Prev</span>
 </div>
 </div>
  <div class="card"><b>${all}</b><span>Total manpower</span></div>
