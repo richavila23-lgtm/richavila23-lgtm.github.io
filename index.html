@@ -40,15 +40,15 @@ button:hover{filter:brightness(.96)}
 .card span{color:var(--mut);font-size:13px}
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center}
 select,input[type=search]{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
-.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:0;background:var(--card)}
 table{border-collapse:collapse;width:100%;min-width:900px}
 th,td{padding:7px 10px;border:1px solid #333;text-align:center;white-space:nowrap}
 th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;vertical-align:bottom;text-align:center;background:var(--card)}
 th small{display:block;text-transform:none;letter-spacing:0;color:var(--acc);font-weight:500}
-th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--card);z-index:1}
+th:first-child,td:first-child{text-align:left}
   
-tr.tot td{background:var(--tot);font-weight:900;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
-tr.tot td:first-child{background:var(--tot)}
+tr.tot td{background:#e5e7eb;color:#1c1c1a;font-weight:900;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+tr.tot td:first-child{background:#e5e7eb}
   th.tot-col,td.tot-col{font-weight:900}
   .gpgrid>.card:first-child table td:nth-child(2){min-width:210px;white-space:nowrap}
 td.mut{color:var(--mut)}
