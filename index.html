@@ -1361,7 +1361,7 @@ try{const c0=LS.get("prdc_D");if(c0)D=JSON.parse(c0);}catch(e){}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num=v=>{const n=Number(v);return isFinite(n)&&v!==""&&v!==null?n:0};
-const fmt=n=>n?Number(n).toLocaleString("en-US",{maximumFractionDigits:2}):"–";
+const fmt=n=>n?Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}):"–";
 const admin=()=>canEdit&&adminOn;
 const uid=p=>p+Math.random().toString(36).slice(2,7);
 const DBU="https://prdc-game-plan-default-rtdb.asia-southeast1.firebasedatabase.app/prdc/";
@@ -1413,6 +1413,7 @@ if($("role"))$("role").textContent=A?"Admin":(isOM()?"OM":(isViewer()?"View Only
  <div class="card"><b>${tc.Booking}</b><span>Booking Salesman</span></div>
  <div class="card"><b>${tc.Distribution}</b><span>Distribution Salesman</span></div>
  <div class="card"><b>${tc.BTDT}</b><span>BTDT</span></div>`;
+<div class="card"><b>${tc.BTDT}</b><span>BTDT</span></div>`;
  const gs=[...new Set(D.teams.map(t=>t.g))],cur=$("grp").value;
  $("grp").innerHTML='<option value="">All teams</option>'+gs.map(g=>`<option ${g===cur?"selected":""}>${esc(g)}</option>`).join("");const wc=$("wh").value;$("wh").innerHTML='<option value="">All warehouses</option>'+D.teams.filter(t=>t.g==="Warehouse").map(t=>`<option value="${t.id}" ${t.id===wc?"selected":""}>${esc(t.sub||t.name)}</option>`).join("");
  let h=`<tr><th style="text-align:left">Position</th><th>Total</th>${T.map(t=>`<th>${esc(t.name)}<small>${esc(t.sub||"")}</small>${A?`<button class="x" data-dt="${t.id}" title="Remove team">✕</button>`:""}</th>`).join("")}</tr>`;
