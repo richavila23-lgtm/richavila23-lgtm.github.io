@@ -1335,7 +1335,7 @@ function syncRoles(){let ch=false;
  if(ch)save();return ch;}
 function typeCnt(){const c={Booking:0,Distribution:0,BTDT:0,Junior:0,Servicing:0};
  D.teams.forEach(t=>{if(t.g==="Management"||t.g==="Warehouse")return;
-  S(t.id).members.forEach(m=>{let ty=m.type;
+  S(t.id).members.forEach(m=>{let ty=m.type;if(ty=="Servicing Partner"||ty=="Servicing Partners")ty="Servicing";
 if(!ty){if(/servicing/i.test(m.role||""))ty="Servicing";else if(/junior salesman/i.test(m.role||""))ty="Junior";else if(/distribution salesman/i.test(m.role||""))ty="Distribution";else if(/booking salesman/i.test(m.role||""))ty="Booking";}
    if(c[ty]!==undefined)c[ty]++;});});
  return c;}
