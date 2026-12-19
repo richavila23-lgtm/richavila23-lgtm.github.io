@@ -1412,8 +1412,8 @@ if($("role"))$("role").textContent=A?"Admin":(isOM()?"OM":(isViewer()?"View Only
  <div class="card"><b>${grp("Warehouse")}</b><span>Warehouse staff</span></div>
  <div class="card"><b>${tc.Booking}</b><span>Booking Salesman</span></div>
  <div class="card"><b>${tc.Distribution}</b><span>Distribution Salesman</span></div>
- <div class="card"><b>${tc.BTDT}</b><span>BTDT</span></div>`;
-<div class="card"><b>${tc.BTDT}</b><span>BTDT</span></div>`;
+ <div class="card"><b>${tc.BTDT}</b><span>BTDT</span></div>
+<div class="card"><b>${D.teams.reduce((s,t)=>s+(t.members||t.roster||[]).filter(m=>Object.values(m).includes('Servicing Partners')).length,0)}</b><span>Servicing Partners</span></div>`;
  const gs=[...new Set(D.teams.map(t=>t.g))],cur=$("grp").value;
  $("grp").innerHTML='<option value="">All teams</option>'+gs.map(g=>`<option ${g===cur?"selected":""}>${esc(g)}</option>`).join("");const wc=$("wh").value;$("wh").innerHTML='<option value="">All warehouses</option>'+D.teams.filter(t=>t.g==="Warehouse").map(t=>`<option value="${t.id}" ${t.id===wc?"selected":""}>${esc(t.sub||t.name)}</option>`).join("");
  let h=`<tr><th style="text-align:left">Position</th><th>Total</th>${T.map(t=>`<th>${esc(t.name)}<small>${esc(t.sub||"")}</small>${A?`<button class="x" data-dt="${t.id}" title="Remove team">✕</button>`:""}</th>`).join("")}</tr>`;
