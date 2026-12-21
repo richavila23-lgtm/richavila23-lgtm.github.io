@@ -1743,7 +1743,7 @@ function renderSales(){const T=(vsel?D.teams.filter(x=>x.id===vsel):fssTeams());
  T.forEach(x=>{const k=calc(x.id);if(!k.M.length)return;let b=0,d=0,y=0;
   h+=`<tr><td colspan="9" style="text-align:left;background:var(--accbg);font-weight:700">${esc(x.name)} <span class="mut" style="font-weight:400">· Supervisor: ${esc(k.s.name||"not assigned")} · ${k.M.length} salesmen</span></td></tr>`;
   k.M.forEach(m=>{const r=rec(m,k.g),ty=m.type==="Distribution"?"d":(m.type==="BTDT"?"y":"b");if(ty==="d")d+=r;else if(ty==="y")y+=r;else b+=r;
-   h+=`<tr><td style="padding-left:22px">${esc(m.name)}</td><td>${esc(m.type||"–")}</td><td class="mut" style="text-align:left">${esc(m.des||"")}</td><td>${ty==="b"?fmt(r):"–"}</td><td>${ty==="d"?fmt(r):"–"}</td><td>${ty==="y"?fmt(r):"–"}</td><td>${fmt(r)}</td><td>${fmt(num(m.prop))}</td><td></td></tr>`;});
+   h+=`<tr><td style="padding-left:22px">${esc(m.name)}</td><td>${esc(m.type||"–")}</td><td class="mut" style="text-align:left">${esc(m.des||"")}</td><td>${ty==="b"?fmt(r):"–"}</td><td>${ty==="d"?fmt(r):"–"}</td><td>${ty==="y"?fmt(r):"–"}</td><td>${fmt(r)}</td><td>${fmt(num(m.prop))}</td><td>${m.appr||"Pending"}</td></tr>`;});
   G.n+=k.M.length;G.b+=b;G.d+=d;G.x+=y;G.p+=k.prop;
   h+=`<tr class="tot"><td>Total ${esc(x.name)}</td><td></td><td></td><td>${fmt(b)}</td><td>${fmt(d)}</td><td>${fmt(y)}</td><td>${fmt(b+d+y)}</td><td>${fmt(k.prop)}</td><td>${locked(x.id)?"Approved":(k.s.sub?"Submitted":(k.s.dis?"Disapproved":"Draft"))}</td></tr>`;});
  h+=`<tr class="tot"><td>GRAND TOTAL (${G.n} salesmen)</td><td></td><td></td><td>${fmt(G.b)}</td><td>${fmt(G.d)}</td><td>${fmt(G.x)}</td><td>${fmt(G.b+G.d+G.x)}</td><td>${fmt(G.p)}</td><td></td></tr></table></div>`;
